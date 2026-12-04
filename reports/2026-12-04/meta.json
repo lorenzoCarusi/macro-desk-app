@@ -75,5 +75,279 @@
  "sheets": 18,
  "status": "done",
  "status_note": null,
- "published_at": "2026-12-04T19:01:54Z"
+ "calendar": {
+  "rows": [
+   {
+    "date": "2026-12-04",
+    "time_cet": "14:30",
+    "zone": "US",
+    "release": "Non-farm payrolls, Nov",
+    "cb": "Fed",
+    "prev": "165K (Oct)",
+    "cons": "92K",
+    "upside": "Strong jobs: supports larger Fed hike, bear flattening",
+    "downside": "Weak jobs: trims hike size, front-end rally",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-04",
+    "time_cet": "14:30",
+    "zone": "US",
+    "release": "Unemployment rate, Nov",
+    "cb": "Fed",
+    "prev": "4.1% (Oct)",
+    "cons": "4.1%",
+    "upside": "Tighter labour market, hawkish Fed risk",
+    "downside": "Rising slack: dovish reading, eases hike pressure",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-07",
+    "time_cet": "11:00",
+    "zone": "EA",
+    "release": "GDP Q3 (final, q/q)",
+    "cb": "ECB",
+    "prev": "0.4%",
+    "cons": "0.4%",
+    "upside": "Resilient growth: limits ECB easing room",
+    "downside": "Downward revision: supports softer ECB tone",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-08",
+    "time_cet": "00:50",
+    "zone": "JP",
+    "release": "GDP Q3 (revised, q/q annualised)",
+    "cb": "BoJ",
+    "prev": "1.4%",
+    "cons": "-0.1%",
+    "upside": "Firm demand: supports BoJ 18 Dec hike",
+    "downside": "Weak demand: BoJ may stay cautious",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-09",
+    "time_cet": "20:00",
+    "zone": "US",
+    "release": "FOMC decision and SEP",
+    "cb": "Fed",
+    "prev": "4.00% (upper)",
+    "cons": "4.25% (upper)",
+    "upside": "Hawkish SEP or larger move: front-end sells off",
+    "downside": "Smaller move or dovish dots: USD and yields ease",
+    "cb_decision": true
+   },
+   {
+    "date": "2026-12-10",
+    "time_cet": "14:30",
+    "zone": "US",
+    "release": "CPI m/m, Nov",
+    "cb": "Fed",
+    "prev": "0.35% (Oct)",
+    "cons": "0.0%",
+    "upside": "Hot print: raises odds of a further hike on 27 Jan",
+    "downside": "Soft print: relief for 2Y, curve steepens",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-10",
+    "time_cet": "14:30",
+    "zone": "US",
+    "release": "CPI y/y, Nov",
+    "cb": "Fed",
+    "prev": "3.7% (Sep)",
+    "cons": "n/a",
+    "upside": "Above 3.7%: inflation re-accelerating, hawkish",
+    "downside": "Below 3.7%: first sign of easing pressure",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-10",
+    "time_cet": "14:30",
+    "zone": "US",
+    "release": "Core CPI m/m, Nov",
+    "cb": "Fed",
+    "prev": "0.30% (Oct)",
+    "cons": "0.2%",
+    "upside": "Above 0.3%: sticky core, hike risk",
+    "downside": "0.2% or below: core pressure fading",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-11",
+    "time_cet": "08:00",
+    "zone": "UK",
+    "release": "Monthly GDP, Oct (m/m)",
+    "cb": "BoE",
+    "prev": "0.3% (Sep)",
+    "cons": "n/a",
+    "upside": "Strong growth: hawkish BoE read",
+    "downside": "Contraction: dovish BoE read, gilts rally",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-14",
+    "time_cet": "00:50",
+    "zone": "JP",
+    "release": "Tankan large manufacturers index, Q4",
+    "cb": "BoJ",
+    "prev": "24",
+    "cons": "n/a",
+    "upside": "Improving sentiment: supports BoJ hike",
+    "downside": "Deterioration: weakens hike case",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-15",
+    "time_cet": "08:00",
+    "zone": "UK",
+    "release": "Labour market: unemployment rate (date to confirm on ONS)",
+    "cb": "BoE",
+    "prev": "4.6%",
+    "cons": "n/a",
+    "upside": "Lower unemployment: hawkish BoE",
+    "downside": "Higher unemployment: supports BoE easing bias",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-16",
+    "time_cet": "08:00",
+    "zone": "UK",
+    "release": "CPI y/y, Nov",
+    "cb": "BoE",
+    "prev": "3.6% (Oct)",
+    "cons": "n/a",
+    "upside": "Hot CPI: BoE hawkish before 17 Dec",
+    "downside": "Soft CPI: lowers BoE tightening odds",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-16",
+    "time_cet": "10:00",
+    "zone": "EA",
+    "release": "HCOB flash composite PMI, Dec",
+    "cb": "ECB",
+    "prev": "51.9",
+    "cons": "n/a",
+    "upside": "Firm activity: ECB less dovish",
+    "downside": "Slump: raises easing expectations",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-16",
+    "time_cet": "10:30",
+    "zone": "UK",
+    "release": "S&P Global flash composite PMI, Dec",
+    "cb": "BoE",
+    "prev": "53.4",
+    "cons": "n/a",
+    "upside": "Resilient activity: hawkish BoE support",
+    "downside": "Weak activity: dovish read ahead of BoE",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-16",
+    "time_cet": "14:30",
+    "zone": "US",
+    "release": "Retail sales m/m, Nov",
+    "cb": "Fed",
+    "prev": "0.2%",
+    "cons": "n/a",
+    "upside": "Strong consumer: higher-for-longer Fed",
+    "downside": "Weak spending: eases pressure on yields",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-17",
+    "time_cet": "11:00",
+    "zone": "EA",
+    "release": "HICP y/y, Nov (final)",
+    "cb": "ECB",
+    "prev": "3.7% (Nov flash)",
+    "cons": "n/a",
+    "upside": "Upward revision: hawkish for ECB",
+    "downside": "Downward revision: marginally dovish",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-17",
+    "time_cet": "13:00",
+    "zone": "UK",
+    "release": "BoE rate decision",
+    "cb": "BoE",
+    "prev": "4.00%",
+    "cons": "n/a",
+    "upside": "Hawkish vote split: gilt yields and GBP up",
+    "downside": "Dovish split: gilts rally, GBP down",
+    "cb_decision": true
+   },
+   {
+    "date": "2026-12-17",
+    "time_cet": "14:15",
+    "zone": "EA",
+    "release": "ECB rate decision (deposit rate)",
+    "cb": "ECB",
+    "prev": "2.50%",
+    "cons": "n/a",
+    "upside": "Hawkish guidance: Bund yields and EUR up",
+    "downside": "Dovish guidance: Bunds rally, EUR softer",
+    "cb_decision": true
+   },
+   {
+    "date": "2026-12-18",
+    "time_cet": "00:30",
+    "zone": "JP",
+    "release": "National CPI y/y, Nov",
+    "cb": "BoJ",
+    "prev": "2.4% (Oct)",
+    "cons": "n/a",
+    "upside": "Higher inflation: reinforces BoJ hike",
+    "downside": "Lower inflation: reduces urgency to hike",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-18",
+    "time_cet": null,
+    "zone": "JP",
+    "release": "BoJ rate decision",
+    "cb": "BoJ",
+    "prev": "1.25%",
+    "cons": "n/a",
+    "upside": "Hike: JPY supported, JGB yields up",
+    "downside": "Hold: USD/JPY pressure towards 161+",
+    "cb_decision": true
+   }
+  ],
+  "next_meetings": {
+   "fed": {
+    "dates": [
+     "2026-12-09",
+     "2027-01-27"
+    ],
+    "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+   },
+   "ecb": {
+    "dates": [
+     "2026-12-17",
+     "2027-02-04"
+    ],
+    "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+   },
+   "boe": {
+    "dates": [
+     "2026-12-17",
+     "2027-02-04"
+    ],
+    "source": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+   },
+   "boj": {
+    "dates": [
+     "2026-12-18",
+     "2027-01-22"
+    ],
+    "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+   }
+  }
+ },
+ "published_at": "2026-12-04T20:37:50Z"
 }
