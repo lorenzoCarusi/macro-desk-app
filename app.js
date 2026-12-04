@@ -99,6 +99,7 @@ async function loadReports() {
   }).join("");
   const k10 = (meta.key_numbers || []).find(k => /US 10Y/.test(k.label));
   if (k10) Office.ticker(floorEl, `US10Y ${k10.value}`);
+  renderCalendar(meta.calendar);
   const wc = meta.what_changed || [];
   $("#changed").hidden = !wc.length;
   $("#changed").innerHTML = `<h2>What changed</h2><ul class="changed">${wc.map(w =>
@@ -108,6 +109,58 @@ async function loadReports() {
     <span class="links"><a href="#read/${x.date}">Read</a>${x.pdf ? `<a href="reports/${x.date}/macro-summary.pdf" target="_blank" rel="noopener">PDF</a>` : ""}</span></li>`).join("");
   list.forEach(x => EDITIONS[x.date] = x.edition);
   if (!$("#reader").hidden) route();   // refresh the reader title once editions are known
+}
+
+// ---------------------------------------------------------------- calendar (Today)
+const ZONE_NAME = {US: "United States", EA: "Euro area", UK: "United Kingdom", JP: "Japan", DE: "Germany", FR: "France", IT: "Italy"};
+const ZONE_GROUP = {DE: "EA", FR: "EA", IT: "EA"};
+const BANKS = [["fed", "Fed", "US"], ["ecb", "ECB", "EA"], ["boe", "BoE", "UK"], ["boj", "BoJ", "JP"]];
+let CAL = null, ZONE = "ALL";
+const romeToday = () => new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Rome"}).format(new Date());
+const dayDiff = d => Math.round((new Date(d + "T12:00:00Z") - new Date(romeToday() + "T12:00:00Z")) / 864e5);
+const dayLabel = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"});
+
+function renderCalendar(cal) {
+  CAL = cal;
+  const card = $("#cal");
+  if (!cal || (!(cal.rows || []).length && !Object.keys(cal.next_meetings || {}).length)) { card.hidden = true; return; }
+  card.hidden = false;
+  const today = romeToday();
+  $("#meetings").innerHTML = BANKS.map(([k, name, zone]) => {
+    const m = (cal.next_meetings || {})[k];
+    if (!m) return "";
+    const d = m.dates.find(x => x >= today) || m.dates[0], n = dayDiff(d);
+    return `<button class="meet" data-zone="${zone}"><span class="b">${name}</span><span class="d">${esc(dayLabel(d))}</span>
+      <span class="n">${n === 0 ? "today" : n === 1 ? "tomorrow" : n > 0 ? `in ${n} days` : ""}</span></button>`;
+  }).join("");
+  $("#meetings").querySelectorAll(".meet").forEach(b => b.onclick = () => { ZONE = ZONE === b.dataset.zone ? "ALL" : b.dataset.zone; drawCal(); });
+  drawCal();
+}
+
+function drawCal() {
+  const today = romeToday();
+  const rows = (CAL.rows || []).filter(r => r.date >= today && (ZONE === "ALL" || (ZONE_GROUP[r.zone] || r.zone) === ZONE));
+  const counts = {ALL: (CAL.rows || []).filter(r => r.date >= today).length};
+  (CAL.rows || []).filter(r => r.date >= today).forEach(r => { const z = ZONE_GROUP[r.zone] || r.zone; counts[z] = (counts[z] || 0) + 1; });
+  $("#zones").innerHTML = ["ALL", "US", "EA", "UK", "JP"].map(z =>
+    `<button role="tab" aria-selected="${ZONE === z}" data-z="${z}">${z === "ALL" ? "All" : z}<span>${counts[z] || 0}</span></button>`).join("");
+  $("#zones").querySelectorAll("button").forEach(b => b.onclick = () => { ZONE = b.dataset.z; drawCal(); });
+  document.querySelectorAll("#meetings .meet").forEach(b => b.classList.toggle("on", b.dataset.zone === ZONE));
+  const last = (CAL.rows || []).map(r => r.date).sort().pop();
+  $("#cal-sub").textContent = last ? `next two weeks · to ${dayLabel(last)}` : "";
+  if (!rows.length) { $("#cal-list").innerHTML = `<p class="muted">No releases in the calendar from today${ZONE !== "ALL" ? " for " + ZONE_NAME[ZONE] : ""}. A new calendar comes with the next edition.</p>`; return; }
+  const days = {};
+  rows.forEach(r => (days[r.date] = days[r.date] || []).push(r));
+  $("#cal-list").innerHTML = Object.entries(days).map(([d, rs]) => {
+    const n = dayDiff(d);
+    return `<div class="day"><div class="dh">${esc(dayLabel(d))}${n === 0 ? ' <em>today</em>' : n === 1 ? ' <em>tomorrow</em>' : ""}</div>` +
+      rs.map(r => `<details class="ev${r.cb_decision ? " cb" : ""}"><summary>
+          <span class="tm">${esc(r.time_cet || "tba")}</span><span class="z z-${esc(ZONE_GROUP[r.zone] || r.zone)}">${esc(r.zone)}</span>
+          <span class="rl">${r.cb_decision ? "⚑ " : ""}${esc(r.release)}</span>
+          <span class="pc"><span><i>Prev</i> ${esc(r.prev || "–")}</span><span><i>Cons</i> ${esc(r.cons || "–")}</span></span></summary>
+        <div class="why">${r.upside ? `<p><b class="up">Above</b> ${esc(r.upside)}</p>` : ""}${r.downside ? `<p><b class="down">Below</b> ${esc(r.downside)}</p>` : ""}
+          ${r.cb ? `<p class="muted">Watched by ${esc(r.cb)}</p>` : ""}</div></details>`).join("") + `</div>`;
+  }).join("") + `<p class="foot-note muted">Times CET. Previous and consensus from the desk's calendar (Nasdaq, ForexFactory, ONS, official CB calendars); tap a row for what a surprise would mean.</p>`;
 }
 
 // ---------------------------------------------------------------- the desk
