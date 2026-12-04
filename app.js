@@ -284,5 +284,29 @@ async function loadStatus() {
   setTimeout(loadStatus, live ? 60e3 : 300e3);   // Pages rebuilds in ~1 min; no point polling faster
 }
 
+// ---------------------------------------------------------------- theme
+// Auto (follows the system) -> Light -> Dark; remembered on this device. The first paint is set
+// by the inline script in index.html; app.css reads data-theme (forced) or the system (auto).
+const THEMES = ["auto", "light", "dark"], THEME_LABEL = {auto: "Auto (system)", light: "Light", dark: "Dark"};
+const darkMq = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(pref) {
+  const root = document.documentElement;
+  root.dataset.themePref = pref;
+  if (pref === "auto") delete root.dataset.theme; else root.dataset.theme = pref;
+  const dark = pref === "dark" || (pref === "auto" && darkMq.matches);
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0E141B" : "#1F3A5F";
+  const next = THEMES[(THEMES.indexOf(pref) + 1) % THEMES.length];
+  const btn = $("#theme-btn");
+  btn.title = `Theme: ${THEME_LABEL[pref]} · tap for ${THEME_LABEL[next]}`;
+  btn.setAttribute("aria-label", btn.title);
+}
+$("#theme-btn").addEventListener("click", () => {
+  const pref = THEMES[(THEMES.indexOf(document.documentElement.dataset.themePref) + 1) % THEMES.length];
+  try { localStorage.setItem("ms-theme", pref); } catch (e) {}
+  applyTheme(pref);
+});
+darkMq.addEventListener("change", () => applyTheme(document.documentElement.dataset.themePref));
+applyTheme(document.documentElement.dataset.themePref || "auto");
+
 loadReports();
 loadStatus();
