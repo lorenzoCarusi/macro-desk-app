@@ -35,7 +35,7 @@ const cet = iso => new Date(iso).toLocaleTimeString("en-GB", {hour: "2-digit", m
 // ---------------------------------------------------------------- routing
 // #            today          #office   the desk          #archive   archive
 // #read/<date> the report inside the app (iframe), with Back, PDF and open-in-window
-const TABS = ["today", "office", "archive"];
+const TABS = ["today", "notes", "office", "archive"];
 let lastTab = "today";
 
 function show(view) {
@@ -44,10 +44,16 @@ function show(view) {
   if (TABS.includes(view)) lastTab = view;
 }
 
-function openReader(date, edition) {
+function openReader(date, edition, section) {
   const base = `reports/${date}/`;
   const frame = $("#reader-frame");
-  if (frame.dataset.date !== date) { frame.src = base + "macro-summary.html"; frame.dataset.date = date; }
+  const want = base + "macro-summary.html" + (section ? `#s${section}` : "");
+  if (frame.dataset.src !== want) {
+    if (frame.dataset.date === date && section && frame.contentWindow) {
+      try { frame.contentWindow.document.getElementById(`s${section}`).scrollIntoView(); } catch (e) { frame.src = want; }
+    } else frame.src = want;
+    frame.dataset.date = date; frame.dataset.src = want;
+  }
   $("#reader-title").textContent = fmtDate(date) + (edition && edition !== "daily" ? " · " + edition : "");
   $("#reader-pdf").href = base + "macro-summary.pdf";
   $("#reader-open").href = base + "macro-summary.html";
@@ -58,8 +64,8 @@ function openReader(date, edition) {
 const EDITIONS = {};
 function route() {
   const h = location.hash.slice(1);
-  const m = h.match(/^read\/(\d{4}-\d{2}-\d{2})$/);
-  if (m) return openReader(m[1], EDITIONS[m[1]]);
+  const m = h.match(/^read\/(\d{4}-\d{2}-\d{2})(?:\/s(\d+))?$/);
+  if (m) return openReader(m[1], EDITIONS[m[1]], m[2]);
   document.title = "Macro Summary";
   show(TABS.includes(h) ? h : "today");
 }
@@ -100,6 +106,7 @@ async function loadReports() {
   const k10 = (meta.key_numbers || []).find(k => /US 10Y/.test(k.label));
   if (k10) Office.ticker(floorEl, `US10Y ${k10.value}`);
   renderCalendar(meta.calendar);
+  renderNotes(meta, r.date);
   const wc = meta.what_changed || [];
   $("#changed").hidden = !wc.length;
   $("#changed").innerHTML = `<h2>What changed</h2><ul class="changed">${wc.map(w =>
@@ -109,6 +116,31 @@ async function loadReports() {
     <span class="links"><a href="#read/${x.date}">Read</a>${x.pdf ? `<a href="reports/${x.date}/macro-summary.pdf" target="_blank" rel="noopener">PDF</a>` : ""}</span></li>`).join("");
   list.forEach(x => EDITIONS[x.date] = x.edition);
   if (!$("#reader").hidden) route();   // refresh the reader title once editions are known
+}
+
+// ---------------------------------------------------------------- notes (one message per desk)
+const tagged = s => esc(s)
+  .replace(/\[(DATA|VIEW|SYNTH)\]/g, '<span class="tag t-$1">$1</span>')
+  .replace(/(^|\.\s)(DATA|VIEW|SYNTH):\s/g, '$1<span class="tag t-$2">$2</span>');
+const initials = n => n.split(/[\s&]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+
+function renderNotes(meta, date) {
+  const notes = meta.notes || [];
+  $("#notes-sub").textContent = notes.length
+    ? `${fmtDate(date)} · ${notes.length} desks · each desk's quick read, in report order`
+    : "Notes arrive with the next edition.";
+  $("#feed").innerHTML = notes.map((n, i) => {
+    const a = AGENTS.find(x => x.id === n.agent) || {name: n.agent, color: "#5B6878", role: ""};
+    const capo = n.agent === "capo";
+    const body = capo
+      ? `<p class="lead-line">${esc(n.text)}</p>${(n.bullets || []).length ? `<ul>${n.bullets.map((b, j) =>
+          `<li>${n.tags && n.tags[j] ? `<span class="tag t-${esc(n.tags[j])}">${esc(n.tags[j])}</span>` : ""}${esc(b)}</li>`).join("")}</ul>` : ""}`
+      : `<p>${tagged(n.text)}</p>`;
+    return `<li class="note${capo ? " capo" : ""}" style="--c:${a.color}">
+      <span class="av" aria-hidden="true">${esc(initials(a.name))}</span>
+      <div class="bub"><div class="who"><b>${esc(a.name)}</b><span>${esc(capo ? "Editor-in-chief" : (a.role || "").split(":")[0].replace(/\.$/, ""))}</span></div>
+        ${body}<a class="go" href="#read/${date}/s${n.section}">Open in the report →</a></div></li>`;
+  }).join("");
 }
 
 // ---------------------------------------------------------------- calendar (Today)

@@ -24,6 +24,7 @@
   </div>
   <nav class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-view="today">Today</button>
+    <button role="tab" aria-selected="false" data-view="notes">Notes</button>
     <button role="tab" aria-selected="false" data-view="office">Desk</button>
     <button role="tab" aria-selected="false" data-view="archive">Archive</button>
   </nav>
@@ -40,6 +41,11 @@
       <div class="zones" id="zones" role="tablist" aria-label="Filter by zone"></div>
       <div id="cal-list"></div>
     </div>
+  </section>
+
+  <section id="notes" class="view" hidden>
+    <div class="notes-head"><h2>Morning notes</h2><p class="muted" id="notes-sub">Each desk's quick read, in report order.</p></div>
+    <ol class="feed" id="feed"></ol>
   </section>
 
   <section id="office" class="view" hidden>
