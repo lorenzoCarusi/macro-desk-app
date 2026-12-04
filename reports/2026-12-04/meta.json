@@ -1,0 +1,79 @@
+{
+ "date": "2026-12-04",
+ "edition": "rehearsal-3",
+ "headline": "Fed priced for 25 bp on 9 Dec as US real yields drive bear flattening; payrolls today are the test.",
+ "key_numbers": [
+  {
+   "label": "US 2Y (%) · 3 Dec",
+   "value": 4.86,
+   "change": "+23 bp 1W",
+   "read": "Front end under pressure"
+  },
+  {
+   "label": "US 10Y (%) · 3 Dec",
+   "value": 5.08,
+   "change": "+16 bp 1W",
+   "read": "Above 5%"
+  },
+  {
+   "label": "Bund 10Y (%) · 4 Dec",
+   "value": 3.31,
+   "change": "-5 bp 1W",
+   "read": "Diverging from USTs"
+  },
+  {
+   "label": "BTP-Bund (bp) · 4 Dec",
+   "value": 81,
+   "change": "n/a (1 obs)",
+   "read": "Indicative: BTP Mar-35"
+  },
+  {
+   "label": "EUR/USD · 4 Dec",
+   "value": 1.0797,
+   "change": "-1.27% 1W",
+   "read": "USD bid, -1.7σ"
+  },
+  {
+   "label": "USD/JPY · 4 Dec",
+   "value": 161.15,
+   "change": "+0.99% 1W",
+   "read": "Intervention territory"
+  },
+  {
+   "label": "Brent ($) · 4 Dec",
+   "value": 90.88,
+   "change": "-4.78% 1W",
+   "read": "Risk premium fading"
+  },
+  {
+   "label": "Gold spot ($) · 4 Dec",
+   "value": 3650.6,
+   "change": "-0.10% 1W",
+   "read": "Real yields weigh"
+  }
+ ],
+ "what_changed": [
+  {
+   "tag": "DATA",
+   "text": "US 2Y 4.86% and 10Y 5.08% (FMP, 3 Dec) vs 4.74% / 4.93% in the 2 Dec edition (FRED, 30 Nov): 10Y now above 5%.",
+   "date": "as of 3 Dec",
+   "why": "front-end-led bear flattening extends into FOMC week"
+  },
+  {
+   "tag": "SYNTH",
+   "text": "Fed size reread: +25 bp on 9 Dec is priced (Kalshi 94% exactly 25 bp, 4 Dec; Nasdaq cons. 4.25%); the 2 Dec 'size unreconciled' rested on an Atlanta MPT average-SOFR bucket.",
+   "date": "4 Dec",
+   "why": "the debate is the path after 9 Dec, not the size"
+  },
+  {
+   "tag": "DATA",
+   "text": "Bund 10Y 3.31% (4 Dec) vs 3.41% in the 2 Dec edition while UST yields rose; EUR/USD 1.0797 vs 1.0853.",
+   "date": "as of 4 Dec",
+   "why": "US-Europe divergence after the euro-area HICP undershoot"
+  }
+ ],
+ "sheets": 18,
+ "status": "done",
+ "status_note": null,
+ "published_at": "2026-12-04T19:01:54Z"
+}
