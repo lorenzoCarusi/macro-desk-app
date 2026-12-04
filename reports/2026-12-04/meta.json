@@ -72,7 +72,7 @@
    "why": "US-Europe divergence after the euro-area HICP undershoot"
   }
  ],
- "sheets": 18,
+ "sheets": 12,
  "status": "done",
  "status_note": null,
  "calendar": {
@@ -349,5 +349,67 @@
    }
   }
  },
- "published_at": "2026-12-04T20:37:50Z"
+ "notes": [
+  {
+   "agent": "capo",
+   "section": 1,
+   "text": "Fed priced for 25 bp on 9 Dec as US real yields drive bear flattening; payrolls today are the test.",
+   "bullets": [
+    "US 2Y 4.86% and 10Y 5.08% (FMP, 3 Dec) vs 4.74% / 4.93% in the 2 Dec edition (FRED, 30 Nov): 10Y now above 5%.",
+    "Fed size reread: +25 bp on 9 Dec is priced (Kalshi 94% exactly 25 bp, 4 Dec; Nasdaq cons. 4.25%); the 2 Dec 'size unreconciled' rested on an Atlanta MPT average-SOFR bucket.",
+    "Bund 10Y 3.31% (4 Dec) vs 3.41% in the 2 Dec edition while UST yields rose; EUR/USD 1.0797 vs 1.0853."
+   ],
+   "tags": [
+    "DATA",
+    "SYNTH",
+    "DATA"
+   ]
+  },
+  {
+   "agent": "narrative",
+   "section": 2,
+   "text": "SYNTH: US strength and Fed hike pricing drive a real-yield bear flattening and a firm dollar; Europe softens yet the ECB is set to hike. Dominant narrative (ING 1 Dec, MUFG 4 Dec): 'higher from here' in the US, strengthening; +25 bp on 9 Dec priced, 50 bp a tail; Apollo (1 Dec) argues no hike. Payrolls today unreleased."
+  },
+  {
+   "agent": "macro-news",
+   "section": 3,
+   "text": "[DATA] Euro-area Nov HICP flash 3.7% (cons. 3.8%, rel. 1 Dec) and core 2.4% undershot; US ISM services 55.8 beat 54.6 (rel. 3 Dec). [VIEW] Lane (2 Dec) favours a 25 bp ECB hike. [SYNTH] US payrolls today 14:30 CET (cons. 92K) set the Fed 9 Dec tone."
+  },
+  {
+   "agent": "central-banks",
+   "section": 4,
+   "text": "Fed 9 Dec: +25bp priced (Kalshi 94% exactly 25bp, 5% 50bp+; ING). Atlanta MPT (2 Dec): 99% that average SOFR to mid-March exceeds today's range. ECB 17 Dec hike ~97% (Polymarket, C; Lane: 'prudent'). BoE hike 64-68% (OIS vs Bank Rate), 78% Polymarket (C). BoJ ~98% (TONA). Desk model: hold 63.0%, hike 32.9%."
+  },
+  {
+   "agent": "calendar",
+   "section": 5,
+   "text": "NFP today 14:30 CET (cons. 92K, prev. 165K) is unreleased; treat as scenarios. It is the last major input before the 9 Dec FOMC (with SEP); US CPI on 10 Dec shapes the January path. ECB and BoE 17 Dec and BoJ 18 Dec follow; UK CPI 16 Dec is the key BoE input."
+  },
+  {
+   "agent": "growth-cycle",
+   "section": 2,
+   "text": "DATA: US growth firm (Q3 GDP 4.3%, ISM services 55.8, GDPNow Q4 3.1%) while core PCE rose to 3.26%. Euro area PMI 51.9 masks France 47.1 and Italy 49.2; core HICP eased to 2.4%. UK core CPI steady at 2.8%. NY Fed nowcast unavailable (stale)."
+  },
+  {
+   "agent": "bonds",
+   "section": 7,
+   "text": "US front end leads the sell-off: 2Y +23 bp on the week to 4.86%, 10Y 5.08% (3 Dec). Bund 10Y fell 5 bp to 3.31% (4 Dec) after the lower HICP flash. Real yields drive the US move (10Y real 2.91%, +31 bp in a month, 2 Dec); breakevens slipped. Fed on 9 Dec and payrolls today are the tests."
+  },
+  {
+   "agent": "currencies",
+   "section": 9,
+   "text": "DXY 105.27 (+1.2% 1W) as EUR/USD falls to 1.0797 (-1.7 sigma) with the US-DE 2Y gap at 171 bp (2 Dec). USD/JPY 161.15 is above 160, with intervention risk flagged by MUFG and ING. NFP today (14:30 CET) is the swing factor."
+  },
+  {
+   "agent": "commodities",
+   "section": 10,
+   "text": "Brent 90.88 (-4.8% 1W) fell with flat breakevens, which we read as supply and risk driving oil. Spot gold 3650.6 (futures ~3672) is -11.3% in a month as US 10Y real yields rose 31 bp to 2.91%. A strong dollar (DXY 105.3) adds pressure. NFP today and FOMC 9 Dec are the swing factors."
+  },
+  {
+   "agent": "analysts-risks",
+   "section": 6,
+   "text": "Views lean bearish on duration: Yardeni (2 Dec, free preview) wants another 50bp of Fed hikes and ING (1 Dec) targets US 10Y 5.25%; Amundi (4 Dec) is only cautiously constructive. Markets price 25bp; 50bp is a tail. VIX 18.46 (3 Dec), MOVE 92.7 calm, SKEW 155. Risks: hot NFP, USD/JPY 161, weak French/Italian PMIs."
+  }
+ ],
+ "published_at": "2026-12-04T20:56:48Z"
 }
