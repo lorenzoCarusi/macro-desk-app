@@ -31,22 +31,53 @@ const get = p => fetch(`${p}?v=${Date.now()}`, {cache: "no-store"}).then(r => r.
 const fmtDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", year: "numeric"});
 const cet = iso => new Date(iso).toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome"});
 
-// ---------------------------------------------------------------- tabs
+// ---------------------------------------------------------------- routing
+// #            today          #office   the desk          #archive   archive
+// #read/<date> the report inside the app (iframe), with Back, PDF and open-in-window
+const TABS = ["today", "office", "archive"];
+let lastTab = "today";
+
 function show(view) {
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
   document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== view);
-  try { history.replaceState(null, "", "#" + view); } catch (e) {}
+  if (TABS.includes(view)) lastTab = view;
 }
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => show(b.dataset.view));
-const fromHash = () => show(["office", "archive"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "today");
-window.addEventListener("hashchange", fromHash);
-if (location.hash) fromHash();
+
+function openReader(date, edition) {
+  const base = `reports/${date}/`;
+  const frame = $("#reader-frame");
+  if (frame.dataset.date !== date) { frame.src = base + "macro-summary.html"; frame.dataset.date = date; }
+  $("#reader-title").textContent = fmtDate(date) + (edition && edition !== "daily" ? " · " + edition : "");
+  $("#reader-pdf").href = base + "macro-summary.pdf";
+  $("#reader-open").href = base + "macro-summary.html";
+  show("reader");
+  document.title = `Macro Summary · ${date}`;
+}
+
+const EDITIONS = {};
+function route() {
+  const h = location.hash.slice(1);
+  const m = h.match(/^read\/(\d{4}-\d{2}-\d{2})$/);
+  if (m) return openReader(m[1], EDITIONS[m[1]]);
+  document.title = "Macro Summary";
+  show(TABS.includes(h) ? h : "today");
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { location.hash = b.dataset.view === "today" ? "" : b.dataset.view; });
+// Back returns to the page the reader was opened from; on a direct link (e.g. from Telegram) it goes to Today.
+let openedInApp = false;
+$("#reader-back").onclick = () => { if (openedInApp) history.back(); else location.hash = ""; };
+window.addEventListener("hashchange", e => {
+  openedInApp = /#read\//.test(location.hash) && !/#read\//.test(new URL(e.oldURL).hash);
+  route();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#reader").hidden) $("#reader-back").click(); });
+route();
 
 // ---------------------------------------------------------------- today + archive
 function links(r) {
   const base = `reports/${r.date}/`;
-  return `<a class="btn primary" href="${base}macro-summary.html">Read online</a>` +
-         (r.pdf ? `<a class="btn" href="${base}macro-summary.pdf">PDF${r.sheets ? ` · ${r.sheets} pages` : ""}</a>` : "");
+  return `<a class="btn primary" href="#read/${r.date}">Read the report</a>` +
+         (r.pdf ? `<a class="btn" href="${base}macro-summary.pdf" target="_blank" rel="noopener">PDF${r.sheets ? ` · ${r.sheets} pages` : ""}</a>` : "");
 }
 
 async function loadReports() {
@@ -71,7 +102,9 @@ async function loadReports() {
     `<li><span class="tag">${esc(w.tag)}</span>${esc(w.text)}${w.why ? ` <span class="muted">— ${esc(w.why)}</span>` : ""}</li>`).join("")}</ul>`;
   $("#reports").innerHTML = list.map(x => `<li><span class="d">${esc(fmtDate(x.date))}</span>
     <span class="h">${esc(x.headline || "")}</span>
-    <span class="links"><a href="reports/${x.date}/macro-summary.html">Read</a>${x.pdf ? `<a href="reports/${x.date}/macro-summary.pdf">PDF</a>` : ""}</span></li>`).join("");
+    <span class="links"><a href="#read/${x.date}">Read</a>${x.pdf ? `<a href="reports/${x.date}/macro-summary.pdf" target="_blank" rel="noopener">PDF</a>` : ""}</span></li>`).join("");
+  list.forEach(x => EDITIONS[x.date] = x.edition);
+  if (!$("#reader").hidden) route();   // refresh the reader title once editions are known
 }
 
 // ---------------------------------------------------------------- the desk
