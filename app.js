@@ -38,7 +38,9 @@ function show(view) {
   try { history.replaceState(null, "", "#" + view); } catch (e) {}
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => show(b.dataset.view));
-if (["office", "archive"].includes(location.hash.slice(1))) show(location.hash.slice(1));
+const fromHash = () => show(["office", "archive"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "today");
+window.addEventListener("hashchange", fromHash);
+if (location.hash) fromHash();
 
 // ---------------------------------------------------------------- today + archive
 function links(r) {
