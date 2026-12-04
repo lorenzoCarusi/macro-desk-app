@@ -51,24 +51,62 @@ ul{padding-left:18px;margin:8px 0}
 .pill{font:600 11px Inter;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--line);color:var(--muted)}
 .pill.live{background:var(--work);color:#fff} .pill.ok{background:var(--done);color:#fff} .pill.bad{background:var(--down);color:#fff}
 .office-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
-/* the office floor */
-.floor{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;padding:14px;border-radius:12px;
-  background:repeating-linear-gradient(45deg,transparent 0 14px,color-mix(in srgb,var(--line) 45%,transparent) 14px 15px);border:1px dashed var(--line)}
-.desk{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px;min-height:92px;transition:border-color .4s}
-.desk.capo{grid-column:1/-1;display:flex;gap:12px;align-items:center;min-height:auto}
-.desk .who{font-weight:600;font-size:13px} .desk .what{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
-.desk .lamp{position:absolute;top:10px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--idle)}
-.desk .screen{width:38px;height:24px;border-radius:4px;background:var(--line);margin-bottom:7px;position:relative;overflow:hidden}
-.desk.capo .screen{margin:0;flex:none}
-.desk.working{border-color:var(--work)}
-.desk.working .lamp{background:var(--work);animation:pulse 1.2s ease-in-out infinite}
-.desk.working .screen::after{content:"";position:absolute;left:4px;right:4px;height:2px;top:5px;background:var(--work);
-  box-shadow:0 5px 0 var(--work),0 10px 0 var(--work);animation:type 1.6s steps(6) infinite}
-.desk.done .lamp{background:var(--done)} .desk.done .screen{background:color-mix(in srgb,var(--done) 30%,var(--line))}
-.desk.failed{border-color:var(--down)} .desk.failed .lamp{background:var(--down)}
-@keyframes pulse{50%{transform:scale(1.5);opacity:.55}}
-@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@media (prefers-reduced-motion:reduce){.desk .lamp,.desk .screen::after{animation:none!important}}
+/* ---------- the desk: isometric trading floor (office.js) ---------- */
+.floor{margin:0 -6px;border-radius:12px;overflow:hidden;background:#141A26;line-height:0}
+.floor svg{display:block;width:100%;height:auto;-webkit-tap-highlight-color:transparent}
+.floor .tile{stroke:#323C52;stroke-width:.6}
+.floor .chart{fill:none;stroke:#E9C46A;stroke-width:1.6;stroke-linejoin:round}
+.floor .ticker{font:600 7.5px "IBM Plex Mono",ui-monospace,monospace;fill:#7CF0A8;letter-spacing:.04em}
+.floor .glasslabel{font:600 6.5px Inter,sans-serif;fill:rgba(220,235,255,.75);letter-spacing:.12em}
+.floor .lampglow{mix-blend-mode:screen;opacity:.5}
+.floor .leaves{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+.floor .agent{cursor:pointer}
+.floor .hit{fill:transparent}
+.floor .body{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 4.5s ease-in-out infinite}
+.floor .agent:nth-of-type(odd) .body{animation-delay:-2s}
+.floor .scrline{fill:none;stroke:#3E5C86;stroke-width:1;opacity:.5}
+.floor .bubble,.floor .check,.floor .nametag{opacity:0;transition:opacity .3s;pointer-events:none}
+.floor .bubble circle{fill:#2F6FD6}
+.floor .ntbg{fill:#0F1726;stroke:#E9C46A;stroke-width:1}
+.floor .nt{font:600 7px Inter,sans-serif;fill:#fff}
+/* working: screens on, typing arms, thinking bubble */
+.floor .working .scr{fill:url(#scrOn)}
+.floor .working .scrline{stroke:#CFE6FF;opacity:1;stroke-dasharray:40;animation:draw 2.4s linear infinite}
+.floor .working .arms{animation:type .35s steps(2) infinite}
+.floor .working .bubble{opacity:1}
+.floor .bubble .d2{animation-delay:.2s}.floor .bubble .d3{animation-delay:.4s}
+.floor .working .bubble circle{animation:dot 1.2s ease-in-out infinite}
+.floor .done .scr{fill:#173A2C}
+.floor .done .check{opacity:1}
+.floor .failed .scr{fill:#5A1E1E}
+.floor .selected .nametag{opacity:1}
+.floor .selected .check,.floor .selected .bubble{opacity:0}
+@keyframes breathe{50%{transform:translateY(-.6px)}}
+@keyframes type{50%{transform:translateY(-.8px)}}
+@keyframes dot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+@keyframes sway{50%{transform:rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.floor *{animation:none!important}}
+.steps{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:0 0 10px}
+.steps span{height:5px;border-radius:3px;background:var(--line)}
+.steps .ok{background:var(--done)} .steps .now{background:var(--work);animation:pulse 1.2s ease-in-out infinite} .steps .stop{background:var(--warn)}
+@keyframes pulse{50%{opacity:.45}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 4px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font:500 13px Inter,sans-serif;padding:7px 10px;border-radius:99px;cursor:pointer;min-height:36px}
+.chip i{width:9px;height:9px;border-radius:50%} .chip b{width:6px;height:6px;border-radius:50%;background:var(--idle)}
+.chip.working b{background:var(--work);animation:pulse 1.2s infinite} .chip.done b{background:var(--done)} .chip.failed b{background:var(--down)}
+.chip.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.agent-card{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.agent-card p{margin:6px 0;font-size:14px}
+.ac-head{display:flex;gap:10px;align-items:center}
+.ac-head>i{width:14px;height:14px;border-radius:50%;flex:none}
+.ac-head h3{margin:0 0 2px;font:600 16px "Source Serif 4",serif}
+.ac-head>div{flex:1}
+.ac-head .x{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
+.tl-head{font:600 13px Inter,sans-serif;color:var(--muted);margin:16px 0 0;text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:560px){.card{padding:14px}.floor{margin:0 -8px}}
 .timeline{list-style:none;padding:0;margin:14px 0 0;font-size:13px}
 .timeline li{display:grid;grid-template-columns:52px 92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
 .timeline .t{color:var(--muted);font-variant-numeric:tabular-nums} .timeline .p{font-weight:600}
