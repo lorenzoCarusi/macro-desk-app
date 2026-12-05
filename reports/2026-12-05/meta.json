@@ -1,7 +1,7 @@
 {
  "date": "2026-12-05",
- "edition": "rehearsal-4",
- "headline": "Payrolls fall 6K, yet markets still price a 25 bp Fed hike on 9 Dec; front-end yields drop 7 bp.",
+ "edition": "rehearsal-5",
+ "headline": "The Fed hikes through a payroll miss; its 2027 path is now exposed",
  "key_numbers": [
   {
    "label": "US 2Y (%) · 4 Dec",
@@ -55,9 +55,9 @@
  "what_changed": [
   {
    "tag": "DATA",
-   "text": "US Nov payrolls -6K vs 92K consensus (BLS); Sep/Oct revised down 78K, but unemployment fell to 4.0% (cons. 4.1%) and AHE slowed to 0.2% m/m.",
+   "text": "US Nov payrolls -6K vs 92K consensus with 78K of downward revisions, but unemployment fell to 4.0%.",
    "date": "rel. 4 Dec",
-   "why": "yesterday's test came in weak: hiring stalls while unemployment falls"
+   "why": "yesterday's test came in weak; the hike case rests on unemployment"
   },
   {
    "tag": "DATA",
@@ -72,225 +72,261 @@
    "why": "equity risk-off returns; the dollar barely reacted to weak data"
   }
  ],
- "sheets": 13,
+ "sheets": 16,
  "status": "done",
  "status_note": null,
  "calendar": {
   "rows": [
    {
     "date": "2026-12-08",
-    "time_cet": "00:50",
+    "time_cet": null,
     "zone": "JP",
-    "release": "GDP q/q, Q3 revised",
+    "release": "GDP Q3 revised, q/q (annualised -0.1)",
     "cb": "BoJ",
-    "prev": "0.0%",
-    "cons": "0.0% (Nasdaq); FF n/a",
-    "upside": "Firmer growth supports BoJ hike case",
-    "downside": "Weaker growth eases 18 Dec hike pressure",
+    "prev": "0.0",
+    "cons": "0.0",
+    "upside": "Firmer demand supports a 18 Dec hike",
+    "downside": "Weaker external demand argues for a slower BoJ",
     "cb_decision": false
    },
    {
     "date": "2026-12-09",
-    "time_cet": "20:00",
+    "time_cet": null,
     "zone": "US",
-    "release": "FOMC decision + SEP/dots (statement 20:00, presser 20:30); range 3.75-4.00%, prev. = upper bound",
+    "release": "FOMC decision, upper bound (20:00 CET)",
     "cb": "Fed",
-    "prev": "4.0",
-    "cons": "4.25% upper, i.e. +25bp (Nasdaq); FF n/a",
-    "upside": "Hike plus higher dots: front-end yields and USD up",
-    "downside": "Hold or lower dots after -6K NFP: yields fall",
+    "prev": "4.00",
+    "cons": "4.25",
+    "upside": "Hike delivered; little new, priced at 98%",
+    "downside": "Hold would unwind priced tightening, front end rallies",
     "cb_decision": true
    },
    {
-    "date": "2026-12-10",
-    "time_cet": "14:30",
+    "date": "2026-12-09",
+    "time_cet": null,
     "zone": "US",
-    "release": "CPI m/m, Nov",
+    "release": "FOMC SEP median dots, 2026 / 2027 / 2028 / 2029",
     "cb": "Fed",
-    "prev": "0.35% (Oct)",
+    "prev": "4.1 / 4.1 / 3.9 / 3.6",
     "cons": "n/a",
-    "upside": "Hot print firms hike pricing, 2Y yield up",
-    "downside": "Soft print revives easing bets, curve bull-steepens",
+    "upside": "Higher dots reprice 2027 hikes, curve flattens",
+    "downside": "Lower dots validate payroll weakness, bull steepening",
     "cb_decision": false
    },
    {
     "date": "2026-12-10",
-    "time_cet": "14:30",
+    "time_cet": null,
     "zone": "US",
-    "release": "CPI y/y, Nov",
+    "release": "CPI Nov, m/m",
     "cb": "Fed",
-    "prev": "3.7% (Sep; Oct y/y not in series)",
+    "prev": "0.35 (Oct)",
     "cons": "n/a",
-    "upside": "Re-acceleration reinforces hawkish Fed reaction",
-    "downside": "Disinflation lowers terminal-rate pricing",
+    "upside": "Re-accelerating prices lift January hike odds",
+    "downside": "Soft print eases pressure after payroll miss",
     "cb_decision": false
    },
    {
     "date": "2026-12-10",
-    "time_cet": "14:30",
+    "time_cet": null,
     "zone": "US",
-    "release": "Core CPI m/m, Nov",
+    "release": "CPI Nov, y/y",
     "cb": "Fed",
-    "prev": "0.30% (Oct)",
+    "prev": "3.7 (Sep)",
     "cons": "n/a",
-    "upside": "Above 0.3% keeps services inflation concern alive",
-    "downside": "Below 0.3% supports hold or dovish dots",
+    "upside": "Higher y/y keeps real-rate pressure on long end",
+    "downside": "Lower y/y supports front-end rally",
     "cb_decision": false
    },
    {
     "date": "2026-12-10",
-    "time_cet": "14:30",
+    "time_cet": null,
     "zone": "US",
-    "release": "Core CPI y/y, Nov",
+    "release": "Core CPI Nov, m/m",
     "cb": "Fed",
-    "prev": "2.6% (Sep; Oct y/y not in series)",
+    "prev": "0.30 (Oct)",
     "cons": "n/a",
-    "upside": "Higher core drives real yields and USD up",
-    "downside": "Lower core eases pressure on long end",
+    "upside": "Core above 0.3 hardens 2027 path",
+    "downside": "Core below 0.3 shifts balance to dovish",
     "cb_decision": false
    },
    {
     "date": "2026-12-14",
-    "time_cet": "00:50",
+    "time_cet": null,
     "zone": "JP",
-    "release": "Tankan large manufacturers DI, Q4",
+    "release": "Tankan large manufacturers index",
     "cb": "BoJ",
     "prev": "24",
     "cons": "n/a",
-    "upside": "Strong sentiment supports BoJ tightening",
-    "downside": "Weak sentiment gives BoJ reason to wait",
+    "upside": "Strong survey backs BoJ hike on 18 Dec",
+    "downside": "Weak survey lowers hike conviction, JPY softer",
     "cb_decision": false
    },
    {
     "date": "2026-12-15",
-    "time_cet": "08:00",
+    "time_cet": null,
     "zone": "UK",
-    "release": "ILO unemployment rate",
+    "release": "Unemployment rate (3M)",
     "cb": "BoE",
-    "prev": "4.6% (Aug; series stale)",
+    "prev": "4.6",
     "cons": "n/a",
-    "upside": "Tight labour market: gilts sell off, BoE hawkish",
-    "downside": "Rising slack: dovish MPC tilt, gilts rally",
+    "upside": "Stable labour market keeps BoE restrictive",
+    "downside": "Rising rate gives doves a case",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-15",
+    "time_cet": null,
+    "zone": "UK",
+    "release": "Average earnings ex bonus, y/y",
+    "cb": "BoE",
+    "prev": "3.5",
+    "cons": "n/a",
+    "upside": "Wage strength undermines easing bias",
+    "downside": "Slower pay supports gradual easing path",
     "cb_decision": false
    },
    {
     "date": "2026-12-16",
-    "time_cet": "08:00",
+    "time_cet": null,
     "zone": "UK",
-    "release": "CPI m/m, Nov",
+    "release": "CPI Nov, y/y",
     "cb": "BoE",
-    "prev": "0.5%",
+    "prev": "3.6 (Oct)",
     "cons": "n/a",
-    "upside": "Hot print raises BoE hike odds",
-    "downside": "Soft print cuts BoE hike odds",
+    "upside": "Hotter headline hardens BoE vote split",
+    "downside": "Cooler print opens room for dovish votes",
     "cb_decision": false
    },
    {
     "date": "2026-12-16",
-    "time_cet": "08:00",
+    "time_cet": null,
     "zone": "UK",
-    "release": "CPI y/y, Nov",
+    "release": "CPI Nov, m/m",
     "cb": "BoE",
-    "prev": "3.6% (Oct)",
+    "prev": "0.5",
     "cons": "n/a",
-    "upside": "Above 3.6% pressures MPC to tighten",
-    "downside": "Below 3.6% eases pressure before 17 Dec",
+    "upside": "Large monthly gain feeds hawkish votes",
+    "downside": "Small gain eases pressure ahead of decision",
     "cb_decision": false
    },
    {
     "date": "2026-12-16",
-    "time_cet": "08:00",
+    "time_cet": null,
     "zone": "UK",
-    "release": "Core CPI y/y, Nov",
+    "release": "Core CPI Nov, y/y",
     "cb": "BoE",
-    "prev": "2.8% (Oct)",
+    "prev": "2.8 (Oct)",
     "cons": "n/a",
-    "upside": "Sticky core hardens BoE stance",
-    "downside": "Core below 2.8% supports hold",
+    "upside": "Core above 2.8 hardens hawkish dissent",
+    "downside": "Core below 2.8 supports dovish tilt",
     "cb_decision": false
    },
    {
     "date": "2026-12-16",
-    "time_cet": "10:00",
+    "time_cet": null,
     "zone": "EA",
-    "release": "HCOB flash composite PMI, Dec (DE prev 55.9, FR 47.1)",
+    "release": "HCOB flash composite PMI Dec",
     "cb": "ECB",
     "prev": "51.9",
     "cons": "n/a",
-    "upside": "Resilient activity backs hawkish ECB tone",
-    "downside": "Weak FR/DE data reinforces ECB caution",
+    "upside": "Resilient activity lets ECB stay on hold",
+    "downside": "Weak PMI revives ECB easing talk",
     "cb_decision": false
    },
    {
     "date": "2026-12-16",
-    "time_cet": "10:30",
-    "zone": "UK",
-    "release": "S&P Global flash composite PMI, Dec",
-    "cb": "BoE",
-    "prev": "53.4",
-    "cons": "n/a",
-    "upside": "Strong activity adds to BoE hawkishness",
-    "downside": "Slowdown eases pressure on MPC",
-    "cb_decision": false
-   },
-   {
-    "date": "2026-12-16",
-    "time_cet": "14:30",
+    "time_cet": null,
     "zone": "US",
-    "release": "Retail sales m/m, Nov",
+    "release": "S&P Global flash composite PMI Dec",
     "cb": "Fed",
-    "prev": "0.2%",
+    "prev": "53.7",
     "cons": "n/a",
-    "upside": "Strong consumer limits easing; yields up",
-    "downside": "Weak spending confirms labour-led slowdown",
+    "upside": "Solid activity backs hawkish Fed after FOMC",
+    "downside": "Weak PMI reinforces labour-market slowdown narrative",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-16",
+    "time_cet": null,
+    "zone": "US",
+    "release": "Retail sales Nov, m/m",
+    "cb": "Fed",
+    "prev": "0.2",
+    "cons": "n/a",
+    "upside": "Strong spending lifts term premium and USD",
+    "downside": "Weak spending confirms demand cooling, curve bull-steepens",
     "cb_decision": false
    },
    {
     "date": "2026-12-17",
-    "time_cet": "13:00",
-    "zone": "UK",
-    "release": "BoE Bank Rate decision (MPC vote)",
-    "cb": "BoE",
-    "prev": "4.00%",
-    "cons": "n/a",
-    "upside": "Hike or hawkish vote split: GBP and gilt yields up",
-    "downside": "Hold with dovish split: gilts rally, GBP lower",
-    "cb_decision": true
-   },
-   {
-    "date": "2026-12-17",
-    "time_cet": "14:15",
+    "time_cet": null,
     "zone": "EA",
-    "release": "ECB decision (DFR; presser follows)",
+    "release": "HICP Nov final, y/y (11:00 CET)",
     "cb": "ECB",
-    "prev": "DFR 2.50% (MRO 2.65%)",
+    "prev": "3.7 (Nov)",
     "cons": "n/a",
-    "upside": "Hawkish guidance lifts Bund and BTP yields",
-    "downside": "Dovish tone compresses yields, EUR lower",
+    "upside": "Upward revision to flash would harden ECB",
+    "downside": "Confirmation leaves disinflation intact",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-17",
+    "time_cet": null,
+    "zone": "EA",
+    "release": "Core HICP Nov final, y/y",
+    "cb": "ECB",
+    "prev": "2.4 (Nov)",
+    "cons": "n/a",
+    "upside": "Upward revision weakens easing case",
+    "downside": "Confirmation supports dovish guidance",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-17",
+    "time_cet": null,
+    "zone": "UK",
+    "release": "BoE Bank Rate decision (13:00 CET)",
+    "cb": "BoE",
+    "prev": "4.00",
+    "cons": "n/a",
+    "upside": "Hawkish vote split lifts gilt yields",
+    "downside": "Dovish split steepens gilt curve",
+    "cb_decision": true
+   },
+   {
+    "date": "2026-12-17",
+    "time_cet": null,
+    "zone": "EA",
+    "release": "ECB deposit facility rate (14:15 CET)",
+    "cb": "ECB",
+    "prev": "2.50",
+    "cons": "n/a",
+    "upside": "Hawkish staff projections lift Bund yields",
+    "downside": "Lower inflation projections open easing path",
     "cb_decision": true
    },
    {
     "date": "2026-12-18",
-    "time_cet": "00:30",
+    "time_cet": null,
     "zone": "JP",
-    "release": "National core CPI y/y, Nov",
+    "release": "CPI Nov, national y/y (00:30 CET)",
     "cb": "BoJ",
-    "prev": "2.2% (headline 2.3%)",
+    "prev": "2.4 (Oct)",
     "cons": "n/a",
-    "upside": "Firm inflation cements BoJ hike, JGB yields up",
-    "downside": "Soft core weakens hike case, JPY lower",
+    "upside": "Faster inflation cements BoJ hike, JPY firmer",
+    "downside": "Slower CPI weakens case, intervention risk rises",
     "cb_decision": false
    },
    {
     "date": "2026-12-18",
-    "time_cet": "04:00",
+    "time_cet": null,
     "zone": "JP",
-    "release": "BoJ rate decision",
+    "release": "BoJ policy rate decision",
     "cb": "BoJ",
-    "prev": "1.25%",
+    "prev": "1.25",
     "cons": "n/a",
-    "upside": "Hike lifts JGB yields; JPY support near 160",
-    "downside": "Hold keeps USD/JPY pressure, intervention risk",
+    "upside": "Hike signals further tightening, JGB yields rise",
+    "downside": "Hold lifts USD/JPY towards intervention levels",
     "cb_decision": true
    }
   ],
@@ -329,9 +365,9 @@
   {
    "agent": "capo",
    "section": 1,
-   "text": "Payrolls fall 6K, yet markets still price a 25 bp Fed hike on 9 Dec; front-end yields drop 7 bp.",
+   "text": "The Fed hikes through a payroll miss; its 2027 path is now exposed",
    "bullets": [
-    "US Nov payrolls -6K vs 92K consensus (BLS); Sep/Oct revised down 78K, but unemployment fell to 4.0% (cons. 4.1%) and AHE slowed to 0.2% m/m.",
+    "US Nov payrolls -6K vs 92K consensus with 78K of downward revisions, but unemployment fell to 4.0%.",
     "US 2Y 4.79% and 10Y 5.01% (FMP, 4 Dec) vs 4.86% / 5.08% in yesterday's edition (3 Dec): -7 bp each after payrolls.",
     "VIX 21.67 vs 18.46 in yesterday's edition; USD/JPY 160.68 (flat d/d), EUR/USD 1.0831 (+0.08% d/d)."
    ],
@@ -344,48 +380,48 @@
   {
    "agent": "narrative",
    "section": 2,
-   "text": "SYNTH: the Fed hikes into a cooling labour market. Payrolls -6K (rel. 4 Dec) did not dislodge a priced 9 Dec hike; ING and MUFG (4 Dec) expect 25 bp but see fewer hikes after, so the 'higher from here' story weakens at the margin. Apollo (4 Dec) keeps higher for longer."
+   "text": "Four central banks hike into softening growth signals. December is not the mispricing: rules back the Fed. The exposed leg is the US path beyond January (Kalshi 61%, tier C, pre-payrolls; MPT 4.77% for June 2027) while copper, AUD and breakevens price a slowdown. The BoE, 63% on OIS, is the only front end already leaning that way."
   },
   {
    "agent": "macro-news",
    "section": 3,
-   "text": "US November payrolls fell 6K (consensus 92K), yet unemployment slipped to 4.0% and wages rose 0.2% m/m (BLS, rel. 4 Dec). UST 2Y fell 7 bp to 4.79% and 10Y to 5.01% as of 4 Dec; VIX 21.67. ECB's Lane favours a 25 bp hike at the next meeting; euro-area flash HICP eased to 3.7%."
+   "text": "US November payrolls fell 6K against 92K expected [c1], yet unemployment dropped to 4.0% [c3] on weak labour supply. We think the FOMC weights unemployment over payrolls on 9 Dec, so the hike case survives, though our model is less hawkish than markets (p.4) [c12]. Ueda keeps the BoJ on a rising path [c18]."
   },
   {
    "agent": "central-banks",
    "section": 4,
-   "text": "Fed +25 bp on 9 Dec still priced after payrolls of -6K: +25 bp 96.75% (Polymarket, tier C, 5 Dec, source under review). Atlanta MPT (tier A, 3 Dec, pre-payrolls) measures average SOFR, not move size. ECB 17 Dec hike ~98% (C); BoJ 18 Dec ~86-98%; BoE 17 Dec 64% (OIS) vs 79% (C). Desk model: hold 61%, hike 35%."
+   "text": "Fed 9 Dec hike: before payrolls, MPT and Kalshi priced it near 97-98%, and post-payrolls Polymarket (tier C) still shows 97.7%, because the rules key on the unemployment gap [c1][c3][c4][c6]. The BoE is least complete: OIS 63% vs Polymarket (tier C) 78.5% [c13][c14]. ECB 97.7% rests on one tier-C source [c17]; BoJ strip implies 90% or more [c15]."
   },
   {
    "agent": "calendar",
    "section": 5,
-   "text": "DATA: Fed decides 9 Dec 20:00 CET (SEP, presser 20:30); Nasdaq consensus is +25bp, after payrolls -6K vs 92K (rel. 4 Dec). US CPI follows 10 Dec (BLS), consensus n/a. Central-bank cluster: BoE and ECB 17 Dec, BoJ 18 Dec."
+   "text": "UK CPI (16 Dec) is the one inflation print that lands a day before its central bank. The Fed's 9 Dec hike is priced at about 98%, so the dots matter more than the decision. US CPI on 10 Dec sets the January path. BoJ 18 Dec follows Japan CPI by hours."
   },
   {
    "agent": "growth-cycle",
    "section": 2,
-   "text": "US Nov payrolls fell 6K (cons. 92K) yet unemployment slipped to 4.0% as participation eased to 61.8% (rel. 4 Dec, SYNTH: slowdown). Core PCE re-accelerated to 3.26% (Oct). Euro area PMIs diverge, Germany 55.9 vs France 47.1 (prior prints). GDPNow is unverified and the NY Fed nowcast is unavailable."
+   "text": "US: late expansion, labour cooling rather than collapsing (U6 7.5%, participation 61.8%) with Q3 GDP at 4.3% and core PCE 3.3%. Euro area two-speed: Germany PMI 55.9 against France 47.1. UK and Japan expanding. Cleveland Dec CPI nowcast 0.40% m/m. GDPNow undated; NY Fed nowcast unavailable."
   },
   {
    "agent": "bonds",
    "section": 7,
-   "text": "UST yields fell 7bp on Friday after the -6K payroll print (2Y 4.79%, 10Y 5.01%, 4 Dec) but remain higher on the week, led by real yields. Bund 10Y 3.31%. US 2s10s 22bp, 1Y z -1.9. BTP-Bund about 73bp, indicative. US 3Y/10Y/30Y auctions on 7, 8 and 10 Dec."
+   "text": "Treasuries sold off on front-end real yields, not breakevens: 2Y +25 bp, 10Y TIPS to a 52-week high [c3]. Friday's rally left 2s10s at 22 bp [c10] and UST-Bund near 170 bp, above +2 sigma [c12]. Supply on 7-10 Dec [c16] and the FOMC are the tests."
   },
   {
    "agent": "currencies",
    "section": 9,
-   "text": "DXY 104.90 (+0.8% w/w) rose despite payrolls of -6K vs 92K expected; the dollar barely reacted. EUR/USD 1.0831 and GBP/USD 1.2995 trend down. USD/JPY 160.68 is mixed and in MOF intervention territory ahead of the FOMC (9 Dec) and BoJ (18 Dec)."
+   "text": "Rates, not havens, drove the dollar: DXY +0.8% on the week, yen and franc sold, correlation with the US 2Y +0.51 [c2]. USD/JPY 160.68 is 2.8 yen below the close before MOF's July sale; TONA futures price roughly one BoJ hike by March [c15]. AUD at a 52-week low is the squeeze candidate."
   },
   {
    "agent": "commodities",
    "section": 10,
-   "text": "Brent -1.8% vs breakeven +1 bp (25 Nov-3 Dec); to 4 Dec Brent -4.0% with breakeven -4 bp: link unclear. Gold +6.0% while real yields rose 22 bp (25 Nov-3 Dec); gold spot 3,784 (+3.6% 1W to 4 Dec), trend down (spot below MA50 and MA200)."
+   "text": "Gold rose 3.6% on the week against a 22 bp rise in real yields and a firmer dollar: positioning and a crypto-weakness bid, not rates [c1][c2]. Brent fell 4.0% [c7] but 5Y breakevens lost only 4 bp [c8]; the equal 5y5y drop points to rates, not oil. EIA STEO on 8 Dec is the next oil anchor."
   },
   {
    "agent": "analysts-risks",
    "section": 6,
-   "text": "Post-payroll (NFP -6K vs 92K cons.), ING still sees a 9 Dec Fed hike but thinks the market prices too much tightening. Apollo is bearish on duration, PIMCO prefers 2-5Y. Risks: labour turning, USD/JPY 160.68 near ING's 162-163 intervention zone, risk-off. VIX 21.67 (+17% d/d), ES -1.6% on 4 Dec."
+   "text": "Street split on duration is narrow: PIMCO buys 2Y-5Y, Apollo fears the long end, Scotiabank still sees the hike. Equity vol (VIX 21.7, 0.71 of realised) is cheaper cover than rates vol (MOVE 90, 0.87). Risks: AI-credit, long-end supply, hawkish Fed repricing."
   }
  ],
- "published_at": "2026-12-05T04:33:42Z"
+ "published_at": "2026-12-05T23:25:49Z"
 }
