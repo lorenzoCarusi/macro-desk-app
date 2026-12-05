@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T11:11:06Z",
+ "updated": "2026-12-05T23:09:22Z",
  "lines": [
   {
    "t": "2026-12-05T10:41:39Z",
@@ -37,6 +37,12 @@
    "phase": "factcheck",
    "agent": "fact-checker",
    "msg": "Fact-check of all drafts and page-1 article started"
+  },
+  {
+   "t": "2026-12-05T23:09:21Z",
+   "phase": "factcheck",
+   "agent": "fact-checker",
+   "msg": "Fact-check resumed after usage limit (session 2): all drafts, page-1 article, desk views"
   }
  ]
 }
