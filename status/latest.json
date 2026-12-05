@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T23:25:49Z",
+ "updated": "2026-12-05T23:32:41Z",
  "lines": [
   {
    "t": "2026-12-05T10:41:39Z",
@@ -55,6 +55,12 @@
    "phase": "layout",
    "agent": "capo",
    "msg": "Fixes in, checks 0 errors; editor pass done; PDF rendered (16 sheets). Publishing."
+  },
+  {
+   "t": "2026-12-05T23:32:40Z",
+   "phase": "publish",
+   "agent": "capo",
+   "msg": "Rehearsal-5 edition pushed to the app (replaces rehearsal-4 of 5 Dec); Pages deploy re-triggered after a transient failu"
   }
  ]
 }
