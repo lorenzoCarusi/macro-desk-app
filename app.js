@@ -279,10 +279,19 @@ function renderCard() {
   card.querySelector(".x").onclick = () => pick(null);
 }
 
+// Every minute, always: the file is tiny, and polling slowly after a finished run meant the Desk
+// noticed a new run up to 5 minutes late (5 Dec). When a run reaches "done", Today reloads too.
+let lastSeen = null;
 async function loadStatus() {
-  const live = drawFloor(await get("status/latest.json"));
-  setTimeout(loadStatus, live ? 60e3 : 300e3);   // Pages rebuilds in ~1 min; no point polling faster
+  const st = await get("status/latest.json");
+  drawFloor(st);
+  const last = st && st.lines && st.lines[st.lines.length - 1];
+  const sig = last ? `${st.date}|${last.t}|${last.phase}` : null;
+  if (lastSeen && sig !== lastSeen && last && last.phase === "done") loadReports();
+  lastSeen = sig;
+  setTimeout(loadStatus, 60e3);
 }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStatus(); });
 
 // ---------------------------------------------------------------- theme
 // Auto (follows the system) -> Light -> Dark; remembered on this device. The first paint is set
