@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T23:20:25Z",
+ "updated": "2026-12-05T23:25:37Z",
  "lines": [
   {
    "t": "2026-12-05T10:41:39Z",
@@ -49,6 +49,12 @@
    "phase": "fixes",
    "agent": "capo",
    "msg": "Fact-check done: 436 figures, 26 views verified, 22 items rejected; 7 desks fixing (one round)"
+  },
+  {
+   "t": "2026-12-05T23:25:37Z",
+   "phase": "layout",
+   "agent": "capo",
+   "msg": "Fixes in, checks 0 errors; editor pass done; PDF rendered (16 sheets). Publishing."
   }
  ]
 }
