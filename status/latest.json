@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T23:09:27Z",
+ "updated": "2026-12-05T23:20:25Z",
  "lines": [
   {
    "t": "2026-12-05T10:41:39Z",
@@ -43,6 +43,12 @@
    "phase": "factcheck",
    "agent": "fact-checker",
    "msg": "Fact-check resumed after usage limit (session 2): all drafts, page-1 article, desk views"
+  },
+  {
+   "t": "2026-12-05T23:20:24Z",
+   "phase": "fixes",
+   "agent": "capo",
+   "msg": "Fact-check done: 436 figures, 26 views verified, 22 items rejected; 7 desks fixing (one round)"
   }
  ]
 }
