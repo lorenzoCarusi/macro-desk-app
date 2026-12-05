@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T04:35:32Z",
+ "updated": "2026-12-05T04:36:22Z",
  "lines": [
   {
    "t": "2026-12-05T04:01:19Z",
@@ -61,6 +61,12 @@
    "phase": "memory",
    "agent": "capo",
    "msg": "Published; updating desk memory"
+  },
+  {
+   "t": "2026-12-05T04:36:21Z",
+   "phase": "done",
+   "agent": "capo",
+   "msg": "Edition published; memory updated"
   }
  ]
 }
