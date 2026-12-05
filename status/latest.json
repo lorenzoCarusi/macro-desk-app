@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T04:13:52Z",
+ "updated": "2026-12-05T04:15:07Z",
  "lines": [
   {
    "t": "2026-12-05T04:01:19Z",
@@ -25,6 +25,12 @@
    "phase": "review",
    "agent": "capo",
    "msg": "Reviewing drafts as they land (6/8 in)"
+  },
+  {
+   "t": "2026-12-05T04:15:07Z",
+   "phase": "narrative",
+   "agent": "capo",
+   "msg": "8 drafts approved, checks clean; narrative desk running"
   }
  ]
 }
