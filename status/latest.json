@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T10:51:48Z",
+ "updated": "2026-12-05T11:11:06Z",
  "lines": [
   {
    "t": "2026-12-05T10:41:39Z",
@@ -31,6 +31,12 @@
    "phase": "narrative",
    "agent": "narrative",
    "msg": "Narrative writing page 2 view and page 1 draft"
+  },
+  {
+   "t": "2026-12-05T11:11:05Z",
+   "phase": "factcheck",
+   "agent": "fact-checker",
+   "msg": "Fact-check of all drafts and page-1 article started"
   }
  ]
 }
