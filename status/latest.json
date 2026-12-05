@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T04:09:42Z",
+ "updated": "2026-12-05T04:09:50Z",
  "lines": [
   {
    "t": "2026-12-05T04:01:19Z",
@@ -13,6 +13,12 @@
    "phase": "plan",
    "agent": "capo",
    "msg": "Collector done (143 series); brief written; launching 8 desks"
+  },
+  {
+   "t": "2026-12-05T04:09:49Z",
+   "phase": "specialists",
+   "agent": "capo",
+   "msg": "8 desks launched in parallel"
   }
  ]
 }
