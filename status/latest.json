@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T04:32:52Z",
+ "updated": "2026-12-05T04:32:54Z",
  "lines": [
   {
    "t": "2026-12-05T04:01:19Z",
@@ -43,6 +43,12 @@
    "phase": "page1",
    "agent": "capo",
    "msg": "Fact-check complete; page 1 written"
+  },
+  {
+   "t": "2026-12-05T04:32:53Z",
+   "phase": "layout",
+   "agent": "layout",
+   "msg": "Rendering HTML and PDF"
   }
  ]
 }
