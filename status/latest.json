@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T04:09:50Z",
+ "updated": "2026-12-05T04:13:52Z",
  "lines": [
   {
    "t": "2026-12-05T04:01:19Z",
@@ -19,6 +19,12 @@
    "phase": "specialists",
    "agent": "capo",
    "msg": "8 desks launched in parallel"
+  },
+  {
+   "t": "2026-12-05T04:13:51Z",
+   "phase": "review",
+   "agent": "capo",
+   "msg": "Reviewing drafts as they land (6/8 in)"
   }
  ]
 }
