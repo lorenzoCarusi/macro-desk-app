@@ -1,12 +1,18 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T10:42:52Z",
+ "updated": "2026-12-05T10:43:03Z",
  "lines": [
   {
    "t": "2026-12-05T10:41:39Z",
    "phase": "collect",
    "agent": "capo",
    "msg": "Rehearsal 5: data restored from Friday 4 Dec snapshot (no collector run)"
+  },
+  {
+   "t": "2026-12-05T10:43:03Z",
+   "phase": "plan",
+   "agent": "capo",
+   "msg": "Writing the brief: story owner, angles, opinion quotas"
   }
  ]
 }
