@@ -1,72 +1,12 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-05T04:36:22Z",
+ "updated": "2026-12-05T10:41:40Z",
  "lines": [
   {
-   "t": "2026-12-05T04:01:19Z",
+   "t": "2026-12-05T10:41:39Z",
    "phase": "collect",
    "agent": "capo",
-   "msg": "Collector started (markets closed Sat; data as of Fri 4 Dec)"
-  },
-  {
-   "t": "2026-12-05T04:09:41Z",
-   "phase": "plan",
-   "agent": "capo",
-   "msg": "Collector done (143 series); brief written; launching 8 desks"
-  },
-  {
-   "t": "2026-12-05T04:09:49Z",
-   "phase": "specialists",
-   "agent": "capo",
-   "msg": "8 desks launched in parallel"
-  },
-  {
-   "t": "2026-12-05T04:13:51Z",
-   "phase": "review",
-   "agent": "capo",
-   "msg": "Reviewing drafts as they land (6/8 in)"
-  },
-  {
-   "t": "2026-12-05T04:15:07Z",
-   "phase": "narrative",
-   "agent": "capo",
-   "msg": "8 drafts approved, checks clean; narrative desk running"
-  },
-  {
-   "t": "2026-12-05T04:18:36Z",
-   "phase": "factcheck",
-   "agent": "capo",
-   "msg": "Coherence fixes done; fact-check of all drafts running"
-  },
-  {
-   "t": "2026-12-05T04:32:51Z",
-   "phase": "page1",
-   "agent": "capo",
-   "msg": "Fact-check complete; page 1 written"
-  },
-  {
-   "t": "2026-12-05T04:32:53Z",
-   "phase": "layout",
-   "agent": "layout",
-   "msg": "Rendering HTML and PDF"
-  },
-  {
-   "t": "2026-12-05T04:33:25Z",
-   "phase": "publish",
-   "agent": "capo",
-   "msg": "Report rendered (13 sheets); publishing"
-  },
-  {
-   "t": "2026-12-05T04:35:31Z",
-   "phase": "memory",
-   "agent": "capo",
-   "msg": "Published; updating desk memory"
-  },
-  {
-   "t": "2026-12-05T04:36:21Z",
-   "phase": "done",
-   "agent": "capo",
-   "msg": "Edition published; memory updated"
+   "msg": "Rehearsal 5: data restored from Friday 4 Dec snapshot (no collector run)"
   }
  ]
 }
