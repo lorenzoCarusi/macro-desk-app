@@ -1,72 +1,12 @@
 {
- "date": "2026-12-04",
- "updated": "2026-12-04T20:56:48Z",
+ "date": "2026-12-05",
+ "updated": "2026-12-05T04:01:20Z",
  "lines": [
   {
-   "t": "2026-12-04T11:14:45Z",
+   "t": "2026-12-05T04:01:19Z",
    "phase": "collect",
    "agent": "capo",
-   "msg": "setup + collector start (rehearsal 3)"
-  },
-  {
-   "t": "2026-12-04T11:25:55Z",
-   "phase": "plan",
-   "agent": "capo",
-   "msg": "collector ok: 142 series, 6 errors, 1 stale; writing brief"
-  },
-  {
-   "t": "2026-12-04T11:26:00Z",
-   "phase": "specialists",
-   "agent": "capo",
-   "msg": "8 specialists launched in parallel"
-  },
-  {
-   "t": "2026-12-04T11:32:16Z",
-   "phase": "review",
-   "agent": "capo",
-   "msg": "8/8 drafts approved (3 FIX rounds); checks.py 0 errors"
-  },
-  {
-   "t": "2026-12-04T11:32:16Z",
-   "phase": "narrative",
-   "agent": "capo",
-   "msg": "narrative launched"
-  },
-  {
-   "t": "2026-12-04T11:36:33Z",
-   "phase": "factcheck",
-   "agent": "capo",
-   "msg": "coherence fixes in (3 drafts); fact-checker launched"
-  },
-  {
-   "t": "2026-12-04T11:51:51Z",
-   "phase": "page1",
-   "agent": "capo",
-   "msg": "fact-check fixes applied by 6 owners; capo.json written, page 1 508 words"
-  },
-  {
-   "t": "2026-12-04T11:51:51Z",
-   "phase": "layout",
-   "agent": "capo",
-   "msg": "layout launched"
-  },
-  {
-   "t": "2026-12-04T11:53:04Z",
-   "phase": "publish",
-   "agent": "capo",
-   "msg": "skipped in rehearsal (no publish.py)"
-  },
-  {
-   "t": "2026-12-04T11:53:04Z",
-   "phase": "memory",
-   "agent": "capo",
-   "msg": "updating memory"
-  },
-  {
-   "t": "2026-12-04T11:53:59Z",
-   "phase": "done",
-   "agent": "capo",
-   "msg": "rehearsal 3 complete: 18-sheet PDF, fact-check done, memory updated"
+   "msg": "Collector started (markets closed Sat; data as of Fri 4 Dec)"
   }
  ]
 }
