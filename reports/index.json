@@ -1,6 +1,14 @@
 {
  "reports": [
   {
+   "date": "2026-12-05",
+   "edition": "rehearsal-4",
+   "headline": "Payrolls fall 6K, yet markets still price a 25 bp Fed hike on 9 Dec; front-end yields drop 7 bp.",
+   "sheets": 13,
+   "status": "done",
+   "pdf": true
+  },
+  {
    "date": "2026-12-04",
    "edition": "rehearsal-3",
    "headline": "Fed priced for 25 bp on 9 Dec as US real yields drive bear flattening; payrolls today are the test.",
