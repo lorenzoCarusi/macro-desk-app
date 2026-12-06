@@ -13,7 +13,13 @@
    "phase": "data",
    "agent": "research",
    "msg": "Market panel built: 72 FOMC meetings 2016-2026, curve + futures at T-1/T-7 (60 with futures)"
+  },
+  {
+   "t": "2026-12-06T10:15:50Z",
+   "phase": "literature",
+   "agent": "research",
+   "msg": "16 works opened: market-based expectations, FedWatch method, ordered models, pooling, calibration"
   }
  ],
- "updated": "2026-12-06T10:09:45Z"
+ "updated": "2026-12-06T10:15:50Z"
 }
