@@ -13,7 +13,13 @@
    "phase": "data",
    "agent": "research",
    "msg": "Code + Amendment 5a committed (a229417); building rate-path panel 2016-2026"
+  },
+  {
+   "t": "2026-12-06T14:24:12Z",
+   "phase": "candidates",
+   "agent": "research",
+   "msg": "Panel: 178 obs 2016-2026, 0 missing cells. Running R0, RM, RMPT, RSEP, RT, RC, RC2"
   }
  ],
- "updated": "2026-12-06T14:20:52Z"
+ "updated": "2026-12-06T14:24:12Z"
 }
