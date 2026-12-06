@@ -25,7 +25,13 @@
    "phase": "results",
    "agent": "research",
    "msg": "H4 (Taylor x market pool, weight by horizon and branch) passes all rules on 28 meetings; gain only on bill-branch days; evidence thin"
+  },
+  {
+   "t": "2026-12-06T10:47:26Z",
+   "phase": "done",
+   "agent": "research",
+   "msg": "Session 2 done: H4 passes all rules (thin evidence); proposal v3 awaits user decision; session 3 (Amendment 4) suggested first"
   }
  ],
- "updated": "2026-12-06T10:46:47Z"
+ "updated": "2026-12-06T10:47:26Z"
 }
