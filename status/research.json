@@ -13,7 +13,13 @@
    "phase": "data",
    "agent": "research",
    "msg": "Daily panel built: 71 meetings x 8 horizons (1-21 days), all inputs as of the observation day, no gaps in model fields"
+  },
+  {
+   "t": "2026-12-06T10:44:36Z",
+   "phase": "candidates",
+   "agent": "research",
+   "msg": "Running H0-H4 (pre-registered Amendment 3/3a) and fixed-coefficient Taylor sensitivity"
   }
  ],
- "updated": "2026-12-06T10:44:32Z"
+ "updated": "2026-12-06T10:44:36Z"
 }
