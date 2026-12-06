@@ -25,7 +25,13 @@
    "phase": "candidates",
    "agent": "research",
    "msg": "P1-P6 pre-registered (Amendment 2) and run: market-implied, pooling, ordered, CV penalty, calibration"
+  },
+  {
+   "t": "2026-12-06T10:15:59Z",
+   "phase": "results",
+   "agent": "research",
+   "msg": "Best: market-implied P1 (Brier 0.10 vs your model 0.32, expanding window); proposal awaits your conferma"
   }
  ],
- "updated": "2026-12-06T10:15:54Z"
+ "updated": "2026-12-06T10:15:59Z"
 }
