@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-06T08:00:28Z",
+ "updated": "2026-12-06T10:02:27Z",
  "lines": [
   {
    "t": "2026-12-05T10:41:39Z",
@@ -67,12 +67,6 @@
    "phase": "done",
    "agent": "capo",
    "msg": "Rehearsal 5 complete: live in the app; run report written"
-  },
-  {
-   "t": "2026-12-05T23:42:00Z",
-   "phase": "done",
-   "agent": "capo",
-   "msg": "Rehearsal 5 complete: edition live in the app (run closed afterwards; memory skipped, same-day rerun)"
   }
  ]
 }

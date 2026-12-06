@@ -365,63 +365,958 @@
   {
    "agent": "capo",
    "section": 1,
-   "text": "The Fed hikes through a payroll miss; its 2027 path is now exposed",
-   "bullets": [
-    "US Nov payrolls -6K vs 92K consensus with 78K of downward revisions, but unemployment fell to 4.0%.",
-    "US 2Y 4.79% and 10Y 5.01% (FMP, 4 Dec) vs 4.86% / 5.08% in yesterday's edition (3 Dec): -7 bp each after payrolls.",
-    "VIX 21.67 vs 18.46 in yesterday's edition; USD/JPY 160.68 (flat d/d), EUR/USD 1.0831 (+0.08% d/d)."
+   "kind": "article",
+   "kicker": "Fed week · four central banks",
+   "title": "The Fed hikes through a payroll miss; its 2027 path is now exposed",
+   "standfirst": "November payrolls fell, yet a 25 bp Fed hike on 9 Dec stays almost fully priced because the policy rules key on unemployment, not payroll counts. The risk has moved to 2027: rates still price more hikes while breakevens, copper and the Aussie point to softer growth.",
+   "paragraphs": [
+    "US nonfarm payrolls fell 6K in November against a 92K consensus [c1], and September–October lost a combined 78K in revisions [c1][c43]. Unemployment nonetheless slipped to 4.0% [c1] as participation eased to 61.8% [c1]: a supply story more than a demand collapse, and one that damages the case for a long tightening cycle, not for a December hike. Treasuries rallied 7 bp at 2Y and 10Y, to 4.79% and 5.01% [c5], with the 10Y breakeven at a 52-week low of 2.11% [c6]. The dollar barely moved, -0.08% on the day [c7]; VIX jumped 17% to 21.67 [c8].",
+    {
+     "h": "Why December survives"
+    },
+    "The rules the FOMC reads key on the unemployment gap, not on payroll counts. Unemployment sits 0.2 pt below the SEP longer-run rate [c9], core PCE runs at 3.26% [c10] and the Atlanta Fed's Taylor 1993 rule prescribes 5.25% against a 3.875% midpoint [c11][c12]. Pricing follows. Before the print, the Atlanta Fed tracker put a hike at 98.5% in average-SOFR terms for the window from 16 Dec [c13]; after it, Polymarket, a signal rather than a price, still showed 96.65% for 25 bp [c14]. The desk model, which loads on unemployment, is the outlier at 61.2% hold and 35.2% hike [c15].",
+    {
+     "h": "The real debate is 2027"
+    },
+    "What rates have not discounted is softer growth. Kalshi, a tier-C signal, priced a second hike by 27 Jan at 61% in a pre-payroll quote [c16], and the tracker's mean average SOFR reaches 4.77% for the window from June 2027 [c13]. Yardeni argued, before the print, for 50 bp more [c18]; Slok (Apollo) sees higher for longer into 2027 on weak long-duration demand and fiscal worries [c19]. Other markets disagree. Tightening now runs through real yields, with 10Y TIPS at a 52-week high of 2.95% [c20], while copper is down 11.3% on the month [c21] and AUD sits at a 52-week low [c22]. November CPI on 10 Dec, against 0.30% m/m core in October [c41][c42], decides whether the January leg holds.",
+    "Elsewhere the December cluster is set but uneven. The ECB hike trades at 97.35% on Polymarket, tier C [c14], even as euro-area HICP eased to 3.7% and core to 2.4% [c24]. The TONA strip implies about 90% for a BoJ move but cannot separate 18 Dec from 22 Jan [c25], and Ueda keeps the BoJ on a rising path [c26]. The BoE is the least priced of the four: 63% from OIS against 78.5% on Polymarket [c27][c14], with UK CPI landing the day before the decision [c29]. USD/JPY at 160.68 [c31] sits just above the 160.45 close that preceded MOF's April sale [c31]."
    ],
-   "tags": [
-    "DATA",
-    "DATA",
-    "DATA"
-   ]
+   "watch": [
+    {
+     "when": "FOMC · Wed 9 Dec, 20:00 CET.",
+     "what": "The hike is priced; the dots against a prior 4.1% end-2026 median, and any January signal, are the variable [c40]."
+    },
+    {
+     "when": "US CPI Nov · Thu 10 Dec, 14:30 CET.",
+     "what": "October core at 0.30% m/m is the bar; a soft print hits the January leg first [c41][c42][c16]."
+    },
+    {
+     "when": "UK CPI · 16 Dec; ECB, BoE · 17 Dec; BoJ · 18 Dec.",
+     "what": "The BoE, at 63% on OIS, is the meeting a CPI surprise can still swing [c27][c29]."
+    }
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "BLS Employment Situation, rel. 4 Dec",
+     "date": "2026-12-04"
+    },
+    "c43": {
+     "tag": "SYNTH",
+     "who": "Desk arithmetic, BLS revisions",
+     "date": "2026-12-04"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "FMP",
+     "date": "2026-12-04"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "FRED T10YIE",
+     "date": "2026-12-04"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "Twelve Data pairs",
+     "date": "2026-12-04"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "Cboe",
+     "date": "2026-12-04"
+    },
+    "c9": {
+     "tag": "DATA",
+     "who": "Desk model inputs (ALFRED, Fed SEP)",
+     "date": "2026-12-05"
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "BEA",
+     "date": "2026-10-01"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "Atlanta Fed Taylor Rule Utility",
+     "date": "2026-11-25"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "FRED DFEDTARU/DFEDTARL",
+     "date": "2026-12-04"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "Atlanta Fed MPT, 3 Dec",
+     "date": "2026-12-03"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "Polymarket, tier C, 5 Dec",
+     "date": "2026-12-05"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Desk model",
+     "date": "2026-12-05"
+    },
+    "c16": {
+     "tag": "DATA",
+     "who": "Kalshi, tier C",
+     "date": "2026-11-30"
+    },
+    "c18": {
+     "tag": "VIEW",
+     "who": "Ed Yardeni, Yardeni Research",
+     "date": "2026-12-02"
+    },
+    "c19": {
+     "tag": "VIEW",
+     "who": "Apollo (Torsten Slok)",
+     "date": "2026-12-04"
+    },
+    "c20": {
+     "tag": "DATA",
+     "who": "FRED DFII10",
+     "date": "2026-12-03"
+    },
+    "c21": {
+     "tag": "DATA",
+     "who": "Yahoo Finance HG=F",
+     "date": "2026-12-04"
+    },
+    "c22": {
+     "tag": "DATA",
+     "who": "Twelve Data AUD/USD",
+     "date": "2026-12-04"
+    },
+    "c41": {
+     "tag": "DATA",
+     "who": "BLS release schedule",
+     "date": "2026-12-05"
+    },
+    "c42": {
+     "tag": "DATA",
+     "who": "BLS via FRED",
+     "date": "2026-10-01"
+    },
+    "c24": {
+     "tag": "DATA",
+     "who": "Eurostat prc_hicp_minr",
+     "date": "2026-12-01"
+    },
+    "c25": {
+     "tag": "DATA",
+     "who": "JPX TONA futures",
+     "date": "2026-12-04"
+    },
+    "c26": {
+     "tag": "VIEW",
+     "who": "Kazuo Ueda, Bank of Japan",
+     "date": "2026-11-30"
+    },
+    "c27": {
+     "tag": "DATA",
+     "who": "Bank of England OIS curve",
+     "date": "2026-12-03"
+    },
+    "c29": {
+     "tag": "DATA",
+     "who": "Nasdaq calendar, tier C",
+     "date": "2026-12-05"
+    },
+    "c31": {
+     "tag": "DATA",
+     "who": "Twelve Data USD/JPY",
+     "date": "2026-12-04"
+    },
+    "c40": {
+     "tag": "DATA",
+     "who": "Federal Reserve SEP, Sep 2026",
+     "date": "2026-12-05"
+    }
+   }
   },
   {
    "agent": "narrative",
    "section": 2,
-   "text": "Four central banks hike into softening growth signals. December is not the mispricing: rules back the Fed. The exposed leg is the US path beyond January (Kalshi 61%, tier C, pre-payrolls; MPT 4.77% for June 2027) while copper, AUD and breakevens price a slowdown. The BoE, 63% on OIS, is the only front end already leaning that way."
+   "kind": "desk_view",
+   "kicker": "The picture · week to 4 Dec",
+   "title": "Commodities price the slowdown; the US front end still prices 2027 hikes",
+   "paragraphs": [
+    "Four central banks go into December with hikes priced while the growth signals soften around them. Beyond the US labour data (p.3), France's composite PMI stands at 47.1 against Germany's 55.9 [c32][c33], UK construction at 43.0 [c34], copper is sliding (p.10) and AUD sits at a 52-week low (p.9). Inflation compensation is falling with them: the US 10Y breakeven is at a 52-week low (p.7) and the 5y5y forward is falling with it (p.10). The tightening is therefore being delivered through real rates, with 10Y TIPS yields at a 52-week high (p.7), the channel that bites growth hardest.",
+    {
+     "h": "Where the mispricing sits"
+    },
+    "Not in December: core PCE and the Taylor rules justify the move (p.4). The exposed leg is the US path beyond January, where the Atlanta tracker and tier-C prediction markets still price further hikes (p.4), while the desk model leans to a December hold [c15]. The flat curve (p.7) [c36] shows bonds already doubt the cycle's durability. The BoE is the mirror image: priced well short of certainty on OIS (p.4), it is the one front end already discounting weaker demand. The counter-evidence is real: Q3 GDP ran at 4.3% [c37] and KBC finds US real spending resilient [c39]."
+   ],
+   "hot": [
+    "January Fed leg: the second hike still priced for 27 Jan (p.4) meets its first test in November CPI on 10 Dec [c41]",
+    "BoE: OIS and tier-C Polymarket disagree on 17 Dec (p.4); UK CPI the day before the decision [c29] decides which converges"
+   ],
+   "refs": {
+    "c32": {
+     "tag": "DATA",
+     "who": "Nasdaq calendar 'previous' field for 16 Dec flash (tier C); S&P Global release not opened",
+     "date": "2026-12-16"
+    },
+    "c33": {
+     "tag": "DATA",
+     "who": "Nasdaq calendar 'previous' field (tier C)",
+     "date": "2026-12-16"
+    },
+    "c34": {
+     "tag": "DATA",
+     "who": "Nasdaq economic calendar 'actual' field, rel. 4 Dec",
+     "date": "2026-12-04"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Desk model (L. Carusi), models/taylor/latest.json generated 2026-12-05",
+     "date": "2026-12-05"
+    },
+    "c36": {
+     "tag": "DATA",
+     "who": "derived.spreads; desk calculation for 4 Dec",
+     "date": "2026-12-03"
+    },
+    "c37": {
+     "tag": "DATA",
+     "who": "BEA T10101",
+     "date": "2026-07-01"
+    },
+    "c39": {
+     "tag": "VIEW",
+     "who": "Laurent Convent, KBC Economics",
+     "date": "2026-12-01"
+    },
+    "c41": {
+     "tag": "DATA",
+     "who": "BLS release schedule https://www.bls.gov/schedule/news_release/cpi.htm",
+     "date": "2026-12-05"
+    },
+    "c29": {
+     "tag": "DATA",
+     "who": "Nasdaq economic calendar (tier C, source under review); meeting dates from official calend",
+     "date": "2026-12-05"
+    }
+   }
   },
   {
    "agent": "macro-news",
    "section": 3,
-   "text": "US November payrolls fell 6K against 92K expected [c1], yet unemployment dropped to 4.0% [c3] on weak labour supply. We think the FOMC weights unemployment over payrolls on 9 Dec, so the hike case survives, though our model is less hawkish than markets (p.4) [c12]. Ueda keeps the BoJ on a rising path [c18]."
+   "kind": "desk_view",
+   "kicker": "Macro and news · US labour, week to 4 Dec",
+   "title": "Payrolls fell on labour supply, not demand; unemployment is the cleaner signal",
+   "paragraphs": [
+    "Establishment payrolls fell 6K in November against a 92K consensus [c1], with September and October revised down by 57K and 21K [c2]; the three-month average is now +47K [c9]. The household survey tells a different story: unemployment fell to 4.0% from 4.1% [c3], U6 dropped to 7.5% from 7.9% [c6], and the employment-population ratio held at 59.3% [c5] while participation slipped 0.1 pp to 61.8% [c4].",
+    {
+     "h": "Why the surveys disagree"
+    },
+    "The gap is mostly supply, not demand. Employ America (tier C) argues that with population growth now negative, breakeven payroll growth is low and occasional negative prints are to be expected; unemployment fell because layoffs fell, not because hiring rose [c10]. Participation slipping while the employment-population ratio holds [c4][c5] fits a supply-led story, and a soft 0.2% m/m wage print [c8] shows no wage-price pressure from a tight market.",
+    {
+     "h": "What the FOMC weights on 9 Dec"
+    },
+    "Our read: the Committee anchors on the unemployment rate [c10], not on a heavily revised payroll count. Employ America (tier C) says the report does not change much for Fed policy, with falling unemployment and inflation about 50 bp above late 2025 suggesting the Committee gravitates towards more hiking [c11]. Even so, the desk model is far less hawkish than market pricing (p.4) [c12]."
+   ],
+   "hot": [
+    "Labour supply: the 9 Dec SEP unemployment and participation path will show whether the Committee treats low breakeven payrolls as structural [c9][c5]",
+    "Revisions are the swing factor: Employ America (tier C) expects favourable revisions, but the two prior months were already revised down [c2][c11]",
+    "Wages: a soft earnings print [c8] keeps the dovish case alive if the Committee reads the payroll trend rather than the rate"
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "BLS Employment Situation, rel. 4 Dec; https://www.bls.gov/news.release/empsit.nr0.htm",
+     "date": "2026-12-04"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "BLS Employment Situation, rel. 4 Dec; https://www.bls.gov/news.release/empsit.nr0.htm",
+     "date": "2026-12-04"
+    },
+    "c9": {
+     "tag": "DATA",
+     "who": "Computed by the desk from BLS figures (c1, c2)",
+     "date": "2026-12-04"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "BLS LNS14000000, rel. 4 Dec",
+     "date": "2026-12-04"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "Nasdaq economic calendar 'actual' field, rel. 4 Dec (BLS Table A-15 value not shown on the",
+     "date": "2026-12-04"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "BLS Employment Situation, rel. 4 Dec; https://www.bls.gov/news.release/empsit.nr0.htm",
+     "date": "2026-12-04"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "BLS release, rel. 4 Dec (61.8% confirmed); prior from Nasdaq calendar",
+     "date": "2026-12-04"
+    },
+    "c10": {
+     "tag": "VIEW",
+     "who": "Employ America (candidate source), Preston Mui",
+     "date": "2026-12-04"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "BLS CES0500000003 via snapshot; Nasdaq calendar; ForexFactory consensus",
+     "date": "2026-12-04"
+    },
+    "c11": {
+     "tag": "VIEW",
+     "who": "Employ America (candidate source), Preston Mui",
+     "date": "2026-12-04"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "models/taylor/latest.json (data as of 5 Dec, committed model, not re-estimated)",
+     "date": "2026-12-05"
+    }
+   }
   },
   {
    "agent": "central-banks",
    "section": 4,
-   "text": "Fed 9 Dec hike: before payrolls, MPT and Kalshi priced it near 97-98%, and post-payrolls Polymarket (tier C) still shows 97.7%, because the rules key on the unemployment gap [c1][c3][c4][c6]. The BoE is least complete: OIS 63% vs Polymarket (tier C) 78.5% [c13][c14]. ECB 97.7% rests on one tier-C source [c17]; BoJ strip implies 90% or more [c15]."
+   "kind": "desk_view",
+   "kicker": "Central banks · FOMC 9 Dec, ECB/BoE 17 Dec, BoJ 18 Dec",
+   "title": "Rules key on unemployment, not payrolls; the BoE is the least priced meeting",
+   "paragraphs": [
+    "The 9 Dec hike survives the payroll miss (p.3) because the rules the FOMC reads key on the unemployment gap, not on payrolls. Unemployment sits 0.2 pt below the SEP natural rate [c11], core PCE runs at 3.26% [c10], and the Atlanta Fed's 1993 rule prescribes 5.25% against a 3.875% midpoint [c6]; only Cleveland's low-weight-on-gap rules sit below the current stance [c8]. ING sees December and probably January hikes in a low-hire, low-fire market [c12]. Before payrolls, the Atlanta MPT put average SOFR from 16 Dec above the current range at 98.5% (3 Dec, not the 9 Dec decision) [c1] and Kalshi, a tier-C signal quoted 30 Nov, priced a hike at 97% [c4]; after the print Polymarket, also a tier-C signal, still shows 97.7% [c3].",
+    {
+     "h": "Where pricing is least complete"
+    },
+    "The Bank of England. The OIS forward past 17 Dec implies 63% for 25 bp [c13] against 78.5% on Polymarket, a tier-C signal [c14]: a 15 pp gap, and each basis point of SONIA basis moves the OIS figure 4 pp. Breeden, who voted to hike in November, favours early response but flags a weak-demand tail [c20]. The ECB looks fully priced, on a single tier-C source [c17],, though Lane calls 25 bp prudent absent surprises [c18]; the BoJ strip gives 90% or more but cannot split December from January [c15]."
+   ],
+   "hot": [
+    "Dots and presser 9 Dec, 20:00 CET: the previous end-2026 median was 4.1% [c25], and no Fed speaker has appeared since 25 Nov [c22].",
+    "UK labour data (15 Dec) and CPI (16 Dec) land before the BoE decision on 17 Dec [c24].",
+    "27 Jan is the open leg: a second hike at 61% on Kalshi (tier C, 30 Nov, pre-payrolls) [c5], with the MPT mean 37 bp over SOFR [c2]; ING doubts anything beyond [c12]."
+   ],
+   "refs": {
+    "c11": {
+     "tag": "DATA",
+     "who": "models/taylor/latest.json inputs (ALFRED unrate; SEP 16 Sep 2026)",
+     "date": "2026-12-05"
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "BEA via FRED, rel. Nov 2026",
+     "date": "2026-10-01"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "Atlanta Fed Taylor Rule Utility data file (FOMCTaylor93UR, FOMCTaylor99UR, Taylor93GDP)",
+     "date": "2026-11-25"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "Cleveland Fed Simple Monetary Policy Rules (tier A)",
+     "date": "2026-11-20"
+    },
+    "c12": {
+     "tag": "VIEW",
+     "who": "James Knightley, ING THINK",
+     "date": "2026-12-04"
+    },
+    "c1": {
+     "tag": "DATA",
+     "who": "Atlanta Fed Market Probability Tracker (tier A)",
+     "date": "2026-12-03"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "Kalshi public API, KXFED-26DEC-T4.00 / T4.25",
+     "date": "2026-11-30"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "Polymarket gamma API, event fed-decision-in-december-20260729232808632, prices at 10:46 UT",
+     "date": "2026-12-05"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "Bank of England OIS curve (tier A), sheet '1. fwds, short end'; SYNTH arithmetic",
+     "date": "2026-12-03"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "Polymarket gamma API, event bank-of-england-decision-in-december-2026, 10:46 UTC",
+     "date": "2026-12-05"
+    },
+    "c20": {
+     "tag": "VIEW",
+     "who": "Sarah Breeden, BoE Deputy Governor",
+     "date": "2026-12-01"
+    },
+    "c17": {
+     "tag": "DATA",
+     "who": "Polymarket gamma API, event ecb-interest-rates-december-2026, 10:46 UTC; ECB DFR 2.50% (4 ",
+     "date": "2026-12-05"
+    },
+    "c18": {
+     "tag": "VIEW",
+     "who": "Philip R. Lane, ECB Chief Economist (Die Zeit interview)",
+     "date": "2026-12-02"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "JPX TONA futures (tier A); policy rate 1.25% from Nasdaq calendar 'previous' (tier C, sour",
+     "date": "2026-12-04"
+    },
+    "c25": {
+     "tag": "DATA",
+     "who": "Nasdaq economic calendar 'Interest Rate Projection - Current' previous value (tier C); Fed",
+     "date": "2026-12-05"
+    },
+    "c22": {
+     "tag": "DATA",
+     "who": "federalreserve.gov speeches RSS",
+     "date": "2026-11-25"
+    },
+    "c24": {
+     "tag": "DATA",
+     "who": "Nasdaq economic calendar (tier C, source under review); meeting dates from official calend",
+     "date": "2026-12-05"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "Kalshi public API, KXFED-27JAN-T4.25",
+     "date": "2026-11-30"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "Atlanta Fed MPT; FRED SOFR",
+     "date": "2026-12-03"
+    }
+   }
   },
   {
    "agent": "calendar",
    "section": 5,
-   "text": "UK CPI (16 Dec) is the one inflation print that lands a day before its central bank. The Fed's 9 Dec hike is priced at about 98%, so the dots matter more than the decision. US CPI on 10 Dec sets the January path. BoJ 18 Dec follows Japan CPI by hours."
+   "kind": "desk_view",
+   "kicker": "Calendar - 7 to 18 Dec",
+   "title": "A fully priced Fed skews the fortnight dovish; UK CPI precedes the live BoE",
+   "paragraphs": [
+    "The Fed decision on 9 Dec is the least informative event of the fortnight. A hike to 4.00-4.25% is consensus [c2] and close to fully priced (p.4), from a 3.75-4.00% range [c3]. When a move is priced to that degree the asymmetry is dovish: a hold or a lower SEP path removes tightening, while a delivered hike adds little. After Friday's payroll miss (p.3) the variable is the dots, last at 4.1% for 2026, 4.1% for 2027, 3.9% for 2028 and 3.6% for 2029 [c4].",
+    {
+     "h": "Inflation prints land after the Fed, before the others"
+    },
+    "US CPI on 10 Dec [c17] cannot change the decision but sets the January path: October core ran 0.30% m/m [c5] and headline 0.35% [c6], with y/y last at 3.7% in Sep [c7]. No consensus is published yet. The prints that precede a decision are elsewhere. UK CPI (16 Dec, 08:00 CET [c19]) arrives a day before the BoE [c16]: headline 3.6% after 3.5% [c8] with core flat at 2.8% [c9], and Bank Rate at 4.00% [c15]. EA final HICP, 3.7% after 4.0% [c10] with core at 2.4% [c11], is a revision (11:00 CET [c19]) three hours before the ECB, so only a change to the flash matters against a 2.50% deposit rate [c12]. Japan CPI, 2.4% in October (computed) [c14], prints at 00:30 CET [c19], hours ahead of the BoJ, with TONA futures at 1.47% for March against 1.25% policy [c13]."
+   ],
+   "hot": [
+    "UK CPI, 16 Dec: the one print that lands the day before a meeting still in play (BoE), with no consensus yet published",
+    "US CPI, 10 Dec: October's core pace is the bar; a miss to the downside extends the dovish skew after the dots",
+    "BoJ, 18 Dec: CPI at 00:30 CET [c19] lands hours before the decision, with one hike priced by March (p.4)"
+   ],
+   "refs": {
+    "c2": {
+     "tag": "DATA",
+     "who": "Nasdaq economic calendar (calendar_nasdaq); calendar_ff has no 9 Dec entry",
+     "date": "2026-12-05"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "Federal Reserve via FRED",
+     "date": "2026-12-04"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "Federal Reserve SEP table, 16 Sep 2026 (federalreserve.gov fomcprojtabl20260916)",
+     "date": "2026-09-16"
+    },
+    "c17": {
+     "tag": "DATA",
+     "who": "BLS release schedule https://www.bls.gov/schedule/news_release/cpi.htm",
+     "date": "2026-12-05"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "BLS via FRED",
+     "date": "2026-10-01"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "BLS via FRED",
+     "date": "2026-10-01"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "BLS via FRED",
+     "date": "2026-09-01"
+    },
+    "c19": {
+     "tag": "DATA",
+     "who": "Nasdaq economic calendar (calendar_nasdaq, time_cet field)",
+     "date": "2026-12-05"
+    },
+    "c16": {
+     "tag": "DATA",
+     "who": "Fed, ECB, BoE, BoJ meeting calendars (snapshots.cb_meetings)",
+     "date": "2026-12-05"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "ONS",
+     "date": "2026-10-01"
+    },
+    "c9": {
+     "tag": "DATA",
+     "who": "ONS",
+     "date": "2026-10-01"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "BoE; cb_meetings",
+     "date": "2026-12-03"
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "Eurostat",
+     "date": "2026-11-01"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "Eurostat",
+     "date": "2026-11-01"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "ECB",
+     "date": "2026-12-04"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "MIC Japan via FRED",
+     "date": "2026-10-01"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "JPX TONA futures",
+     "date": "2026-12-04"
+    }
+   }
   },
   {
    "agent": "growth-cycle",
    "section": 2,
-   "text": "US: late expansion, labour cooling rather than collapsing (U6 7.5%, participation 61.8%) with Q3 GDP at 4.3% and core PCE 3.3%. Euro area two-speed: Germany PMI 55.9 against France 47.1. UK and Japan expanding. Cleveland Dec CPI nowcast 0.40% m/m. GDPNow undated; NY Fed nowcast unavailable."
+   "kind": "summary",
+   "title": "",
+   "paragraphs": [
+    "US: late expansion, labour cooling rather than collapsing (U6 7.5%, participation 61.8%) with Q3 GDP at 4.3% and core PCE 3.3%. Euro area two-speed: Germany PMI 55.9 against France 47.1. UK and Japan expanding. Cleveland Dec CPI nowcast 0.40% m/m. GDPNow undated; NY Fed nowcast unavailable."
+   ],
+   "refs": {}
   },
   {
    "agent": "bonds",
    "section": 7,
-   "text": "Treasuries sold off on front-end real yields, not breakevens: 2Y +25 bp, 10Y TIPS to a 52-week high [c3]. Friday's rally left 2s10s at 22 bp [c10] and UST-Bund near 170 bp, above +2 sigma [c12]. Supply on 7-10 Dec [c16] and the FOMC are the tests."
+   "kind": "desk_view",
+   "kicker": "Rates · week to 4 Dec",
+   "title": "Front-end real yields drove sell-off; Friday changed level only",
+   "paragraphs": [
+    "The Treasury sell-off was a Fed-path repricing at the front end, not an inflation or term-premium event. From 25 Nov to 3 Dec the 2Y and 5Y rose 25 and 27 bp [c1], the 10Y 23 bp [c2] and 10Y TIPS yields 22 bp to a 52-week high of 2.95% [c3], while the 10Y breakeven moved 1 bp [c4]. Real yields rose more at 5Y than 10Y, 25 against 22 bp [c5]; the ACM term premium was lower on the month at 0.63% [c6]. 5s30s flattened 9 bp [c7].",
+    {
+     "h": "Friday changed the level, not the regime"
+    },
+    "After the payroll miss (p.3), the 2Y and 10Y fell 7 bp each to 4.79% and 5.01% [c8], but the 10Y breakeven slipped only 2 bp to a 52-week low of 2.11% [c9]: the rally was mostly real yields. 2s10s was unchanged, near its 52-week low [c10]. Bunds rallied less, 10Y -4 bp to 3.31% [c11], so UST-Bund narrowed from 173 to about 170 bp, still above +2 sigma [c12], and the 2Y gap sits at 172 bp against a Bund 2Y that moved 1 bp on the week [c13][c14].",
+    "The 9 Dec SEP is the next test for the front end [c15]."
+   ],
+   "hot": [
+    "Supply: $58bn 3Y, $39bn 10Y and $22bn 30Y reopenings on 7, 8 and 10 Dec [c16], with the 10Y at 5.01% [c8]",
+    "Positioning: asset managers net long the 10Y at +2.6 sigma against leveraged shorts, open interest down 339k in a week [c17]"
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "FRED / US Treasury par yield curve DGS2/DGS5",
+     "date": "2026-12-03"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "FRED / US Treasury par yield curve DGS10",
+     "date": "2026-12-03"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "FRED DFII10",
+     "date": "2026-12-03"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "FRED T10YIE (history file data/history/us_10y_bei.csv)",
+     "date": "2026-12-03"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "FRED DFII5",
+     "date": "2026-12-03"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "NY Fed ACM",
+     "date": "2026-11-30"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "derived.spreads from FRED",
+     "date": "2026-12-03"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "FMP (2Y 4.79% key us_2y_fmp); FRED 3 Dec close 4.86/5.08",
+     "date": "2026-12-04"
+    },
+    "c9": {
+     "tag": "DATA",
+     "who": "FRED T10YIE",
+     "date": "2026-12-04"
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "derived.spreads; desk calculation for 4 Dec",
+     "date": "2026-12-03"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "Bundesbank daily yield curve",
+     "date": "2026-12-04"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "derived.spreads; desk calculation for 4 Dec from FRED/FMP and Bundesbank history",
+     "date": "2026-12-03"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "Bundesbank",
+     "date": "2026-12-04"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "Desk calculation from FMP and Bundesbank history",
+     "date": "2026-12-04"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Federal Reserve FOMC calendar",
+     "date": "2026-12-09"
+    },
+    "c16": {
+     "tag": "DATA",
+     "who": "TreasuryDirect auction schedule",
+     "date": "2026-12-05"
+    },
+    "c17": {
+     "tag": "DATA",
+     "who": "CFTC TFF, report date 1 Dec",
+     "date": "2026-12-01"
+    }
+   }
   },
   {
    "agent": "currencies",
    "section": 9,
-   "text": "Rates, not havens, drove the dollar: DXY +0.8% on the week, yen and franc sold, correlation with the US 2Y +0.51 [c2]. USD/JPY 160.68 is 2.8 yen below the close before MOF's July sale; TONA futures price roughly one BoJ hike by March [c15]. AUD at a 52-week low is the squeeze candidate."
+   "kind": "desk_view",
+   "kicker": "G10 FX · week to 4 Dec",
+   "title": "Rates, not havens, drive the dollar; USD/JPY nears the MOF line",
+   "paragraphs": [
+    "The dollar index gained 0.8% on the week to 4 Dec [c1] via the front end, not fear: DXY's one-month correlation is +0.51 with the US 2Y yield but only +0.16 with the S&P 500 [c2]. The havens were sold, with USD/CHF up 1.9% [c3] and USD/JPY up 0.7% [c4], while the US-Germany 2Y gap widened (p.8). Fear showed only against commodity currencies: on Friday AUD fell 0.7% and NOK 0.6%, the yen and franc did not move [c7]. After the payroll miss (p.3) the 2Y rallied yet DXY slipped only 0.1% [c8]: the level of US rates anchors the dollar.",
+    {
+     "h": "USD/JPY and the MOF"
+    },
+    "Rates explain USD/JPY at 160.68: on a 300 bp US-Japan 2Y spread [c6] it sits 1.4 yen above a 3M regression fit [c9], so the case for action is speed, not valuation. MOF sold dollars on 30 Apr and 30 Jul [c10] after closes of 160.45 and 163.44 [c11]: spot is 0.2 yen above the first and 2.8 below the second, and ING puts the trigger at 162-163 [c12]. The BoJ is no rescue: TONA futures price roughly one 25 bp hike by March [c15] from a 1.25% target [c13]."
+   ],
+   "hot": [
+    "One BoJ hike is priced by March [c15], so only guidance on 2027 can narrow a 300 bp spread [c6]; a hike without it risks sell-the-fact for the yen.",
+    "AUD sits at its 52-week low with asset managers crowded short at -2.2 z [c17] and copper falling (p.10): positioning makes a squeeze possible."
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "Twelve Data pairs, computed index; cross-check Yahoo Finance DX-Y.NYB",
+     "date": "2026-12-04"
+    },
+    "c2": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on data/history dxy_yf, us_2y, spx_close (FRED, Yahoo); last common date ",
+     "date": "2026-12-03"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "Twelve Data USD/CHF",
+     "date": "2026-12-04"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "Twelve Data USD/JPY; FMP 160.706 agrees",
+     "date": "2026-12-04"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "Twelve Data AUD/USD, USD/NOK, USD/CHF, USD/JPY; VIX FMP/Cboe",
+     "date": "2026-12-04"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "Twelve Data pairs (computed DXY); FMP US 2Y",
+     "date": "2026-12-04"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "FRED DGS2 minus MOF Japan JGB 2Y, desk spread",
+     "date": "2026-12-03"
+    },
+    "c9": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on data/history usdjpy, us_2y, jp_2y",
+     "date": "2026-12-03"
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "MOF Japan, Foreign Exchange Intervention Operations (CSV and monthly release of 30 Nov 202",
+     "date": "2026-11-30"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "Twelve Data USD/JPY daily history (series starts 9 Feb 2026); H.10 gives 160.23 and 163.86",
+     "date": "2026-07-29"
+    },
+    "c12": {
+     "tag": "VIEW",
+     "who": "ING THINK FX (F. Pesole, F. Taborsky, C. Turner), FX Daily \"Risk-off wave can overshadow p",
+     "date": "2026-12-04"
+    },
+    "c15": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on JPX strip against the 1.25% BoJ target; TONA basis not modelled",
+     "date": "2026-12-04"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "Bank of Japan Statement on Monetary Policy, https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026",
+     "date": "2026-10-30"
+    },
+    "c17": {
+     "tag": "DATA",
+     "who": "Twelve Data AUD/USD; CFTC TFF report 1 Dec 2026",
+     "date": "2026-12-04"
+    }
+   }
   },
   {
    "agent": "commodities",
    "section": 10,
-   "text": "Gold rose 3.6% on the week against a 22 bp rise in real yields and a firmer dollar: positioning and a crypto-weakness bid, not rates [c1][c2]. Brent fell 4.0% [c7] but 5Y breakevens lost only 4 bp [c8]; the equal 5y5y drop points to rates, not oil. EIA STEO on 8 Dec is the next oil anchor."
+   "kind": "desk_view",
+   "kicker": "Commodities · week to 4 Dec",
+   "title": "Gold rallied against real yields and the dollar; Brent carries little breakeven signal",
+   "paragraphs": [
+    "Gold is trading neither real yields nor the dollar this week. It rose 3.6% to 3,784 [c1] while 10Y TIPS yields hit a 52-week high (p.7) and the dollar index rose (p.9), two moves that normally push it lower. Positioning did the work: managed money is net long 92k contracts at a 3Y z of -1.1 after trimming 9k [c4], so there was room to cover, and Westpac calls gold a beneficiary of the crypto weakness on 3 Dec [c5]. Over a month gold is still -8.0% [c1] and sits below its 50- and 200-day averages at 3,956 and 4,334 [c6]: a relief rally in a downtrend, which fades if real yields keep climbing into the FOMC.",
+    {
+     "h": "Brent: a weak disinflation signal"
+    },
+    "Brent fell 4.0% to 91.63 [c7], yet 5Y breakevens lost only 4 bp to 2.12% [c8], about 1 bp per 1% of oil [c24]. The 5y5y forward fell the same 4 bp to 2.10% [c9], a horizon crude cannot drive, so the breakeven move reads as rates repricing after Friday's payroll miss (p.3) more than an energy signal [c24]. The cleaner disinflation read sits downstream: the 3-2-1 crack is down 27% on the month at 34.4 USD/bbl [c10], though distillates 9% below their five-year average [c11] cap that fall. EIA still sees Brent near 100 through year-end [c15], well above the futures price [c7]."
+   ],
+   "hot": [
+    "OVX at 41.5 implies 2.6%/day against 2.4% realised [c12]: oil volatility is still bid, and it is not cheap cover.",
+    "GVZ rose 3.7% on the day to 30.3 [c13] while gold rallied: buyers are hedging the rebound, not chasing it.",
+    "EIA STEO on 8 Dec, US crude inventories and the FOMC on 9 Dec [c14]: the first resets the oil anchor, the third tests the gold-real yield link."
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "Twelve Data XAU/USD; FMP 3,783.3 cross-check",
+     "date": "2026-12-04"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "CFTC Disaggregated COT (report date 1 Dec)",
+     "date": "2026-12-01"
+    },
+    "c5": {
+     "tag": "VIEW",
+     "who": "Westpac IQ (Ryan Wells, Morning Report)",
+     "date": "2026-12-04"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "Twelve Data, MA computed by collector",
+     "date": "2026-12-04"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "Yahoo Finance BZ=F; FMP BZUSD cross-check",
+     "date": "2026-12-04"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "FRED T5YIE, T10YIE",
+     "date": "2026-12-04"
+    },
+    "c24": {
+     "tag": "SYNTH",
+     "who": "Commodities desk",
+     "date": "2026-12-04"
+    },
+    "c9": {
+     "tag": "DATA",
+     "who": "FRED T5YIFR",
+     "date": "2026-12-04"
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "Computed from RB=F, HO=F, CL=F (Yahoo Finance)",
+     "date": "2026-12-04"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "EIA WPSR; 5Y average from collector",
+     "date": "2026-11-27"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "EIA Short-Term Energy Outlook (tier A official forecast), https://www.eia.gov/outlooks/ste",
+     "date": "2026-11-10"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "Cboe OVX; realised vol computed from Yahoo BZ=F",
+     "date": "2026-12-04"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "Cboe GVZ",
+     "date": "2026-12-04"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "EIA STEO page; Nasdaq calendar; Fed FOMC calendar",
+     "date": "2026-12-09"
+    }
+   }
   },
   {
    "agent": "analysts-risks",
    "section": 6,
-   "text": "Street split on duration is narrow: PIMCO buys 2Y-5Y, Apollo fears the long end, Scotiabank still sees the hike. Equity vol (VIX 21.7, 0.71 of realised) is cheaper cover than rates vol (MOVE 90, 0.87). Risks: AI-credit, long-end supply, hawkish Fed repricing."
+   "kind": "desk_view",
+   "kicker": "Views and risks · week to 4 Dec",
+   "title": "Bulls and bears both fear the long end; equity vol is cheapest cover",
+   "paragraphs": [
+    "The street's split on duration is narrower than the labels suggest. PIMCO's Seidner and Dhawan are the credible bulls, but only for 2Y-5Y paper: breakevens near post-pandemic lows and contained wages point to a downside inflation surprise [c7]. They warn in the same note that deficits and issuance threaten the long end [c8], which is exactly where Apollo's Slok, the bear, locates the risk: weak demand for long-duration Treasuries lifts the whole curve for longer [c9]. The real dispute is the front end. After the payroll miss (p.3), Scotiabank's Holt still expects a 25 bp hike next week, with the data ruling out only a larger move [c10]. With the 2Y higher on the week (p.7), PIMCO's roll-down trade needs the Fed to stop earlier than that call implies.",
+    {
+     "h": "Underpriced: equity volatility"
+    },
+    "Both implied vols sit below delivered vol, but equities are cheaper. MOVE at 90 implies 5.7 bp/day against 6.5 realised on the 10Y [c2][c5], a ratio of 0.87; VIX at 21.7 implies 1.37%/day against 1.93% realised on ES [c1][c3], a ratio of 0.71 [c4]. SKEW at 152 with VVIX at 101 [c6] shows tail cover is bid while at-the-money is not. Furman flags the slow-burn channel: AI capex absorbing about 95% of hyperscaler cash flow with broad spreads offering little cushion [c12]. In a drawdown the 10Y at 5% [c5] would again act as the hedge, but only if the long end holds."
+   ],
+   "hot": [
+    "Equity vol is the cheapest cover: VIX implies 0.71 of ES realised against 0.87 for MOVE [c4]",
+    "Tail skew is bid: SKEW 152 and VVIX 101 after a 17% one-day VIX jump [c6][c1]",
+    "Front end is the battleground: PIMCO buys 2Y-5Y [c7] while Scotiabank still sees the hike delivered [c10]"
+   ],
+   "refs": {
+    "c7": {
+     "tag": "VIEW",
+     "who": "PIMCO (Marc Seidner, Pramol Dhawan)",
+     "date": "2026-12-04"
+    },
+    "c8": {
+     "tag": "VIEW",
+     "who": "PIMCO (Marc Seidner, Pramol Dhawan)",
+     "date": "2026-12-04"
+    },
+    "c9": {
+     "tag": "VIEW",
+     "who": "Apollo (Torsten Slok)",
+     "date": "2026-12-04"
+    },
+    "c10": {
+     "tag": "VIEW",
+     "who": "Scotiabank Economics (Derek Holt)",
+     "date": "2026-12-04"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "Yahoo Finance ^MOVE",
+     "date": "2026-12-04"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "FMP",
+     "date": "2026-12-04"
+    },
+    "c1": {
+     "tag": "DATA",
+     "who": "Cboe",
+     "date": "2026-12-04"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "Yahoo Finance ES=F",
+     "date": "2026-12-04"
+    },
+    "c4": {
+     "tag": "SYNTH",
+     "who": "Macro Desk",
+     "date": ""
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "Cboe",
+     "date": "2026-12-04"
+    },
+    "c12": {
+     "tag": "VIEW",
+     "who": "PIIE (Jason Furman)",
+     "date": "2026-11-28"
+    }
+   }
   }
  ],
- "published_at": "2026-12-05T23:25:49Z"
+ "policy": {
+  "range": {
+   "lower": 3.75,
+   "upper": 4.0,
+   "midpoint": 3.875,
+   "as_of": "2026-12-04",
+   "source": "Federal Reserve (FRED DFEDTARL/DFEDTARU)"
+  },
+  "model": {
+   "meeting": "2026-12-09",
+   "data_as_of": "2026-12-05",
+   "probs": {
+    "Cut": 0.0042,
+    "Hold": 0.5338,
+    "Hike": 0.462
+   },
+   "signal_bp": 14.73,
+   "taylor_policy_rate_pct": 4.0223,
+   "taylor_macro_rate_pct": 6.5382,
+   "market_gap_bp": 42.48,
+   "label": "Desk model (quantitative) — user's inertial Taylor rule + L2 multinomial logit with Atlanta Fed MPT market gap",
+   "backtest": {
+    "brier": 0.250129,
+    "test": "15 meetings 2025-01 to 2026-10, trained on 14 meetings 2023-2024",
+    "note": "legacy ordered probit on the same test: 0.4188"
+   },
+   "generated_utc": "2026-12-06T10:01:06+00:00"
+  },
+  "atlanta_mpt": {
+   "observation_date": "2026-12-03",
+   "window_start": "2026-12-16",
+   "mean_sofr_pct": 4.2998,
+   "below": 0.003,
+   "inside": 0.012199999999999989,
+   "above": 0.9848,
+   "source": "Atlanta Fed Market Probability Tracker (SOFR futures and options)",
+   "note": "average SOFR over the 3-month window starting after the meeting; spans more than one FOMC"
+  }
+ },
+ "published_at": "2026-12-06T10:02:27Z"
 }
