@@ -13,7 +13,13 @@
    "phase": "data",
    "agent": "research",
    "msg": "Daily panel h=1..30 built: 2158 rows, 70 scored meetings, completeness check 0 missing cells"
+  },
+  {
+   "t": "2026-12-06T13:03:08Z",
+   "phase": "candidates",
+   "agent": "research",
+   "msg": "Running H0,H1,Taylor-only,H2,H3,H5 (bucket coefs),H6 (precision rule),H7 (fitted weight) per Amendment 4a"
   }
  ],
- "updated": "2026-12-06T13:03:06Z"
+ "updated": "2026-12-06T13:03:08Z"
 }
