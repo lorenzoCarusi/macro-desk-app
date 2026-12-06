@@ -19,7 +19,13 @@
    "phase": "candidates",
    "agent": "research",
    "msg": "Panel: 178 obs 2016-2026, 0 missing cells. Running R0, RM, RMPT, RSEP, RT, RC, RC2"
+  },
+  {
+   "t": "2026-12-06T14:26:07Z",
+   "phase": "results",
+   "agent": "research",
+   "msg": "Path: RC/RC2 fail acceptance (no horizon p<0.10); displayed path = market RM, Taylor rule shown alongside. RESULTS_v5.md"
   }
  ],
- "updated": "2026-12-06T14:24:12Z"
+ "updated": "2026-12-06T14:26:07Z"
 }
