@@ -107,10 +107,8 @@ async function loadReports() {
   if (k10) Office.ticker(floorEl, `US10Y ${k10.value}`);
   renderCalendar(meta.calendar);
   renderNotes(meta, r.date);
-  const wc = meta.what_changed || [];
-  $("#changed").hidden = !wc.length;
-  $("#changed").innerHTML = `<h2>What changed</h2><ul class="changed">${wc.map(w =>
-    `<li><span class="tag">${esc(w.tag)}</span>${esc(w.text)}${w.why ? ` <span class="muted">— ${esc(w.why)}</span>` : ""}</li>`).join("")}</ul>`;
+  renderChanged(meta);
+  renderPolicy(meta.policy);
   $("#reports").innerHTML = list.map(x => `<li><span class="d">${esc(fmtDate(x.date))}</span>
     <span class="h">${esc(x.headline || "")}</span>
     <span class="links"><a href="#read/${x.date}">Read</a>${x.pdf ? `<a href="reports/${x.date}/macro-summary.pdf" target="_blank" rel="noopener">PDF</a>` : ""}</span></li>`).join("");
@@ -124,23 +122,95 @@ const tagged = s => esc(s)
   .replace(/(^|\.\s)(DATA|VIEW|SYNTH):\s/g, '$1<span class="tag t-$2">$2</span>');
 const initials = n => n.split(/[\s&]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
+// [cN] references -> small numbered markers coloured by tag (D/V/S), sources listed on demand
+function prose(text, refs, order) {
+  return esc(text).replace(/\s*\[([a-z]{1,2}\d+)\]/g, (m, id) => {
+    const r = refs && refs[id];
+    if (!r) return "";
+    if (!order.includes(id)) order.push(id);
+    return `<sup class="m ${(r.tag || "D")[0].toLowerCase()}">${order.indexOf(id) + 1}</sup>`;
+  });
+}
+function sourcesList(refs, order) {
+  if (!order.length) return "";
+  return `<details class="srcs"><summary>Sources (${order.length})</summary><ol>${order.map(id => {
+    const r = refs[id]; return `<li><span class="tag t-${esc(r.tag)}">${esc(r.tag)}</span>${esc(r.who)}${r.date ? `, ${esc(r.date)}` : ""}</li>`;
+  }).join("")}</ol></details>`;
+}
+function paragraphs(list, refs, order) {
+  return (list || []).map(p => typeof p === "string" ? `<p>${prose(p, refs, order)}</p>`
+    : p && p.h ? `<h4>${esc(p.h)}</h4>` : `<p>${prose((p && p.text) || "", refs, order)}</p>`).join("");
+}
+
 function renderNotes(meta, date) {
   const notes = meta.notes || [];
   $("#notes-sub").textContent = notes.length
-    ? `${fmtDate(date)} · ${notes.length} desks · each desk's quick read, in report order`
+    ? `${fmtDate(date)} · the opening of each part of the report, in report order`
     : "Notes arrive with the next edition.";
-  $("#feed").innerHTML = notes.map((n, i) => {
+  $("#feed").innerHTML = notes.map(n => {
     const a = AGENTS.find(x => x.id === n.agent) || {name: n.agent, color: "#5B6878", role: ""};
-    const capo = n.agent === "capo";
-    const body = capo
-      ? `<p class="lead-line">${esc(n.text)}</p>${(n.bullets || []).length ? `<ul>${n.bullets.map((b, j) =>
-          `<li>${n.tags && n.tags[j] ? `<span class="tag t-${esc(n.tags[j])}">${esc(n.tags[j])}</span>` : ""}${esc(b)}</li>`).join("")}</ul>` : ""}`
-      : `<p>${tagged(n.text)}</p>`;
+    const capo = n.agent === "capo", order = [];
+    let body;
+    if (capo) {
+      body = `${n.kicker ? `<div class="kick">${esc(n.kicker)}</div>` : ""}<p class="lead-line">${esc(n.title)}</p>
+        ${n.standfirst ? `<p class="stand">${esc(n.standfirst)}</p>` : ""}`;
+    } else if (n.kind === "desk_view") {
+      body = `${n.kicker ? `<div class="kick">${esc(n.kicker)}</div>` : ""}<p class="dv-title">${esc(n.title)}</p>
+        ${paragraphs(n.paragraphs, n.refs, order)}
+        ${(n.hot || []).length ? `<div class="hot"><b>What is hot</b><ul>${n.hot.map(h => `<li>${prose(h, n.refs, order)}</li>`).join("")}</ul></div>` : ""}
+        ${sourcesList(n.refs, order)}`;
+    } else {
+      body = paragraphs(n.paragraphs, {}, order);
+    }
     return `<li class="note${capo ? " capo" : ""}" style="--c:${a.color}">
       <span class="av" aria-hidden="true">${esc(initials(a.name))}</span>
-      <div class="bub"><div class="who"><b>${esc(a.name)}</b><span>${esc(capo ? "Editor-in-chief" : (a.role || "").split(":")[0].replace(/\.$/, ""))}</span></div>
+      <div class="bub"><div class="who"><b>${esc(a.name)}</b><span>${esc(capo ? "Editor-in-chief · front page" : (a.role || "").split(":")[0].replace(/\.$/, ""))}</span></div>
         ${body}<a class="go" href="#read/${date}/s${n.section}">Open in the report →</a></div></li>`;
   }).join("");
+}
+
+// Today "What changed": the Capo's front-page article (same piece that opens the report), then the
+// three "since yesterday" points.
+function renderChanged(meta) {
+  const capo = (meta.notes || []).find(n => n.agent === "capo" && n.kind === "article");
+  const wc = meta.what_changed || [];
+  const order = [];
+  let html = "";
+  if (capo && (capo.paragraphs || []).length) {
+    html += `<h2>What changed</h2>${capo.standfirst ? `<p class="stand">${esc(capo.standfirst)}</p>` : ""}
+      <div class="article">${paragraphs(capo.paragraphs, capo.refs, order)}</div>
+      ${(capo.watch || []).length ? `<h3 class="sub-h">Three things to watch</h3><ol class="watch">${capo.watch.map(w =>
+        typeof w === "string" ? `<li>${prose(w, capo.refs, order)}</li>` : `<li><b>${esc(w.when || "")}</b> ${prose(w.what || "", capo.refs, order)}</li>`).join("")}</ol>` : ""}
+      ${sourcesList(capo.refs, order)}`;
+  }
+  if (wc.length) {
+    html += `<h3 class="sub-h">${html ? "Since yesterday" : "What changed"}</h3><ul class="changed">${wc.map(w =>
+      `<li><span class="tag t-${esc(w.tag)}">${esc(w.tag)}</span>${esc(w.text)}${w.why ? ` <span class="muted">— ${esc(w.why)}</span>` : ""}</li>`).join("")}</ul>`;
+  }
+  $("#changed").hidden = !html;
+  $("#changed").innerHTML = html;
+}
+
+// Fed policy box: current midpoint, the user's Taylor-rule rate and model probabilities, Atlanta Fed MPT
+const pct = (v, d = 1) => v == null ? "–" : `${(100 * v).toFixed(d)}%`;
+function renderPolicy(p) {
+  const el = $("#policy");
+  if (!p || (!p.model && !p.range)) { el.hidden = true; return; }
+  el.hidden = false;
+  const m = p.model || {}, r = p.range || {}, a = p.atlanta_mpt;
+  const bars = (rows) => rows.map(([lab, v, cls]) => `<div class="pb"><span class="pl">${lab}</span>
+      <span class="pt"><i class="${cls}" style="width:${Math.max(0, Math.min(100, 100 * (v || 0))).toFixed(1)}%"></i></span><b>${pct(v)}</b></div>`).join("");
+  el.innerHTML = `<div class="cal-head"><h2>Fed policy</h2><span class="muted">next FOMC ${m.meeting ? esc(dayLabel(m.meeting)) : ""}</span></div>
+    <div class="rates">
+      <div class="rate"><span class="l">Policy rate (midpoint)</span><b>${r.midpoint != null ? r.midpoint.toFixed(3) + "%" : "–"}</b>
+        <span class="s">range ${r.lower != null ? r.lower.toFixed(2) : "–"}–${r.upper != null ? r.upper.toFixed(2) : "–"}%${r.as_of ? " · " + esc(r.as_of) : ""}</span></div>
+      <div class="rate"><span class="l">Taylor rule (inertial)</span><b>${m.taylor_policy_rate_pct != null ? m.taylor_policy_rate_pct.toFixed(2) + "%" : "–"}</b>
+        <span class="s">signal ${m.signal_bp != null ? (m.signal_bp > 0 ? "+" : "") + m.signal_bp.toFixed(1) + " bp" : "–"} · macro rate ${m.taylor_macro_rate_pct != null ? m.taylor_macro_rate_pct.toFixed(2) + "%" : "–"}</span></div>
+    </div>
+    ${m.probs ? `<h3 class="sub-h">Desk model — next meeting</h3>${bars([["Cut", m.probs.Cut, "cut"], ["Hold", m.probs.Hold, "hold"], ["Hike", m.probs.Hike, "hike"]])}
+      <p class="foot-note muted">Your model: inertial Taylor rule + multinomial logit with the Atlanta Fed market gap${m.market_gap_bp != null ? ` (${m.market_gap_bp > 0 ? "+" : ""}${m.market_gap_bp.toFixed(1)} bp)` : ""}. Data as of ${esc(m.data_as_of || "–")}${m.backtest && m.backtest.brier ? ` · out-of-sample Brier ${m.backtest.brier.toFixed(3)}` : ""}. Updated when the research adopts a better method.</p>` : ""}
+    ${a ? `<h3 class="sub-h">Atlanta Fed — market pricing</h3>${bars([["Below range", a.below, "cut"], ["In range", a.inside, "hold"], ["Above range", a.above, "hike"]])}
+      <p class="foot-note muted">SOFR futures and options: probability that <b>average SOFR</b> over the 3 months from ${esc(dayLabel(a.window_start))} is below, inside or above today's range (mean ${a.mean_sofr_pct != null ? a.mean_sofr_pct.toFixed(2) + "%" : "–"}). It covers more than one meeting, so it is not a single-decision probability. Observed ${esc(a.observation_date)}.</p>` : ""}`;
 }
 
 // ---------------------------------------------------------------- calendar (Today)

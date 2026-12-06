@@ -194,3 +194,31 @@ ul{padding-left:18px;margin:8px 0}
 .note .go{display:inline-block;margin-top:8px;font-size:13px;font-weight:500;color:var(--navy);text-decoration:none}
 .tag.t-DATA{color:var(--t-data);border-color:var(--t-data-l)}.tag.t-VIEW{color:var(--t-view);border-color:var(--t-view-l)}.tag.t-SYNTH{color:var(--t-synth);border-color:var(--t-synth-l)}
 @media (max-width:560px){.note{grid-template-columns:32px 1fr;gap:8px}.note .av{width:32px;height:32px;font-size:11.5px}.note .bub{padding:10px 12px}}
+/* ---------- desk-view notes, front-page article, Fed policy box ---------- */
+sup.m{font:600 8px Inter,sans-serif;vertical-align:5px;margin-left:1px;padding:0 3px;border-radius:3px}
+sup.m.d{color:#2F5D9A;background:#EAF1FA}sup.m.v{color:#6A4FB0;background:#F1ECFA}sup.m.s{color:#86661A;background:#F8F2E2}
+.note .kick{font:600 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.note .dv-title{font:600 16.5px/1.35 "Source Serif 4",Georgia,serif;margin:0 0 6px;color:var(--ink)}
+.note .stand{font:400 14.5px/1.5 "Source Serif 4",Georgia,serif;color:var(--muted);margin:4px 0 0}
+.note h4{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 3px}
+.note p+p{margin-top:8px}
+.note .hot{margin-top:10px;border-left:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);padding:7px 10px;border-radius:0 8px 8px 0}
+.note .hot b{font:600 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.note .hot ul{margin:4px 0 0;padding-left:16px;font-size:14px}
+.srcs{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.srcs summary{cursor:pointer;font-weight:500}
+.srcs ol{margin:6px 0 0;padding-left:20px}.srcs li{margin-bottom:3px}
+#changed .stand{font:400 16px/1.5 "Source Serif 4",Georgia,serif;color:var(--muted);margin:4px 0 10px}
+#changed .article p{font:400 15px/1.6 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+#changed .article h4{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.sub-h{font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+ol.watch{margin:0;padding-left:20px;font-size:14px}ol.watch li{margin-bottom:6px}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+.rate{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:2px}
+.rate .l{font-size:12px;color:var(--muted)}.rate b{font:600 24px "Source Serif 4",serif}.rate .s{font-size:12px;color:var(--muted)}
+.pb{display:grid;grid-template-columns:92px 1fr 52px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.pb .pl{color:var(--muted)}.pb b{text-align:right;font-variant-numeric:tabular-nums}
+.pt{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.pt i{display:block;height:100%;border-radius:6px}
+.pt i.cut{background:#2F7D55}.pt i.hold{background:#8A94A3}.pt i.hike{background:#B3372F}
+@media (max-width:560px){.rates{grid-template-columns:1fr}.pb{grid-template-columns:84px 1fr 48px}}
