@@ -7,7 +7,13 @@
    "phase": "start",
    "agent": "research",
    "msg": "Session 4 started: reading Amendment 5, building rate-path code"
+  },
+  {
+   "t": "2026-12-06T14:20:52Z",
+   "phase": "data",
+   "agent": "research",
+   "msg": "Code + Amendment 5a committed (a229417); building rate-path panel 2016-2026"
   }
  ],
- "updated": "2026-12-06T14:14:09Z"
+ "updated": "2026-12-06T14:20:52Z"
 }
