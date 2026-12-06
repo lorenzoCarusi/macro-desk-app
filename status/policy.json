@@ -1,0 +1,189 @@
+{
+ "range": {
+  "lower": 3.75,
+  "upper": 4.0,
+  "midpoint": 3.875,
+  "as_of": "2026-12-06",
+  "source": "Federal Reserve (via the desk model)"
+ },
+ "taylor": {
+  "meeting": "2026-12-09",
+  "rate_pct": 4.0223,
+  "signal_bp": 14.73,
+  "macro_rate_pct": 6.5382,
+  "data_as_of": "2026-12-06"
+ },
+ "futures": {
+  "as_of": "2026-12-04",
+  "effr": 3.89,
+  "method": "CME FedWatch chain on 30-day fed funds futures (only source of probabilities)",
+  "meetings": [
+   {
+    "meeting": "2026-12-09",
+    "expected_move_bp": 25.4,
+    "midpoint_after_pct": 4.1286,
+    "p_cut": 0.0,
+    "p_hold": 0.0,
+    "p_hike": 1,
+    "rule_anchored_pct": 4.1286,
+    "dots_pct": 3.902
+   },
+   {
+    "meeting": "2027-01-27",
+    "expected_move_bp": 16.6,
+    "midpoint_after_pct": 4.295,
+    "p_cut": 0.0,
+    "p_hold": 0.3346,
+    "p_hike": 0.6654,
+    "rule_anchored_pct": 4.285,
+    "dots_pct": 4.1
+   },
+   {
+    "meeting": "2027-03-17",
+    "expected_move_bp": 17.7,
+    "midpoint_after_pct": 4.4721,
+    "p_cut": 0.0,
+    "p_hold": 0.2914,
+    "p_hike": 0.7086,
+    "rule_anchored_pct": 4.4106,
+    "dots_pct": 4.1
+   },
+   {
+    "meeting": "2027-04-28",
+    "expected_move_bp": 7.8,
+    "midpoint_after_pct": 4.55,
+    "p_cut": 0.0,
+    "p_hold": 0.6886,
+    "p_hike": 0.3114,
+    "rule_anchored_pct": 4.5103,
+    "dots_pct": 4.1
+   },
+   {
+    "meeting": "2027-06-09",
+    "expected_move_bp": 10.0,
+    "midpoint_after_pct": 4.65,
+    "p_cut": 0.0,
+    "p_hold": 0.6,
+    "p_hike": 0.4,
+    "rule_anchored_pct": 4.5856,
+    "dots_pct": 4.1
+   },
+   {
+    "meeting": "2027-07-28",
+    "expected_move_bp": 2.0,
+    "midpoint_after_pct": 4.67,
+    "p_cut": 0.0,
+    "p_hold": 0.92,
+    "p_hike": 0.08,
+    "rule_anchored_pct": 4.6347,
+    "dots_pct": 4.1
+   },
+   {
+    "meeting": "2027-09-15",
+    "expected_move_bp": 2.0,
+    "midpoint_after_pct": 4.69,
+    "p_cut": 0.0,
+    "p_hold": 0.92,
+    "p_hike": 0.08,
+    "rule_anchored_pct": 4.6589,
+    "dots_pct": 4.1
+   },
+   {
+    "meeting": "2027-10-27",
+    "expected_move_bp": -0.6,
+    "midpoint_after_pct": 4.6841,
+    "p_cut": 0.0235,
+    "p_hold": 0.9765,
+    "p_hike": 0.0,
+    "rule_anchored_pct": 4.6629,
+    "dots_pct": 4.1
+   },
+   {
+    "meeting": "2027-11-17",
+    "expected_move_bp": -4.4,
+    "midpoint_after_pct": 4.64,
+    "p_cut": 0.1765,
+    "p_hold": 0.8235,
+    "p_hike": 0.0,
+    "rule_anchored_pct": 4.6572,
+    "dots_pct": 4.1
+   }
+  ]
+ },
+ "curve": [
+  {
+   "months": 1,
+   "treasury_pct": 4.29,
+   "expected_avg_ff_be_pct": 4.1763,
+   "premium_bp": 11.37
+  },
+  {
+   "months": 2,
+   "treasury_pct": 4.315,
+   "expected_avg_ff_be_pct": 4.2159,
+   "premium_bp": 9.91
+  },
+  {
+   "months": 3,
+   "treasury_pct": 4.34,
+   "expected_avg_ff_be_pct": 4.2638,
+   "premium_bp": 7.62
+  },
+  {
+   "months": 4,
+   "treasury_pct": 4.4,
+   "expected_avg_ff_be_pct": 4.3207,
+   "premium_bp": 7.93
+  },
+  {
+   "months": 5,
+   "treasury_pct": 4.46,
+   "expected_avg_ff_be_pct": 4.3703,
+   "premium_bp": 8.97
+  },
+  {
+   "months": 6,
+   "treasury_pct": 4.52,
+   "expected_avg_ff_be_pct": 4.4143,
+   "premium_bp": 10.57
+  },
+  {
+   "months": 7,
+   "treasury_pct": 4.5517,
+   "expected_avg_ff_be_pct": 4.4575,
+   "premium_bp": 9.42
+  },
+  {
+   "months": 8,
+   "treasury_pct": 4.5833,
+   "expected_avg_ff_be_pct": 4.493,
+   "premium_bp": 9.04
+  },
+  {
+   "months": 9,
+   "treasury_pct": 4.615,
+   "expected_avg_ff_be_pct": 4.5221,
+   "premium_bp": 9.29
+  },
+  {
+   "months": 10,
+   "treasury_pct": 4.6467,
+   "expected_avg_ff_be_pct": 4.546,
+   "premium_bp": 10.07
+  },
+  {
+   "months": 11,
+   "treasury_pct": 4.6783,
+   "expected_avg_ff_be_pct": 4.5666,
+   "premium_bp": 11.18
+  },
+  {
+   "months": 12,
+   "treasury_pct": 4.71,
+   "expected_avg_ff_be_pct": 4.5805,
+   "premium_bp": 12.95
+  }
+ ],
+ "generated_utc": "2026-12-06T16:22:29+00:00",
+ "updated": "2026-12-06T16:23:58Z"
+}

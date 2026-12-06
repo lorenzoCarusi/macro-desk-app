@@ -222,3 +222,25 @@ ol.watch{margin:0;padding-left:20px;font-size:14px}ol.watch li{margin-bottom:6px
 .pt i{display:block;height:100%;border-radius:6px}
 .pt i.cut{background:#2F7D55}.pt i.hold{background:#8A94A3}.pt i.hike{background:#B3372F}
 @media (max-width:560px){.rates{grid-template-columns:1fr}.pb{grid-template-columns:84px 1fr 48px}}
+
+/* Fed policy box v2 (6 Dec 2026): futures probabilities, midpoint paths, curve vs expected fed funds */
+.fm{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:var(--bg)}
+.fm-h{display:flex;justify-content:space-between;gap:8px;font-size:14px}.fm-h .muted{font-size:12.5px;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line);margin:6px 0 4px}
+.stack i{display:block;height:100%}.stack i.cut,.legend i.cut{background:#2F7D55}.stack i.hold,.legend i.hold{background:#8A94A3}.stack i.hike,.legend i.hike{background:#B3372F}
+.fm-t{font-size:12.5px;color:var(--muted)}
+svg.chart{width:100%;height:auto;display:block;margin-top:4px}
+svg.chart .g{stroke:var(--line);stroke-width:1}
+svg.chart .ax{font:10px Inter,sans-serif;fill:var(--muted)}
+svg.chart .ln{fill:none;stroke-width:2.2;stroke-linejoin:round}
+svg.chart .ln.fut{stroke:#2F6FB0}svg.chart .pt.fut{fill:#2F6FB0}
+svg.chart .ln.tay{stroke:#B3372F}svg.chart .pt.tay{fill:#B3372F}
+svg.chart .ln.ust{stroke:var(--ink)}svg.chart .pt.ust{fill:var(--ink)}
+svg.chart .band{fill:#2F7D55;fill-opacity:.22;stroke:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:4px 0 2px}
+.legend .lg{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px}
+.legend i.fut{background:#2F6FB0}.legend i.tay{background:#B3372F}.legend i.ust{background:var(--ink)}
+.legend i.dash{background:repeating-linear-gradient(90deg,#B3372F 0 5px,transparent 5px 8px)}
+.legend i.cut,.legend i.hold,.legend i.hike{height:8px;width:10px}
+.legend i.bandkey{height:10px;width:14px;background:#2F7D55;opacity:.3}

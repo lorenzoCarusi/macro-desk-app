@@ -29,6 +29,7 @@ const ORDER = ["collect", "plan", "specialists", "review", "narrative", "factche
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+let POLICY = null;
 const get = p => fetch(`${p}?v=${Date.now()}`, {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
 const fmtDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", year: "numeric"});
 const cet = iso => new Date(iso).toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome"});
@@ -109,6 +110,7 @@ async function loadReports() {
   renderCalendar(meta.calendar);
   renderNotes(meta, r.date);
   renderChanged(meta);
+  POLICY = await get("status/policy.json");
   renderPolicy(meta.policy);
   $("#reports").innerHTML = list.map(x => `<li><span class="d">${esc(fmtDate(x.date))}</span>
     <span class="h">${esc(x.headline || "")}</span>
@@ -192,26 +194,77 @@ function renderChanged(meta) {
   $("#changed").innerHTML = html;
 }
 
-// Fed policy box: current midpoint, the user's Taylor-rule rate and model probabilities, Atlanta Fed MPT
+// Fed policy box (user's rules, 6 Dec 2026): midpoint, Taylor-rule rate, futures probabilities for the next
+// 3 meetings, midpoint paths (futures vs the Taylor rule anchored on the futures), Treasury curve vs expected
+// average fed funds with the premium shaded. Data: status/policy.json (nightly) or the report's meta.policy.
 const pct = (v, d = 1) => v == null ? "–" : `${(100 * v).toFixed(d)}%`;
-function renderPolicy(p) {
+const shortDay = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short"});
+const shortMon = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {month: "short"});
+
+// small responsive SVG line chart: series [{name, cls, dash, pts:[y...]}], x labels, optional band [upper, lower]
+function svgChart({labels, series, band, unit = "%", h = 190}) {
+  const W = 340, H = h, L = 38, R = 16, T = 10, B = 26;
+  const ys = series.flatMap(s => s.pts).filter(v => v != null);
+  let lo = Math.min(...ys), hi = Math.max(...ys);
+  const pad = Math.max(0.05, (hi - lo) * 0.12); lo -= pad; hi += pad;
+  const n = labels.length, x = i => L + (n === 1 ? 0 : i * (W - L - R) / (n - 1)), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const step = (hi - lo) > 0.8 ? 0.25 : 0.1, ticks = [];
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) ticks.push(+t.toFixed(2));
+  const grid = ticks.map(t => `<line class="g" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${L - 4}" y="${y(t) + 3}" text-anchor="end">${t.toFixed(2)}</text>`).join("");
+  const every = n > 13 ? Math.ceil(n / 7) : 1;
+  const xl = labels.map((l, i) => (i % every === 0 || i === n - 1) ? `<text class="ax" x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(l)}</text>` : "").join("");
+  let area = "";
+  if (band) {
+    const [up, dn] = band;
+    const top = up.map((v, i) => `${x(i)},${y(v)}`), bot = dn.map((v, i) => `${x(i)},${y(v)}`).reverse();
+    area = `<polygon class="band" points="${top.concat(bot).join(" ")}"/>`;
+  }
+  const lines = series.map(s => `<polyline class="ln ${s.cls}" ${s.dash ? 'stroke-dasharray="5 4"' : ""} points="${s.pts.map((v, i) => v == null ? "" : `${x(i)},${y(v)}`).join(" ")}"/>` +
+    s.pts.map((v, i) => v == null ? "" : `<circle class="pt ${s.cls}" cx="${x(i)}" cy="${y(v)}" r="2.6"/>`).join("")).join("");
+  const legend = series.map(s => `<span class="lg"><i class="${s.cls}${s.dash ? " dash" : ""}"></i>${esc(s.name)}</span>`).join("") +
+    (band ? `<span class="lg"><i class="bandkey"></i>${esc(band[2] || "gap")}</span>` : "");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${grid}${area}${lines}${xl}<text class="ax" x="4" y="${T + 2}">${unit}</text></svg><div class="legend">${legend}</div>`;
+}
+
+function renderPolicy(meta) {
   const el = $("#policy");
-  if (!p || (!p.model && !p.range)) { el.hidden = true; return; }
+  const p = (POLICY && POLICY.futures) ? POLICY : meta;
+  if (!p || (!p.range && !p.futures)) { el.hidden = true; return; }
   el.hidden = false;
-  const m = p.model || {}, r = p.range || {}, a = p.atlanta_mpt;
-  const bars = (rows) => rows.map(([lab, v, cls]) => `<div class="pb"><span class="pl">${lab}</span>
-      <span class="pt"><i class="${cls}" style="width:${Math.max(0, Math.min(100, 100 * (v || 0))).toFixed(1)}%"></i></span><b>${pct(v)}</b></div>`).join("");
-  el.innerHTML = `<div class="cal-head"><h2>Fed policy</h2><span class="muted">next FOMC ${m.meeting ? esc(dayLabel(m.meeting)) : ""}</span></div>
+  const r = p.range || {}, t = p.taylor || {}, f = p.futures || {}, ms = f.meetings || [], cv = p.curve || [];
+  const sgn = v => v == null ? "–" : `${v > 0 ? "+" : ""}${v.toFixed(1)} bp`;
+  const prob = ms.slice(0, 3).map(m => {
+    const c = m.p_cut || 0, h = m.p_hike || 0, o = Math.max(0, 1 - c - h);
+    const txt = [[c, "Cut"], [o, "Hold"], [h, "Hike"]].filter(z => z[0] >= 0.005).map(z => `${z[1]} ${pct(z[0], 0)}`).join(" · ");
+    return `<div class="fm"><div class="fm-h"><b>${esc(dayLabel(m.meeting))}</b><span class="muted">${sgn(m.expected_move_bp)} · ${m.midpoint_after_pct != null ? m.midpoint_after_pct.toFixed(2) + "%" : "–"}</span></div>
+      <div class="stack"><i class="cut" style="width:${(100 * c).toFixed(1)}%"></i><i class="hold" style="width:${(100 * o).toFixed(1)}%"></i><i class="hike" style="width:${(100 * h).toFixed(1)}%"></i></div>
+      <div class="fm-t">${txt}</div></div>`;
+  }).join("");
+  const mid0 = r.midpoint;
+  const path = ms.length ? svgChart({
+    labels: ["Now", ...ms.map(m => shortMon(m.meeting))],
+    series: [{name: "Fed funds futures", cls: "fut", pts: [mid0, ...ms.map(m => m.midpoint_after_pct)]},
+             {name: "Taylor rule (anchored)", cls: "tay", dash: true, pts: [mid0, ...ms.map(m => m.rule_anchored_pct)]}]}) : "";
+  const curve = cv.length ? svgChart({
+    labels: cv.map(c => `${c.months}m`),
+    series: [{name: "Treasury yield", cls: "ust", pts: cv.map(c => c.treasury_pct)},
+             {name: "Expected avg fed funds", cls: "fut", pts: cv.map(c => c.expected_avg_ff_be_pct)}],
+    band: [cv.map(c => c.treasury_pct), cv.map(c => c.expected_avg_ff_be_pct), "premium"]}) : "";
+  const prem = cv.length ? cv.filter(c => [3, 6, 12].includes(c.months)).map(c => `${c.months}m ${sgn(c.premium_bp)}`).join(" · ") : "";
+  el.innerHTML = `<div class="cal-head"><h2>Fed policy</h2><span class="muted">${ms[0] ? "next FOMC " + esc(dayLabel(ms[0].meeting)) : ""}</span></div>
     <div class="rates">
-      <div class="rate"><span class="l">Policy rate (midpoint)</span><b>${r.midpoint != null ? r.midpoint.toFixed(3) + "%" : "–"}</b>
+      <div class="rate"><span class="l">Policy rate (midpoint)</span><b>${mid0 != null ? mid0.toFixed(3) + "%" : "–"}</b>
         <span class="s">range ${r.lower != null ? r.lower.toFixed(2) : "–"}–${r.upper != null ? r.upper.toFixed(2) : "–"}%${r.as_of ? " · " + esc(r.as_of) : ""}</span></div>
-      <div class="rate"><span class="l">Taylor rule (inertial)</span><b>${m.taylor_policy_rate_pct != null ? m.taylor_policy_rate_pct.toFixed(2) + "%" : "–"}</b>
-        <span class="s">signal ${m.signal_bp != null ? (m.signal_bp > 0 ? "+" : "") + m.signal_bp.toFixed(1) + " bp" : "–"} · macro rate ${m.taylor_macro_rate_pct != null ? m.taylor_macro_rate_pct.toFixed(2) + "%" : "–"}</span></div>
+      <div class="rate"><span class="l">Taylor rule (next meeting)</span><b>${t.rate_pct != null ? t.rate_pct.toFixed(2) + "%" : "–"}</b>
+        <span class="s">signal ${sgn(t.signal_bp)} · long-run target ${t.macro_rate_pct != null ? t.macro_rate_pct.toFixed(2) + "%" : "–"}</span></div>
     </div>
-    ${m.probs ? `<h3 class="sub-h">Desk model — next meeting</h3>${bars([["Cut", m.probs.Cut, "cut"], ["Hold", m.probs.Hold, "hold"], ["Hike", m.probs.Hike, "hike"]])}
-      <p class="foot-note muted">Your model: inertial Taylor rule + multinomial logit with the Atlanta Fed market gap${m.market_gap_bp != null ? ` (${m.market_gap_bp > 0 ? "+" : ""}${m.market_gap_bp.toFixed(1)} bp)` : ""}. Data as of ${esc(m.data_as_of || "–")}${m.backtest && m.backtest.brier ? ` · out-of-sample Brier ${m.backtest.brier.toFixed(3)}` : ""}. Updated when the research adopts a better method.</p>` : ""}
-    ${a ? `<h3 class="sub-h">Atlanta Fed — market pricing</h3>${bars([["Below range", a.below, "cut"], ["In range", a.inside, "hold"], ["Above range", a.above, "hike"]])}
-      <p class="foot-note muted">SOFR futures and options: probability that <b>average SOFR</b> over the 3 months from ${esc(dayLabel(a.window_start))} is below, inside or above today's range (mean ${a.mean_sofr_pct != null ? a.mean_sofr_pct.toFixed(2) + "%" : "–"}). It covers more than one meeting, so it is not a single-decision probability. Observed ${esc(a.observation_date)}.</p>` : ""}`;
+    ${prob ? `<h3 class="sub-h">Fed funds futures — next 3 meetings</h3>${prob}
+      <div class="legend"><span class="lg"><i class="cut"></i>Cut</span><span class="lg"><i class="hold"></i>Hold</span><span class="lg"><i class="hike"></i>Hike</span></div>` : ""}
+    ${path ? `<h3 class="sub-h">Midpoint path — futures vs Taylor rule</h3>${path}
+      <p class="foot-note muted">Midpoint after each FOMC meeting over the next 12 months. Taylor rule: first meeting from the futures, then your inertial rule with core PCE and unemployment moving to the SEP projections.</p>` : ""}
+    ${curve ? `<h3 class="sub-h">Treasury curve vs expected fed funds</h3>${curve}
+      <p class="foot-note muted">Shaded = premium (Treasury yield minus the futures-implied average fed funds rate to the same maturity): ${prem}.</p>` : ""}
+    <p class="foot-note muted">Probabilities only from 30-day fed funds futures (CME FedWatch method)${f.as_of ? `, closes of ${esc(f.as_of)}` : ""}; Treasury yields FRED. Updated nightly with your workbook.</p>`;
 }
 
 // ---------------------------------------------------------------- calendar (Today)
