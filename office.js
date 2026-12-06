@@ -150,7 +150,7 @@ const Office = (() => {
   function build(el, agents, onPick) {
     const hour = Number(new Intl.DateTimeFormat("en-GB", {hour: "numeric", hourCycle: "h23", timeZone: "Europe/Rome"}).format(new Date()));
     const byId = Object.fromEntries(agents.map(a => [a.id, a]));
-    const team = agents.filter(a => a.id !== "capo");
+    const team = agents.filter(a => a.id !== "capo" && a.id !== "research");
     let g = shell(hour);
 
     // Capo's glass office at the back right
@@ -161,7 +161,15 @@ const Office = (() => {
     g += poly([[7.9, 0, 0], [7.9, 3.2, 0], [7.9, 3.2, 2.5], [7.9, 0, 2.5]], "rgba(190,220,255,.08)", 'stroke="rgba(200,225,255,.35)" stroke-width=".8"');
     const [lx, ly] = iso(8.3, 3.2, 2.15);
     g += `<text class="glasslabel" transform="matrix(${C},${S},0,1,${lx.toFixed(1)},${ly.toFixed(1)})">CAPO · EDITOR-IN-CHIEF</text>`;
-    g += plant(0.55, 0.55) + plant(7.4, 0.6);
+    g += plant(0.55, 0.55) + plant(5.55, 0.45);
+    // Research desk next to the Capo's office (Taylor model, research sessions, nightly runs)
+    if (byId.research) {
+      g += box(5.9, 1.05, 0, 1.65, 0.7, 0.74, "#D8C2A0", "#B79B74", "#A88B64");
+      g += box(7.12, 1.12, 0.74, 0.3, 0.22, 0.09, "#F4F1EA", "#DCD6C8", "#CFC8B8");   // stack of papers
+      g += box(7.14, 1.14, 0.83, 0.26, 0.2, 0.05, "#FFFFFF", "#E6E1D5", "#D9D3C5");
+      g += `<g class="agent" data-id="research">` + monitors(6.55, 1.17) + person(byId.research, 6.55, 2.45) +
+           hit(6.55, 2.45, 1.1) + badges(byId.research.short, 6.55, 2.45, 1.62) + `</g>`;
+    }
 
     for (const [row, ids] of [[ROW_A, team.slice(0, 5)], [ROW_B, team.slice(5, 11)]]) {
       g += desk(row.deskY);
@@ -175,7 +183,7 @@ const Office = (() => {
 
     const [x0] = iso(0, 7.6), [x1] = iso(W, 1.3), [, y1] = iso(10.6, 8.7);
     FULL = [x0, 6, x1 - x0, y1 - 6];
-    POS = {capo: iso(10.0, 0.55, 1.3)};
+    POS = {capo: iso(10.0, 0.55, 1.3), research: iso(6.55, 2.45, 1.3)};
     team.forEach((a, i) => { const r = i < 5 ? ROW_A : ROW_B, x = r.xs[i < 5 ? i : i - 5]; POS[a.id] = iso(x, r.seatY, 1.3); });
     el.innerHTML = `<svg viewBox="${FULL.map(v => v.toFixed(1)).join(" ")}" role="img" aria-label="The desk: isometric trading floor with the agents">${g}</svg>`;
     VIEW = FULL.slice();

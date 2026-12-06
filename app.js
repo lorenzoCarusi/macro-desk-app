@@ -16,6 +16,7 @@ const AGENTS = [
   ["narrative", "Narrative", "Story", "The story of the day and the dominant narrative.", "All approved drafts", "#5B6BD6", "#4552AD", "#E9BE98", "#3A2618"],
   ["fact-checker", "Fact-checker", "Check", "Checks every claim against the snapshot and the source.", "Snapshot · second sources · original pages", "#5E6B7E", "#48546A", "#CF9A72", "#222222"],
   ["layout", "Layout", "Layout", "Renders HTML and PDF, checks pages and exhibits.", "report/render.py · layout checks", "#8C9A3C", "#6E7A2E", "#F0C9A6", "#5B3B23"],
+  ["research", "Research", "Research", "Your FOMC model: updates your Excel with vintage data, redoes the regressions and researches better cut/hold/hike probabilities (nightly and in research sessions).", "ALFRED vintages · FRED curve · Atlanta Fed MPT · fed funds futures · literature", "#0E7C86", "#0A5F67", "#E3B58C", "#2A2A2A"],
 ].map(([id, name, short, role, sources, color, shade, skin, hair]) => ({id, name, short, role, sources, color, shade, skin, hair}));
 const SPECIALISTS = AGENTS.slice(1, 9).map(a => a.id);
 // which desks are busy in each phase (the Capo is busy whenever a run is live)
@@ -268,7 +269,17 @@ function drawCal() {
 // ---------------------------------------------------------------- the desk
 const PHASE_LABEL = {collect: "Collecting data", plan: "Planning", specialists: "Specialists writing", review: "Capo reviewing",
   narrative: "Narrative", factcheck: "Fact-check", page1: "Page 1", layout: "Layout", publish: "Publishing", memory: "Memory", done: "Done", failed: "Failed"};
-let STATUS = null, PICKED = null, STATES = {};
+let STATUS = null, PICKED = null, STATES = {}, RESEARCH = null;
+const R_LABEL = {start: "Started", update: "Taylor OLS", workbook: "Your Excel", literature: "Literature", data: "Data",
+  candidates: "Candidates", results: "Results", done: "Done", failed: "Failed", skip: "Skipped"};
+function researchState(rs) {
+  const lines = (rs && rs.lines) || [], last = lines[lines.length - 1];
+  if (!last) return "idle";
+  const age = Date.now() - new Date(last.t);
+  if (last.phase === "failed") return "failed";
+  if (last.phase !== "done" && last.phase !== "skip" && age < 3 * 3600e3) return "working";
+  return age < 20 * 3600e3 && last.phase === "done" ? "done" : "idle";
+}
 const floorEl = $("#floor");
 Office.build(floorEl, AGENTS, id => pick(PICKED === id ? null : id));
 
@@ -287,6 +298,7 @@ function agentStates(lines) {
     else if (SPECIALISTS.includes(a.id) && reached.has("specialists") && after("specialists")) s = "done";
     else if (own && reached.has(own) && after(own)) s = "done";
     if (phase === "failed" && a.id === "capo") s = "failed";
+    if (a.id === "research") s = researchState(RESEARCH);
     st[a.id] = s;
   }
   return {st, phase, live, last};
@@ -335,7 +347,7 @@ function renderCard() {
   const a = AGENTS.find(x => x.id === PICKED);
   if (!a) { card.hidden = true; return; }
   const s = STATES[a.id] || "idle";
-  const lines = ((STATUS && STATUS.lines) || []).filter(l => l.agent === a.id ||
+  const lines = a.id === "research" ? ((RESEARCH && RESEARCH.lines) || []) : ((STATUS && STATUS.lines) || []).filter(l => l.agent === a.id ||
     (a.id !== "capo" && ((SPECIALISTS.includes(a.id) && l.phase === "specialists") ||
       ({narrative: "narrative", "fact-checker": "factcheck", layout: "layout"}[a.id] === l.phase))));
   const label = {idle: "at rest", working: "working", done: "done today", failed: "failed"}[s];
@@ -344,8 +356,9 @@ function renderCard() {
       <span class="pill ${s === "working" ? "live" : s === "done" ? "ok" : s === "failed" ? "bad" : ""}">${label}</span></div>
       <button class="x" aria-label="Close">&times;</button></div>
     <p>${esc(a.role)}</p><p class="muted"><b>Sources</b> · ${esc(a.sources)}</p>
-    ${lines.length ? `<ol class="timeline">${lines.slice().reverse().map(l => `<li><span class="t">${esc(cet(l.t))}</span><span class="p">${esc(PHASE_LABEL[l.phase] || l.phase)}</span><span class="m">${esc(l.msg)}</span></li>`).join("")}</ol>`
-                   : `<p class="muted">No activity logged for this desk in the latest run.</p>`}`;
+    ${lines.length ? `<ol class="timeline">${lines.slice().reverse().map(l => `<li><span class="t">${esc(cet(l.t))}</span><span class="p">${esc((a.id === "research" ? R_LABEL : PHASE_LABEL)[l.phase] || l.phase)}</span><span class="m">${esc(l.msg)}</span></li>`).join("")}</ol>`
+                   : `<p class="muted">No activity logged for this desk in the latest run.</p>`}
+    ${a.id === "research" && RESEARCH && RESEARCH.label ? `<p class="muted">${esc(RESEARCH.label)}${RESEARCH.date ? " · " + esc(RESEARCH.date) : ""}</p>` : ""}`;
   card.querySelector(".x").onclick = () => pick(null);
 }
 
@@ -353,7 +366,8 @@ function renderCard() {
 // noticed a new run up to 5 minutes late (5 Dec). When a run reaches "done", Today reloads too.
 let lastSeen = null;
 async function loadStatus() {
-  const st = await get("status/latest.json");
+  const [st, rs] = await Promise.all([get("status/latest.json"), get("status/research.json")]);
+  RESEARCH = rs;
   drawFloor(st);
   const last = st && st.lines && st.lines[st.lines.length - 1];
   const sig = last ? `${st.date}|${last.t}|${last.phase}` : null;
