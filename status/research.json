@@ -31,7 +31,13 @@
    "phase": "workbook",
    "agent": "research",
    "msg": "Workbook: 5 new sheets first (H7 next meeting, rate path, role of Taylor rule); LibreOffice check 610 cells OK"
+  },
+  {
+   "t": "2026-12-06T14:36:52Z",
+   "phase": "done",
+   "agent": "research",
+   "msg": "Done: path = market (rule adds no significant info); H7 9 Dec hike 98%; workbook with 5 new sheets. See RESULTS_v5.md"
   }
  ],
- "updated": "2026-12-06T14:36:34Z"
+ "updated": "2026-12-06T14:36:52Z"
 }
