@@ -1,43 +1,13 @@
 {
  "date": "2026-12-06",
- "label": "Taylor model research session — started by the user",
+ "label": "Research session 2: daily combined model",
  "lines": [
   {
-   "t": "2026-12-06T10:09:43Z",
+   "t": "2026-12-06T10:28:43Z",
    "phase": "start",
    "agent": "research",
-   "msg": "Research session (6 Dec): literature, market data, probability candidates"
-  },
-  {
-   "t": "2026-12-06T10:09:45Z",
-   "phase": "data",
-   "agent": "research",
-   "msg": "Market panel built: 72 FOMC meetings 2016-2026, curve + futures at T-1/T-7 (60 with futures)"
-  },
-  {
-   "t": "2026-12-06T10:15:50Z",
-   "phase": "literature",
-   "agent": "research",
-   "msg": "16 works opened: market-based expectations, FedWatch method, ordered models, pooling, calibration"
-  },
-  {
-   "t": "2026-12-06T10:15:54Z",
-   "phase": "candidates",
-   "agent": "research",
-   "msg": "P1-P6 pre-registered (Amendment 2) and run: market-implied, pooling, ordered, CV penalty, calibration"
-  },
-  {
-   "t": "2026-12-06T10:15:59Z",
-   "phase": "results",
-   "agent": "research",
-   "msg": "Best: market-implied P1 (Brier 0.10 vs your model 0.32, expanding window); proposal awaits your conferma"
-  },
-  {
-   "t": "2026-12-06T10:16:02Z",
-   "phase": "done",
-   "agent": "research",
-   "msg": "Research session complete: RESULTS_v2.md and PROPOSAL.md; main model unchanged"
+   "msg": "Research session 2: building daily panel for horizons 1-21 days"
   }
  ],
- "updated": "2026-12-06T10:16:02Z"
+ "updated": "2026-12-06T10:28:43Z"
 }
