@@ -1,37 +1,13 @@
 {
  "date": "2026-12-06",
- "label": "Research session 3: daily horizons 1-30, weighting rule",
+ "label": "Research session 4: rate path + final workbook",
  "lines": [
   {
-   "t": "2026-12-06T12:53:37Z",
+   "t": "2026-12-06T14:14:09Z",
    "phase": "start",
    "agent": "research",
-   "msg": "Session 3 started: daily panel h=1..30, Taylor-signal value added vs futures, weighting rule (Amendment 4)"
-  },
-  {
-   "t": "2026-12-06T13:03:06Z",
-   "phase": "data",
-   "agent": "research",
-   "msg": "Daily panel h=1..30 built: 2158 rows, 70 scored meetings, completeness check 0 missing cells"
-  },
-  {
-   "t": "2026-12-06T13:03:08Z",
-   "phase": "candidates",
-   "agent": "research",
-   "msg": "Running H0,H1,Taylor-only,H2,H3,H5 (bucket coefs),H6 (precision rule),H7 (fitted weight) per Amendment 4a"
-  },
-  {
-   "t": "2026-12-06T13:04:52Z",
-   "phase": "results",
-   "agent": "research",
-   "msg": "H6 and H7 pass all Amendment 4 rules; H7 best (RPS -30% vs market alone over h 1-30). Taylor weight ~0 on futures, 0.24-0.77 on bill reads"
-  },
-  {
-   "t": "2026-12-06T13:05:52Z",
-   "phase": "done",
-   "agent": "research",
-   "msg": "Session 3 done: H7 passes (Taylor weight ~0 on futures, 0.24-0.77 on bill reads). PROPOSAL_v4 awaits the user's conferma"
+   "msg": "Session 4 started: reading Amendment 5, building rate-path code"
   }
  ],
- "updated": "2026-12-06T13:05:52Z"
+ "updated": "2026-12-06T14:14:09Z"
 }
