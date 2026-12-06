@@ -19,7 +19,13 @@
    "phase": "candidates",
    "agent": "research",
    "msg": "Running H0,H1,Taylor-only,H2,H3,H5 (bucket coefs),H6 (precision rule),H7 (fitted weight) per Amendment 4a"
+  },
+  {
+   "t": "2026-12-06T13:04:52Z",
+   "phase": "results",
+   "agent": "research",
+   "msg": "H6 and H7 pass all Amendment 4 rules; H7 best (RPS -30% vs market alone over h 1-30). Taylor weight ~0 on futures, 0.24-0.77 on bill reads"
   }
  ],
- "updated": "2026-12-06T13:03:08Z"
+ "updated": "2026-12-06T13:04:52Z"
 }
