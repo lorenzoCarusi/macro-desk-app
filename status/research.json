@@ -31,7 +31,13 @@
    "phase": "results",
    "agent": "research",
    "msg": "Best: market-implied P1 (Brier 0.10 vs your model 0.32, expanding window); proposal awaits your conferma"
+  },
+  {
+   "t": "2026-12-06T10:16:02Z",
+   "phase": "done",
+   "agent": "research",
+   "msg": "Research session complete: RESULTS_v2.md and PROPOSAL.md; main model unchanged"
   }
  ],
- "updated": "2026-12-06T10:15:59Z"
+ "updated": "2026-12-06T10:16:02Z"
 }
