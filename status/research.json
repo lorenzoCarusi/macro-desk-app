@@ -1,37 +1,13 @@
 {
  "date": "2026-12-06",
- "label": "Research session 2: daily combined model",
+ "label": "Research session 3: daily horizons 1-30, weighting rule",
  "lines": [
   {
-   "t": "2026-12-06T10:28:43Z",
+   "t": "2026-12-06T12:53:37Z",
    "phase": "start",
    "agent": "research",
-   "msg": "Research session 2: building daily panel for horizons 1-21 days"
-  },
-  {
-   "t": "2026-12-06T10:44:32Z",
-   "phase": "data",
-   "agent": "research",
-   "msg": "Daily panel built: 71 meetings x 8 horizons (1-21 days), all inputs as of the observation day, no gaps in model fields"
-  },
-  {
-   "t": "2026-12-06T10:44:36Z",
-   "phase": "candidates",
-   "agent": "research",
-   "msg": "Running H0-H4 (pre-registered Amendment 3/3a) and fixed-coefficient Taylor sensitivity"
-  },
-  {
-   "t": "2026-12-06T10:46:47Z",
-   "phase": "results",
-   "agent": "research",
-   "msg": "H4 (Taylor x market pool, weight by horizon and branch) passes all rules on 28 meetings; gain only on bill-branch days; evidence thin"
-  },
-  {
-   "t": "2026-12-06T10:47:26Z",
-   "phase": "done",
-   "agent": "research",
-   "msg": "Session 2 done: H4 passes all rules (thin evidence); proposal v3 awaits user decision; session 3 (Amendment 4) suggested first"
+   "msg": "Session 3 started: daily panel h=1..30, Taylor-signal value added vs futures, weighting rule (Amendment 4)"
   }
  ],
- "updated": "2026-12-06T10:47:26Z"
+ "updated": "2026-12-06T12:53:37Z"
 }
