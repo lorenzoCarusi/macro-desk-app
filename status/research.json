@@ -7,7 +7,13 @@
    "phase": "start",
    "agent": "research",
    "msg": "Session 3 started: daily panel h=1..30, Taylor-signal value added vs futures, weighting rule (Amendment 4)"
+  },
+  {
+   "t": "2026-12-06T13:03:06Z",
+   "phase": "data",
+   "agent": "research",
+   "msg": "Daily panel h=1..30 built: 2158 rows, 70 scored meetings, completeness check 0 missing cells"
   }
  ],
- "updated": "2026-12-06T12:53:37Z"
+ "updated": "2026-12-06T13:03:06Z"
 }
