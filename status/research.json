@@ -25,7 +25,13 @@
    "phase": "results",
    "agent": "research",
    "msg": "Path: RC/RC2 fail acceptance (no horizon p<0.10); displayed path = market RM, Taylor rule shown alongside. RESULTS_v5.md"
+  },
+  {
+   "t": "2026-12-06T14:36:34Z",
+   "phase": "workbook",
+   "agent": "research",
+   "msg": "Workbook: 5 new sheets first (H7 next meeting, rate path, role of Taylor rule); LibreOffice check 610 cells OK"
   }
  ],
- "updated": "2026-12-06T14:26:07Z"
+ "updated": "2026-12-06T14:36:34Z"
 }
