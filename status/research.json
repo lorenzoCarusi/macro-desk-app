@@ -25,7 +25,13 @@
    "phase": "results",
    "agent": "research",
    "msg": "H6 and H7 pass all Amendment 4 rules; H7 best (RPS -30% vs market alone over h 1-30). Taylor weight ~0 on futures, 0.24-0.77 on bill reads"
+  },
+  {
+   "t": "2026-12-06T13:05:52Z",
+   "phase": "done",
+   "agent": "research",
+   "msg": "Session 3 done: H7 passes (Taylor weight ~0 on futures, 0.24-0.77 on bill reads). PROPOSAL_v4 awaits the user's conferma"
   }
  ],
- "updated": "2026-12-06T13:04:52Z"
+ "updated": "2026-12-06T13:05:52Z"
 }
