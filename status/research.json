@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-06",
+ "label": "Taylor model research session — started by the user",
+ "lines": [
+  {
+   "t": "2026-12-06T10:09:43Z",
+   "phase": "start",
+   "agent": "research",
+   "msg": "Research session (6 Dec): literature, market data, probability candidates"
+  },
+  {
+   "t": "2026-12-06T10:09:45Z",
+   "phase": "data",
+   "agent": "research",
+   "msg": "Market panel built: 72 FOMC meetings 2016-2026, curve + futures at T-1/T-7 (60 with futures)"
+  }
+ ],
+ "updated": "2026-12-06T10:09:45Z"
+}
