@@ -233,14 +233,14 @@ svg.chart{width:100%;height:auto;display:block;margin-top:4px}
 svg.chart .g{stroke:var(--line);stroke-width:1}
 svg.chart .ax{font:10px Inter,sans-serif;fill:var(--muted)}
 svg.chart .ln{fill:none;stroke-width:2.2;stroke-linejoin:round}
-svg.chart .ln.fut{stroke:#2F6FB0}svg.chart .pt.fut{fill:#2F6FB0}
+svg.chart .ln.fut{stroke:#2F6FB0}svg.chart .pt.fut{fill:#2F6FB0}svg.chart .ln.desk{stroke:#197E85}svg.chart .pt.desk{fill:#197E85}
 svg.chart .ln.tay{stroke:#B3372F}svg.chart .pt.tay{fill:#B3372F}
 svg.chart .ln.ust{stroke:var(--ink)}svg.chart .pt.ust{fill:var(--ink)}
 svg.chart .band{fill:#2F7D55;fill-opacity:.22;stroke:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:4px 0 2px}
 .legend .lg{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:16px;height:3px;border-radius:2px}
-.legend i.fut{background:#2F6FB0}.legend i.tay{background:#B3372F}.legend i.ust{background:var(--ink)}
+.legend i.fut{background:#2F6FB0}.legend i.tay{background:#B3372F}.legend i.desk{background:#197E85}.legend i.ust{background:var(--ink)}
 .legend i.dash{background:repeating-linear-gradient(90deg,#B3372F 0 5px,transparent 5px 8px)}
 .legend i.cut,.legend i.hold,.legend i.hike{height:8px;width:10px}
 .legend i.bandkey{height:10px;width:14px;background:#2F7D55;opacity:.3}

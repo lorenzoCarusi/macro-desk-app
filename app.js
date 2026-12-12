@@ -16,7 +16,7 @@ const AGENTS = [
   ["narrative", "Narrative", "Story", "The story of the day and the dominant narrative.", "All approved drafts", "#5B6BD6", "#4552AD", "#E9BE98", "#3A2618"],
   ["fact-checker", "Fact-checker", "Check", "Checks every claim against the snapshot and the source.", "Snapshot · second sources · original pages", "#5E6B7E", "#48546A", "#CF9A72", "#222222"],
   ["layout", "Layout", "Layout", "Renders HTML and PDF, checks pages and exhibits.", "report/render.py · layout checks", "#8C9A3C", "#6E7A2E", "#F0C9A6", "#5B3B23"],
-  ["research", "Research", "Research", "Your FOMC model: updates your Excel with vintage data, redoes the regressions and researches better cut/hold/hike probabilities (nightly and in research sessions).", "ALFRED vintages · FRED curve · Atlanta Fed MPT · fed funds futures · literature", "#0E7C86", "#0A5F67", "#E3B58C", "#2A2A2A"],
+  ["research", "Research", "Research", "Your FOMC model: updates your Excel around Taylor rule v3, re-estimates it after each FOMC and researches improvements (nightly and in research sessions).", "ALFRED vintages · FRED curve · Atlanta Fed MPT · fed funds futures · literature", "#0E7C86", "#0A5F67", "#E3B58C", "#2A2A2A"],
 ].map(([id, name, short, role, sources, color, shade, skin, hair]) => ({id, name, short, role, sources, color, shade, skin, hair}));
 const SPECIALISTS = AGENTS.slice(1, 9).map(a => a.id);
 // which desks are busy in each phase (the Capo is busy whenever a run is live)
@@ -194,8 +194,8 @@ function renderChanged(meta) {
   $("#changed").innerHTML = html;
 }
 
-// Fed policy box (user's rules, 6 Dec 2026): midpoint, Taylor-rule rate, futures probabilities for the next
-// 3 meetings, midpoint paths (futures vs the Taylor rule anchored on the futures), Treasury curve vs expected
+// Fed policy box (user's rules, 6 and 12 Dec 2026): midpoint, Taylor rule v3, futures probabilities for the next
+// 3 meetings, midpoint paths (futures, Taylor rule v3 anchored on the futures, desk forecast), Treasury curve vs expected
 // average fed funds with the premium shaded. Data: status/policy.json (nightly) or the report's meta.policy.
 const pct = (v, d = 1) => v == null ? "–" : `${(100 * v).toFixed(d)}%`;
 const shortDay = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short"});
@@ -244,7 +244,8 @@ function renderPolicy(meta) {
   const path = ms.length ? svgChart({
     labels: ["Now", ...ms.map(m => shortMon(m.meeting))],
     series: [{name: "Fed funds futures", cls: "fut", pts: [mid0, ...ms.map(m => m.midpoint_after_pct)]},
-             {name: "Taylor rule (anchored)", cls: "tay", dash: true, pts: [mid0, ...ms.map(m => m.rule_anchored_pct)]}]}) : "";
+             {name: "Taylor rule v3 (anchored)", cls: "tay", dash: true, pts: [mid0, ...ms.map(m => m.rule_anchored_pct)]},
+             ...(ms.some(m => m.desk_pct != null) ? [{name: "Desk forecast", cls: "desk", pts: [mid0, ...ms.map(m => m.desk_pct)]}] : [])]}) : "";
   const curve = cv.length ? svgChart({
     labels: cv.map(c => `${c.months}m`),
     series: [{name: "Treasury yield", cls: "ust", pts: cv.map(c => c.treasury_pct)},
@@ -255,13 +256,13 @@ function renderPolicy(meta) {
     <div class="rates">
       <div class="rate"><span class="l">Policy rate (midpoint)</span><b>${mid0 != null ? mid0.toFixed(3) + "%" : "–"}</b>
         <span class="s">range ${r.lower != null ? r.lower.toFixed(2) : "–"}–${r.upper != null ? r.upper.toFixed(2) : "–"}%${r.as_of ? " · " + esc(r.as_of) : ""}</span></div>
-      <div class="rate"><span class="l">Taylor rule (next meeting)</span><b>${t.rate_pct != null ? t.rate_pct.toFixed(2) + "%" : "–"}</b>
-        <span class="s">signal ${sgn(t.signal_bp)} · long-run target ${t.macro_rate_pct != null ? t.macro_rate_pct.toFixed(2) + "%" : "–"}</span></div>
+      <div class="rate"><span class="l">Taylor rule v3 (next meeting)</span><b>${t.rate_pct != null ? t.rate_pct.toFixed(2) + "%" : "–"}</b>
+        <span class="s">step ${sgn(t.signal_bp)} · rate the rule aims at ${t.macro_rate_pct != null ? t.macro_rate_pct.toFixed(2) + "%" : "–"}</span></div>
     </div>
     ${prob ? `<h3 class="sub-h">Fed funds futures — next 3 meetings</h3>${prob}
       <div class="legend"><span class="lg"><i class="cut"></i>Cut</span><span class="lg"><i class="hold"></i>Hold</span><span class="lg"><i class="hike"></i>Hike</span></div>` : ""}
-    ${path ? `<h3 class="sub-h">Midpoint path — futures vs Taylor rule</h3>${path}
-      <p class="foot-note muted">Midpoint after each FOMC meeting over the next 12 months. Taylor rule: first meeting from the futures, then your inertial rule with core PCE and unemployment moving to the SEP projections.</p>` : ""}
+    ${path ? `<h3 class="sub-h">Midpoint path — futures, Taylor rule v3, desk forecast</h3>${path}
+      <p class="foot-note muted">Midpoint after each FOMC meeting over the next 12 months. Taylor rule v3: first meeting from the futures, then your inertial rule (Cleveland Fed core PCE nowcast, 1-year expected CPI, Sahm term). Desk forecast: futures weighted 90% / 60% / 45% at 3 / 6 / 12 months, the rest on the rule.</p>` : ""}
     ${curve ? `<h3 class="sub-h">Treasury curve vs expected fed funds</h3>${curve}
       <p class="foot-note muted">Shaded = premium (Treasury yield minus the futures-implied average fed funds rate to the same maturity): ${prem}.</p>` : ""}
     <p class="foot-note muted">Probabilities only from 30-day fed funds futures (CME FedWatch method)${f.as_of ? `, closes of ${esc(f.as_of)}` : ""}; Treasury yields FRED. Updated nightly with your workbook.</p>`;
