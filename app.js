@@ -37,7 +37,7 @@ const cet = iso => new Date(iso).toLocaleTimeString("en-GB", {hour: "2-digit", m
 // ---------------------------------------------------------------- routing
 // #            today          #office   the desk          #archive   archive
 // #read/<date> the report inside the app (iframe), with Back, PDF and open-in-window
-const TABS = ["today", "notes", "office", "archive"];
+const TABS = ["today", "fed", "notes", "office", "archive"];
 let lastTab = "today";
 
 function show(view) {
@@ -203,14 +203,16 @@ function svgChart({labels, series, band, unit = "%", h = 190}) {
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${grid}${area}${lines}${xl}<text class="ax" x="4" y="${T + 2}">${unit}</text></svg><div class="legend">${legend}</div>`;
 }
 
+// Collapsible note (closed by default) used for every explanation in the Fed tab
+const fold = (title, html, cls = "") => `<details class="fold ${cls}"><summary>${title}</summary><div class="fold-b">${html}</div></details>`;
+
 // How Taylor rule v3 is built and estimated, with today's weights and inputs (status/policy.json -> taylor)
 function ruleBox(t) {
   const w = t.weights || {}, x = t.inputs || {}, acc = t.accuracy || {}, fw = t.futures_weights || {};
   if (w.rho == null) return "";
   const n = (v, d = 2) => v == null ? "–" : Number(v).toFixed(d);
   const sg = v => v == null ? "+ –" : (v < 0 ? "− " : "+ ") + Math.abs(v).toFixed(2);
-  return `<div class="rulebox">
-    <h3 class="sub-h">How the Taylor rule v3 path is built</h3>
+  return fold("How the Taylor rule v3 path is built", `<div class="rulebox">
     <div class="eq">i<sup>*</sup> = r<sup>*</sup> + Now + ${n(w.k_now)}·(Now − 2) ${sg(w.k_cpi)}·(CPI<sub>1y</sub> − 2) ${sg(w.k_sahm)}·Sahm</div>
     <div class="eq">i<sub>k</sub> = ${n(w.rho)}·i<sub>k−1</sub> + ${n(1 - w.rho)}·i<sup>*</sup> <span class="muted">· meeting 1 = futures</span></div>
     <div class="eq today">Today: r<sup>*</sup> ${n(x.rstar_pct)} · Now ${n(x.now_pct)} · CPI<sub>1y</sub> ${n(x.cpi1y_pct)} · Sahm ${n(x.sahm_pp)} → i<sup>*</sup> <b>${n(t.macro_rate_pct)}%</b>, next step ${t.signal_bp == null ? "–" : (t.signal_bp > 0 ? "+" : "") + t.signal_bp.toFixed(1) + " bp"}</div>
@@ -222,7 +224,7 @@ function ruleBox(t) {
     </dl>
     <p class="foot-note muted"><b>How the weights are estimated:</b> on every date since 2016 the rule draws a 12-month midpoint path from the data known that day (first meeting from the futures, inputs held fixed); the weights minimise the errors of those paths at 3, 6 and 12 months against the midpoint the Fed actually set, with a small pull toward textbook values. Re-estimated after each FOMC (data through ${esc(w.data_through || "–")}). Error at 12 months, 2018-26: ${n(acc.rule_12m_bp, 0)} bp.</p>
     <p class="foot-note muted"><b>Desk forecast</b> = futures × ${n(fw["3m"])} / ${n(fw["6m"])} / ${n(fw["12m"])} at 3 / 6 / 12 months + rule × the rest. Since 2023, 12-month error: market ${n(acc.market_12m_bp_2023, 0)} bp, desk forecast ${n(acc.desk_12m_bp_2023, 0)} bp.</p>
-  </div>`;
+  </div>`);
 }
 
 function renderPolicy(meta) {
@@ -231,6 +233,7 @@ function renderPolicy(meta) {
   if (!p || (!p.range && !p.futures)) { el.hidden = true; return; }
   el.hidden = false;
   const r = p.range || {}, t = p.taylor || {}, f = p.futures || {}, ms = f.meetings || [], cv = p.curve || [];
+  const x = t.inputs || {};
   const sgn = v => v == null ? "–" : `${v > 0 ? "+" : ""}${v.toFixed(1)} bp`;
   const prob = ms.slice(0, 3).map(m => {
     const c = m.p_cut || 0, h = m.p_hike || 0, o = Math.max(0, 1 - c - h);
@@ -257,14 +260,18 @@ function renderPolicy(meta) {
         <span class="s">range ${r.lower != null ? r.lower.toFixed(2) : "–"}–${r.upper != null ? r.upper.toFixed(2) : "–"}%${r.as_of ? " · " + esc(r.as_of) : ""}</span></div>
       <div class="rate"><span class="l">Taylor rule v3 (next meeting)</span><b>${t.rate_pct != null ? t.rate_pct.toFixed(2) + "%" : "–"}</b>
         <span class="s">step ${sgn(t.signal_bp)} · rate the rule aims at ${t.macro_rate_pct != null ? t.macro_rate_pct.toFixed(2) + "%" : "–"}</span></div>
+      <div class="rate"><span class="l">Core PCE, 12 m — nowcast</span><b>${x.now_pct != null ? x.now_pct.toFixed(2) + "%" : "–"}</b>
+        <span class="s">${x.now_month ? esc(x.now_month.replace(" (nowcast)", "")) + " · " : ""}Cleveland Fed nowcast (Now)</span></div>
+      <div class="rate"><span class="l">CPI expected over 12 m</span><b>${x.cpi1y_pct != null ? x.cpi1y_pct.toFixed(2) + "%" : "–"}</b>
+        <span class="s">${x.cpi1y_month ? esc(x.cpi1y_month) + " · " : ""}Cleveland Fed expectations (CPI<sub>1y</sub>)</span></div>
     </div>
     ${prob ? `<h3 class="sub-h">Fed funds futures — next 3 meetings</h3>${prob}
       <div class="legend"><span class="lg"><i class="cut"></i>Cut</span><span class="lg"><i class="hold"></i>Hold</span><span class="lg"><i class="hike"></i>Hike</span></div>` : ""}
     ${path ? `<h3 class="sub-h">Midpoint path — futures, Taylor rule v3, desk forecast</h3>${path}
-      <p class="foot-note muted">Midpoint after each FOMC meeting over the next 12 months.</p>${ruleBox(t)}` : ""}
+      ${fold("About the path", `<p class="foot-note muted">Midpoint after each FOMC meeting over the next 12 months: futures (CME FedWatch chain), Taylor rule v3 anchored on the futures' first meeting, and the desk forecast that weights the two by horizon.</p>`)}${ruleBox(t)}` : ""}
     ${curve ? `<h3 class="sub-h">Treasury curve vs expected fed funds</h3>${curve}
-      <p class="foot-note muted">Shaded = premium (Treasury yield minus the futures-implied average fed funds rate to the same maturity): ${prem}.</p>` : ""}
-    <p class="foot-note muted">Probabilities only from 30-day fed funds futures (CME FedWatch method)${f.as_of ? `, closes of ${esc(f.as_of)}` : ""}; Treasury yields FRED. Updated nightly with your workbook.</p>`;
+      ${fold("About the curve", `<p class="foot-note muted">Shaded = premium (Treasury yield minus the futures-implied average fed funds rate to the same maturity): ${prem}.</p>`)}` : ""}
+    ${fold("Sources", `<p class="foot-note muted">Probabilities only from 30-day fed funds futures (CME FedWatch method)${f.as_of ? `, closes of ${esc(f.as_of)}` : ""}; Treasury yields FRED; inflation nowcast and expectations Cleveland Fed. Updated with your workbook${p.updated ? " · " + esc(p.updated.slice(0, 10)) : ""}.</p>`)}`;
 }
 
 // ---------------------------------------------------------------- calendar (Today)
