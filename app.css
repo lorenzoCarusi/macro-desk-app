@@ -244,3 +244,11 @@ svg.chart .band{fill:#2F7D55;fill-opacity:.22;stroke:none}
 .legend i.dash{background:repeating-linear-gradient(90deg,#B3372F 0 5px,transparent 5px 8px)}
 .legend i.cut,.legend i.hold,.legend i.hike{height:8px;width:10px}
 .legend i.bandkey{height:10px;width:14px;background:#2F7D55;opacity:.3}
+
+/* Taylor rule v3 formula box (Fed policy card) */
+.rulebox{margin-top:10px;padding:12px 14px;border:1px solid var(--line, #e3e7ec);border-radius:10px;background:rgba(25,126,133,.05)}
+.rulebox .eq{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.05rem;margin:6px 0;line-height:1.5;overflow-x:auto;white-space:nowrap}
+.rulebox .eq.today{font-family:inherit;font-size:.92rem;white-space:normal}
+.rulebox .legend-dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0;font-size:.85rem}
+.rulebox .legend-dl dt{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-weight:600}
+.rulebox .legend-dl dd{margin:0}
