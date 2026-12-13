@@ -206,6 +206,23 @@ function svgChart({labels, series, band, unit = "%", h = 190}) {
 // "Nov 2026" -> "Nov 2027": the 1-year expectation estimated in a month refers to inflation 12 months later
 const plusYear = m => { const r = /^(\w{3}) (\d{4})$/.exec(m || ""); return r ? `${r[1]} ${+r[2] + 1}` : "–"; };
 
+// Small trend line for the Fed cards, like the report's sparklines: last point dotted when it is a nowcast
+function spark(rows, cap, opts = {}) {
+  const v = (rows || []).map(r => r.value).filter(x => x != null);
+  if (v.length < 2) return "";
+  const W = 96, H = 30, lo = Math.min(...v), hi = Math.max(...v), rg = (hi - lo) || 1;
+  const xy = v.map((y, i) => [2 + i * (W - 6) / (v.length - 1), H - 3 - (y - lo) / rg * (H - 6)]);
+  const now = opts.nowcastLast !== undefined ? opts.nowcastLast : (rows[rows.length - 1] || {}).nowcast;
+  const solid = now ? xy.slice(0, -1) : xy;
+  const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  const last = xy[xy.length - 1];
+  return `<div class="sp"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <polyline points="${pts(solid)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    ${now ? `<polyline points="${pts(xy.slice(-2))}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/>` : ""}
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.4" fill="currentColor"/></svg><small>${esc(cap)}</small></div>`;
+}
+const monLabel = ym => { const [y, m] = (ym || "").split("-"); return y ? new Date(Date.UTC(+y, +m - 1, 15)).toLocaleDateString("en-GB", {month: "short", year: "numeric"}) : "–"; };
+
 // Collapsible note (closed by default) used for every explanation in the Fed tab
 const fold = (title, html, cls = "") => `<details class="fold ${cls}"><summary>${title}</summary><div class="fold-b">${html}</div></details>`;
 
@@ -237,6 +254,7 @@ function renderPolicy(meta) {
   el.hidden = false;
   const r = p.range || {}, t = p.taylor || {}, f = p.futures || {}, ms = f.meetings || [], cv = p.curve || [];
   const x = t.inputs || {};
+  const hs = t.history || {};
   const sgn = v => v == null ? "–" : `${v > 0 ? "+" : ""}${v.toFixed(1)} bp`;
   const prob = ms.slice(0, 3).map(m => {
     const c = m.p_cut || 0, h = m.p_hike || 0, o = Math.max(0, 1 - c - h);
@@ -259,14 +277,16 @@ function renderPolicy(meta) {
   const prem = cv.length ? cv.filter(c => [3, 6, 12].includes(c.months)).map(c => `${c.months}m ${sgn(c.premium_bp)}`).join(" · ") : "";
   el.innerHTML = `<div class="cal-head"><h2>Fed policy</h2><span class="muted">${ms[0] ? "next FOMC " + esc(dayLabel(ms[0].meeting)) : ""}</span></div>
     <div class="rates">
-      <div class="rate"><span class="l">Policy rate (midpoint)</span><b>${mid0 != null ? mid0.toFixed(3) + "%" : "–"}</b>
+      <div class="rate">${spark(hs.midpoint, "13 months")}<span class="l">Policy rate (midpoint)</span><b>${mid0 != null ? mid0.toFixed(3) + "%" : "–"}</b>
         <span class="s">range ${r.lower != null ? r.lower.toFixed(2) : "–"}–${r.upper != null ? r.upper.toFixed(2) : "–"}%${r.as_of ? " · " + esc(r.as_of) : ""}</span></div>
-      <div class="rate"><span class="l">Taylor rule v3 (next meeting)</span><b>${t.rate_pct != null ? t.rate_pct.toFixed(2) + "%" : "–"}</b>
+      <div class="rate">${spark(hs.rule_istar, "i* per FOMC")}<span class="l">Taylor rule v3 (next meeting)</span><b>${t.rate_pct != null ? t.rate_pct.toFixed(2) + "%" : "–"}</b>
         <span class="s">step ${sgn(t.signal_bp)} · rate the rule aims at ${t.macro_rate_pct != null ? t.macro_rate_pct.toFixed(2) + "%" : "–"}</span></div>
-      <div class="rate"><span class="l">Core PCE y/y, ${x.now_month ? esc(x.now_month.replace(" (nowcast)", "")) : "–"} — nowcast</span><b>${x.now_pct != null ? x.now_pct.toFixed(2) + "%" : "–"}</b>
+      <div class="rate">${spark(hs.now, "12 months", {nowcastLast: true})}<span class="l">Core PCE y/y, ${x.now_month ? esc(x.now_month.replace(" (nowcast)", "")) : "–"} — nowcast</span><b>${x.now_pct != null ? x.now_pct.toFixed(2) + "%" : "–"}</b>
         <span class="s">Cleveland Fed nowcast (Now)</span></div>
-      <div class="rate"><span class="l">CPI y/y expected for ${esc(plusYear(x.cpi1y_month))}</span><b>${x.cpi1y_pct != null ? x.cpi1y_pct.toFixed(2) + "%" : "–"}</b>
+      <div class="rate">${spark(hs.cpi1y, "13 estimates")}<span class="l">CPI y/y expected for ${esc(plusYear(x.cpi1y_month))}</span><b>${x.cpi1y_pct != null ? x.cpi1y_pct.toFixed(2) + "%" : "–"}</b>
         <span class="s">Cleveland Fed expectations, ${x.cpi1y_month ? esc(x.cpi1y_month) + " estimate" : "–"} (CPI<sub>1y</sub>)</span></div>
+      <div class="rate">${spark(hs.unemployment, "15 months")}<span class="l">Unemployment, ${esc(monLabel(x.unemployment_month))} — ${x.unemployment_nowcast ? "nowcast" : "released"}</span><b>${x.unemployment_last_pct != null ? x.unemployment_last_pct.toFixed(1) + "%" : "–"}</b>
+        <span class="s">${x.unemployment_nowcast ? "weekly jobless claims nowcast; last BLS print " + esc(monLabel(x.unemployment_last_released)) : "BLS · next month nowcast from jobless claims"} · Sahm ${x.sahm_pp != null ? x.sahm_pp.toFixed(2) : "–"}</span></div>
     </div>
     ${prob ? `<h3 class="sub-h">Fed funds futures — next 3 meetings</h3>${prob}
       <div class="legend"><span class="lg"><i class="cut"></i>Cut</span><span class="lg"><i class="hold"></i>Hold</span><span class="lg"><i class="hike"></i>Hike</span></div>` : ""}

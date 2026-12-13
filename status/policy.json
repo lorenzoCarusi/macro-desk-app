@@ -20,7 +20,10 @@
    "cpi1y_pct": 3.0441,
    "cpi1y_month": "Nov 2026",
    "sahm_pp": 0.0,
-   "unemployment_last_pct": 4.0
+   "unemployment_last_pct": 4.0,
+   "unemployment_month": "2026-11",
+   "unemployment_nowcast": false,
+   "unemployment_last_released": "2026-11"
   },
   "weights": {
    "rho": 0.8801,
@@ -38,6 +41,309 @@
    "3m": 0.9,
    "6m": 0.6,
    "12m": 0.45
+  },
+  "history": {
+   "midpoint": [
+    {
+     "month": "2025-12",
+     "value": 3.625
+    },
+    {
+     "month": "2026-01",
+     "value": 3.625
+    },
+    {
+     "month": "2026-02",
+     "value": 3.625
+    },
+    {
+     "month": "2026-03",
+     "value": 3.625
+    },
+    {
+     "month": "2026-04",
+     "value": 3.625
+    },
+    {
+     "month": "2026-05",
+     "value": 3.625
+    },
+    {
+     "month": "2026-06",
+     "value": 3.625
+    },
+    {
+     "month": "2026-07",
+     "value": 3.625
+    },
+    {
+     "month": "2026-08",
+     "value": 3.625
+    },
+    {
+     "month": "2026-09",
+     "value": 3.875
+    },
+    {
+     "month": "2026-10",
+     "value": 3.875
+    },
+    {
+     "month": "2026-11",
+     "value": 3.875
+    },
+    {
+     "month": "2026-12",
+     "value": 4.125
+    }
+   ],
+   "rule_istar": [
+    {
+     "date": "2025-01-29",
+     "value": 3.4275
+    },
+    {
+     "date": "2025-03-19",
+     "value": 3.4054
+    },
+    {
+     "date": "2025-05-07",
+     "value": 3.9241
+    },
+    {
+     "date": "2025-06-18",
+     "value": 3.6448
+    },
+    {
+     "date": "2025-07-30",
+     "value": 4.1199
+    },
+    {
+     "date": "2025-09-17",
+     "value": 4.351
+    },
+    {
+     "date": "2025-10-29",
+     "value": 4.0257
+    },
+    {
+     "date": "2025-12-10",
+     "value": 4.0702
+    },
+    {
+     "date": "2026-01-28",
+     "value": 3.7935
+    },
+    {
+     "date": "2026-03-18",
+     "value": 4.1315
+    },
+    {
+     "date": "2026-04-29",
+     "value": 4.921
+    },
+    {
+     "date": "2026-06-17",
+     "value": 5.0622
+    },
+    {
+     "date": "2026-07-29",
+     "value": 5.0854
+    },
+    {
+     "date": "2026-09-16",
+     "value": 5.3325
+    },
+    {
+     "date": "2026-10-28",
+     "value": 4.9947
+    },
+    {
+     "date": "2026-12-13",
+     "value": 5.5045
+    }
+   ],
+   "now": [
+    {
+     "month": "2026-01",
+     "value": 2.9516
+    },
+    {
+     "month": "2026-02",
+     "value": 2.8339
+    },
+    {
+     "month": "2026-03",
+     "value": 3.1043
+    },
+    {
+     "month": "2026-04",
+     "value": 3.3131
+    },
+    {
+     "month": "2026-05",
+     "value": 3.2966
+    },
+    {
+     "month": "2026-06",
+     "value": 3.3335
+    },
+    {
+     "month": "2026-07",
+     "value": 3.2888
+    },
+    {
+     "month": "2026-08",
+     "value": 3.3955
+    },
+    {
+     "month": "2026-09",
+     "value": 3.0523
+    },
+    {
+     "month": "2026-10",
+     "value": 3.2134
+    },
+    {
+     "month": "2026-11",
+     "value": 3.359
+    },
+    {
+     "month": "2026-12",
+     "value": 3.3179
+    }
+   ],
+   "cpi1y": [
+    {
+     "month": "2025-11",
+     "value": 2.7039
+    },
+    {
+     "month": "2025-12",
+     "value": 3.1929
+    },
+    {
+     "month": "2026-01",
+     "value": 2.5864
+    },
+    {
+     "month": "2026-02",
+     "value": 2.5857
+    },
+    {
+     "month": "2026-03",
+     "value": 2.2953
+    },
+    {
+     "month": "2026-04",
+     "value": 3.2764
+    },
+    {
+     "month": "2026-05",
+     "value": 3.5353
+    },
+    {
+     "month": "2026-06",
+     "value": 3.0389
+    },
+    {
+     "month": "2026-07",
+     "value": 2.386
+    },
+    {
+     "month": "2026-08",
+     "value": 2.3988
+    },
+    {
+     "month": "2026-09",
+     "value": 2.6599
+    },
+    {
+     "month": "2026-10",
+     "value": 2.9801
+    },
+    {
+     "month": "2026-11",
+     "value": 3.0441
+    }
+   ],
+   "unemployment": [
+    {
+     "month": "2025-09",
+     "value": 4.4,
+     "nowcast": false
+    },
+    {
+     "month": "2025-10",
+     "value": 4.45,
+     "nowcast": false
+    },
+    {
+     "month": "2025-11",
+     "value": 4.5,
+     "nowcast": false
+    },
+    {
+     "month": "2025-12",
+     "value": 4.4,
+     "nowcast": false
+    },
+    {
+     "month": "2026-01",
+     "value": 4.3,
+     "nowcast": false
+    },
+    {
+     "month": "2026-02",
+     "value": 4.4,
+     "nowcast": false
+    },
+    {
+     "month": "2026-03",
+     "value": 4.3,
+     "nowcast": false
+    },
+    {
+     "month": "2026-04",
+     "value": 4.3,
+     "nowcast": false
+    },
+    {
+     "month": "2026-05",
+     "value": 4.3,
+     "nowcast": false
+    },
+    {
+     "month": "2026-06",
+     "value": 4.2,
+     "nowcast": false
+    },
+    {
+     "month": "2026-07",
+     "value": 4.1,
+     "nowcast": false
+    },
+    {
+     "month": "2026-08",
+     "value": 4.1,
+     "nowcast": false
+    },
+    {
+     "month": "2026-09",
+     "value": 4.2,
+     "nowcast": false
+    },
+    {
+     "month": "2026-10",
+     "value": 4.1,
+     "nowcast": false
+    },
+    {
+     "month": "2026-11",
+     "value": 4.0,
+     "nowcast": false
+    }
+   ]
   }
  },
  "futures": {
@@ -218,5 +524,5 @@
   }
  ],
  "generated_utc": "2026-12-13T09:13:14+00:00",
- "updated": "2026-12-13T10:46:59Z"
+ "updated": "2026-12-13T11:32:15Z"
 }

@@ -260,3 +260,10 @@ svg.chart .band{fill:#2F7D55;fill-opacity:.22;stroke:none}
 .fold>summary::before{content:"▸";font-size:11px;transition:transform .15s}
 .fold[open]>summary::before{transform:rotate(90deg)}
 .fold .fold-b .foot-note{margin-top:4px}
+
+/* trend lines on the Fed cards */
+.rate{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center}
+.rate .l,.rate .s{grid-column:1/-1}
+.rate b{grid-column:1;grid-row:2}
+.rate .sp{grid-column:2;grid-row:2;text-align:right;color:var(--ink);line-height:1}
+.rate .sp small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
