@@ -203,6 +203,9 @@ function svgChart({labels, series, band, unit = "%", h = 190}) {
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${grid}${area}${lines}${xl}<text class="ax" x="4" y="${T + 2}">${unit}</text></svg><div class="legend">${legend}</div>`;
 }
 
+// "Nov 2026" -> "Nov 2027": the 1-year expectation estimated in a month refers to inflation 12 months later
+const plusYear = m => { const r = /^(\w{3}) (\d{4})$/.exec(m || ""); return r ? `${r[1]} ${+r[2] + 1}` : "–"; };
+
 // Collapsible note (closed by default) used for every explanation in the Fed tab
 const fold = (title, html, cls = "") => `<details class="fold ${cls}"><summary>${title}</summary><div class="fold-b">${html}</div></details>`;
 
@@ -260,10 +263,10 @@ function renderPolicy(meta) {
         <span class="s">range ${r.lower != null ? r.lower.toFixed(2) : "–"}–${r.upper != null ? r.upper.toFixed(2) : "–"}%${r.as_of ? " · " + esc(r.as_of) : ""}</span></div>
       <div class="rate"><span class="l">Taylor rule v3 (next meeting)</span><b>${t.rate_pct != null ? t.rate_pct.toFixed(2) + "%" : "–"}</b>
         <span class="s">step ${sgn(t.signal_bp)} · rate the rule aims at ${t.macro_rate_pct != null ? t.macro_rate_pct.toFixed(2) + "%" : "–"}</span></div>
-      <div class="rate"><span class="l">Core PCE, 12 m — nowcast</span><b>${x.now_pct != null ? x.now_pct.toFixed(2) + "%" : "–"}</b>
-        <span class="s">${x.now_month ? esc(x.now_month.replace(" (nowcast)", "")) + " · " : ""}Cleveland Fed nowcast (Now)</span></div>
-      <div class="rate"><span class="l">CPI expected over 12 m</span><b>${x.cpi1y_pct != null ? x.cpi1y_pct.toFixed(2) + "%" : "–"}</b>
-        <span class="s">${x.cpi1y_month ? esc(x.cpi1y_month) + " · " : ""}Cleveland Fed expectations (CPI<sub>1y</sub>)</span></div>
+      <div class="rate"><span class="l">Core PCE y/y, ${x.now_month ? esc(x.now_month.replace(" (nowcast)", "")) : "–"} — nowcast</span><b>${x.now_pct != null ? x.now_pct.toFixed(2) + "%" : "–"}</b>
+        <span class="s">Cleveland Fed nowcast (Now)</span></div>
+      <div class="rate"><span class="l">CPI y/y expected for ${esc(plusYear(x.cpi1y_month))}</span><b>${x.cpi1y_pct != null ? x.cpi1y_pct.toFixed(2) + "%" : "–"}</b>
+        <span class="s">Cleveland Fed expectations, ${x.cpi1y_month ? esc(x.cpi1y_month) + " estimate" : "–"} (CPI<sub>1y</sub>)</span></div>
     </div>
     ${prob ? `<h3 class="sub-h">Fed funds futures — next 3 meetings</h3>${prob}
       <div class="legend"><span class="lg"><i class="cut"></i>Cut</span><span class="lg"><i class="hold"></i>Hold</span><span class="lg"><i class="hike"></i>Hike</span></div>` : ""}
