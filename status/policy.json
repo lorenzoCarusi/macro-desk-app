@@ -12,7 +12,7 @@
   "signal_bp": 16.55,
   "macro_rate_pct": 5.5045,
   "data_as_of": "2026-12-13",
-  "rule": "Taylor rule v3",
+  "rule": "Backward raw (Taylor rule v3)",
   "inputs": {
    "rstar_pct": 1.4,
    "now_pct": 3.3179,
@@ -39,8 +39,8 @@
   },
   "futures_weights": {
    "3m": 0.9,
-   "6m": 0.6,
-   "12m": 0.45
+   "6m": 0.65,
+   "12m": 0.42
   },
   "history": {
    "midpoint": [
@@ -449,6 +449,236 @@
    }
   ]
  },
+ "curves": {
+  "as_of": "2026-12-14",
+  "futures_as_of": "2026-12-13",
+  "names": {
+   "backward_raw": "Backward raw (Taylor rule v3)",
+   "forward_raw": "Forward raw (Chronos forecasts)",
+   "backward": "Backward (futures + v3)",
+   "forward": "Forward (futures + Chronos rule)"
+  },
+  "futures_weights": {
+   "backward": {
+    "3m": 0.9,
+    "6m": 0.65,
+    "12m": 0.42
+   },
+   "forward": {
+    "3m": 0.91,
+    "6m": 0.76,
+    "12m": 0.3
+   }
+  },
+  "forward_rule": {
+   "a": [
+    0.1152,
+    0.0493,
+    0.007,
+    -0.1875
+   ],
+   "rho": 0.885,
+   "k_now": 0.428,
+   "k_cpi": 0.061,
+   "k_sahm": -1.628,
+   "data_through": "2026-12-14",
+   "estimated_utc": "2026-12-14T20:40:00+00:00",
+   "sample": "research run 9m (last real-time estimate)"
+  },
+  "inputs": {
+   "rstar_pct": 1.4,
+   "cpi1y_pct": 3.0441,
+   "now_pct": 3.3179,
+   "sahm_today_pp": 0.0
+  },
+  "meetings": [
+   {
+    "meeting": "2027-01-27",
+    "futures_pct": 4.325,
+    "backward_raw_pct": 4.325,
+    "forward_raw_pct": 4.325,
+    "backward_pct": 4.325,
+    "forward_pct": 4.325,
+    "w_futures_backward": 1.0,
+    "w_futures_forward": 1.0,
+    "delta_backward_bp": 0.0,
+    "delta_forward_bp": 0.0,
+    "pce_path_pct": 3.155,
+    "sahm_path_pp": 0.0,
+    "note": "meeting 1 = futures"
+   },
+   {
+    "meeting": "2027-03-17",
+    "futures_pct": 4.4911,
+    "backward_raw_pct": 4.4664,
+    "forward_raw_pct": 4.4084,
+    "backward_pct": 4.4884,
+    "forward_pct": 4.4833,
+    "w_futures_backward": 0.893,
+    "w_futures_forward": 0.906,
+    "delta_backward_bp": -0.3,
+    "delta_forward_bp": -0.8,
+    "pce_path_pct": 3.11,
+    "sahm_path_pp": 0.0
+   },
+   {
+    "meeting": "2027-04-28",
+    "futures_pct": 4.57,
+    "backward_raw_pct": 4.5909,
+    "forward_raw_pct": 4.4729,
+    "backward_pct": 4.5746,
+    "forward_pct": 4.5541,
+    "w_futures_backward": 0.778,
+    "w_futures_forward": 0.837,
+    "delta_backward_bp": 0.5,
+    "delta_forward_bp": -1.6,
+    "pce_path_pct": 3.054,
+    "sahm_path_pp": 0.0
+   },
+   {
+    "meeting": "2027-06-09",
+    "futures_pct": 4.6557,
+    "backward_raw_pct": 4.7004,
+    "forward_raw_pct": 4.5522,
+    "backward_pct": 4.6708,
+    "forward_pct": 4.6317,
+    "w_futures_backward": 0.663,
+    "w_futures_forward": 0.768,
+    "delta_backward_bp": 1.5,
+    "delta_forward_bp": -2.4,
+    "pce_path_pct": 3.189,
+    "sahm_path_pp": 0.0
+   },
+   {
+    "meeting": "2027-07-28",
+    "futures_pct": 4.67,
+    "backward_raw_pct": 4.7968,
+    "forward_raw_pct": 4.6283,
+    "backward_pct": 4.7215,
+    "forward_pct": 4.6553,
+    "w_futures_backward": 0.594,
+    "w_futures_forward": 0.648,
+    "delta_backward_bp": 5.1,
+    "delta_forward_bp": -1.5,
+    "pce_path_pct": 3.225,
+    "sahm_path_pp": 0.0
+   },
+   {
+    "meeting": "2027-09-15",
+    "futures_pct": 4.66,
+    "backward_raw_pct": 4.8817,
+    "forward_raw_pct": 4.6803,
+    "backward_pct": 4.7637,
+    "forward_pct": 4.6696,
+    "w_futures_backward": 0.532,
+    "w_futures_forward": 0.525,
+    "delta_backward_bp": 10.4,
+    "delta_forward_bp": 1.0,
+    "pce_path_pct": 3.132,
+    "sahm_path_pp": 0.0
+   },
+   {
+    "meeting": "2027-10-27",
+    "futures_pct": 4.6644,
+    "backward_raw_pct": 4.9564,
+    "forward_raw_pct": 4.7181,
+    "backward_pct": 4.8164,
+    "forward_pct": 4.6956,
+    "w_futures_backward": 0.48,
+    "w_futures_forward": 0.419,
+    "delta_backward_bp": 15.2,
+    "delta_forward_bp": 3.1,
+    "pce_path_pct": 3.082,
+    "sahm_path_pp": 0.0
+   },
+   {
+    "meeting": "2027-11-17",
+    "futures_pct": 4.585,
+    "backward_raw_pct": 5.0221,
+    "forward_raw_pct": 4.7472,
+    "backward_pct": 4.8241,
+    "forward_pct": 4.6878,
+    "w_futures_backward": 0.453,
+    "w_futures_forward": 0.366,
+    "delta_backward_bp": 23.9,
+    "delta_forward_bp": 10.3,
+    "pce_path_pct": 3.056,
+    "sahm_path_pp": 0.0
+   }
+  ],
+  "accuracy": {
+   "period": "forecasts made 2 May 2023 → 8 Sep 2026 (3m, 135), 9 Jun 2026 (6m, 125), 9 Dec 2025 (12m, 106); outcomes to Dec 2026",
+   "note": "RMSE of the midpoint path vs the midpoint the Fed set; futures weights estimated in-sample on the same period; % = share of the futures' squared error removed",
+   "rows": [
+    {
+     "name": "Fed funds futures",
+     "rmse_bp": {
+      "3m": 14.2,
+      "6m": 30.7,
+      "12m": 53.1
+     },
+     "futures_error_removed_pct": {
+      "3m": 0,
+      "6m": 0,
+      "12m": 0
+     }
+    },
+    {
+     "name": "Backward raw (Taylor rule v3)",
+     "rmse_bp": {
+      "3m": 24.2,
+      "6m": 37.0,
+      "12m": 42.8
+     },
+     "futures_error_removed_pct": {
+      "3m": -190,
+      "6m": -45,
+      "12m": 35
+     }
+    },
+    {
+     "name": "Forward raw (Chronos forecasts)",
+     "rmse_bp": {
+      "3m": 24.1,
+      "6m": 39.7,
+      "12m": 37.1
+     },
+     "futures_error_removed_pct": {
+      "3m": -188,
+      "6m": -67,
+      "12m": 51
+     }
+    },
+    {
+     "name": "Backward (futures + v3)",
+     "rmse_bp": {
+      "3m": 14.0,
+      "6m": 27.6,
+      "12m": 26.6
+     },
+     "futures_error_removed_pct": {
+      "3m": 3,
+      "6m": 19,
+      "12m": 75
+     }
+    },
+    {
+     "name": "Forward (futures + Chronos rule)",
+     "rmse_bp": {
+      "3m": 14.1,
+      "6m": 29.6,
+      "12m": 32.2
+     },
+     "futures_error_removed_pct": {
+      "3m": 1,
+      "6m": 7,
+      "12m": 63
+     }
+    }
+   ],
+   "source": "models/taylor/research/RESULTS_v9A.md (amendments 9j-9m), results_v9m.json"
+  }
+ },
  "curve": [
   {
    "months": 1,
@@ -524,5 +754,5 @@
   }
  ],
  "generated_utc": "2026-12-13T09:13:14+00:00",
- "updated": "2026-12-13T11:32:15Z"
+ "updated": "2026-12-14T20:22:52Z"
 }
