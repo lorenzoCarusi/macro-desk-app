@@ -297,3 +297,5 @@ table.tbl td.up{color:var(--up)}table.tbl td.down{color:var(--down)}
 .legend i.fwd.dash{background:repeating-linear-gradient(90deg,#2F855A 0 5px,transparent 5px 8px)}
 @media (max-width:560px){table.tbl{font-size:11.5px}table.tbl th,table.tbl td{padding:4px 3px}table.tbl th{font-size:9.5px}}
 table.tbl td:first-child{white-space:nowrap}
+svg.chart .band2{fill:#2F855A;fill-opacity:.38;stroke:none}
+.legend i.bandkey2{height:10px;width:14px;background:#2F855A;opacity:.6}

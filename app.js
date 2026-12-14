@@ -5,7 +5,7 @@
 // Self-update (user, 14 Dec 2026): iPhone home-screen apps keep an old index.html. On start and whenever the app
 // comes back to the foreground, compare APP_V with version.json (never cached); if a newer version is published,
 // reload once from a fresh URL. Bump APP_V, version.json and the ?v= in index.html together on every app change.
-const APP_V = "20261214f";
+const APP_V = "20261214g";
 async function checkVersion() {
   try {
     const r = await fetch(`version.json?ts=${Date.now()}`, {cache: "no-store"});
@@ -199,7 +199,7 @@ const shortDay = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {da
 const shortMon = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {month: "short"});
 
 // small responsive SVG line chart: series [{name, cls, dash, pts:[y...]}], x labels, optional band [upper, lower]
-function svgChart({labels, series, band, unit = "%", h = 190}) {
+function svgChart({labels, series, band, band2, unit = "%", h = 190}) {
   const W = 340, H = h, L = 38, R = 16, T = 10, B = 26;
   const ys = series.flatMap(s => s.pts).concat(band ? band[0].concat(band[1]) : []).filter(v => v != null);
   let lo = Math.min(...ys), hi = Math.max(...ys);
@@ -211,15 +211,17 @@ function svgChart({labels, series, band, unit = "%", h = 190}) {
   const every = n > 13 ? Math.ceil(n / 7) : 1;
   const xl = labels.map((l, i) => (i % every === 0 || i === n - 1) ? `<text class="ax" x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(l)}</text>` : "").join("");
   let area = "";
-  if (band) {
-    const [up, dn] = band;
+  for (const [b, cls] of [[band, "band"], [band2, "band2"]]) {
+    if (!b) continue;
+    const [up, dn] = b;
     const top = up.map((v, i) => `${x(i)},${y(v)}`), bot = dn.map((v, i) => `${x(i)},${y(v)}`).reverse();
-    area = `<polygon class="band" points="${top.concat(bot).join(" ")}"/>`;
+    area += `<polygon class="${cls}" points="${top.concat(bot).join(" ")}"/>`;
   }
   const lines = series.map(s => `<polyline class="ln ${s.cls}" ${s.dash ? 'stroke-dasharray="5 4"' : ""} points="${s.pts.map((v, i) => v == null ? "" : `${x(i)},${y(v)}`).join(" ")}"/>` +
     s.pts.map((v, i) => v == null ? "" : `<circle class="pt ${s.cls}" cx="${x(i)}" cy="${y(v)}" r="2.6"/>`).join("")).join("");
   const legend = series.map(s => `<span class="lg"><i class="${s.cls}${s.dash ? " dash" : ""}"></i>${esc(s.name)}</span>`).join("") +
-    (band ? `<span class="lg"><i class="bandkey"></i>${esc(band[2] || "gap")}</span>` : "");
+    (band ? `<span class="lg"><i class="bandkey"></i>${esc(band[2] || "gap")}</span>` : "") +
+    (band2 ? `<span class="lg"><i class="bandkey2"></i>${esc(band2[2] || "")}</span>` : "");
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${grid}${area}${lines}${xl}<text class="ax" x="4" y="${T + 2}">${unit}</text></svg><div class="legend">${legend}</div>`;
 }
 
@@ -319,8 +321,9 @@ function chronosCharts(c) {
     const series = [{name: "Released", cls: "ust", pts: split("released")}];
     if (rows.some(r => r.kind === "nowcast")) series.push({name: "Cleveland Fed nowcast", cls: "desk", pts: split("nowcast")});
     series.push({name: "Chronos forecast", cls: "fwd", dash: true, pts: split("forecast")});
-    const band = rows.some(r => r.lo != null) ? [rows.map(r => r.hi != null ? r.hi : r.value), rows.map(r => r.lo != null ? r.lo : r.value), "10–90% band"] : null;
-    return `<h3 class="sub-h">${title}</h3>${svgChart({labels: rows.map(r => lab(r.month)), series, unit, band})}<p class="foot-note muted">${note}</p>`;
+    const band = rows.some(r => r.lo != null) ? [rows.map(r => r.hi != null ? r.hi : r.value), rows.map(r => r.lo != null ? r.lo : r.value), "10–90%"] : null;
+    const band2 = rows.some(r => r.lo50 != null) ? [rows.map(r => r.hi50 != null ? r.hi50 : r.value), rows.map(r => r.lo50 != null ? r.lo50 : r.value), "25–75%"] : null;
+    return `<h3 class="sub-h">${title}</h3>${svgChart({labels: rows.map(r => lab(r.month)), series, unit, band, band2})}<p class="foot-note muted">${note}</p>`;
   };
   const p = ch.pce || [], u = ch.unemployment || [];
   const pl = p.filter(r => r.kind === "forecast").pop(), ul = u.filter(r => r.kind === "forecast").pop();
