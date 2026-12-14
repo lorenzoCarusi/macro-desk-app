@@ -2,6 +2,23 @@
 // (all written by scripts/publish.py in the private engine repo). No external libraries.
 "use strict";
 
+// Self-update (user, 14 Dec 2026): iPhone home-screen apps keep an old index.html. On start and whenever the app
+// comes back to the foreground, compare APP_V with version.json (never cached); if a newer version is published,
+// reload once from a fresh URL. Bump APP_V, version.json and the ?v= in index.html together on every app change.
+const APP_V = "20261214c";
+async function checkVersion() {
+  try {
+    const r = await fetch(`version.json?ts=${Date.now()}`, {cache: "no-store"});
+    if (!r.ok) return;
+    const v = (await r.json()).v;
+    if (!v || v === APP_V || sessionStorage.getItem("reloadedFor") === v) return;
+    sessionStorage.setItem("reloadedFor", v);
+    location.replace(`${location.pathname}?r=${encodeURIComponent(v)}${location.hash}`);
+  } catch (e) { /* offline: keep the current version */ }
+}
+checkVersion();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkVersion(); });
+
 // id, name, short tag, role, sources; colours for the floor (shirt, shade, skin, hair)
 const AGENTS = [
   ["capo", "Capo", "Capo", "Editor-in-chief: plans the day, reviews every draft, writes page 1, approves.", "All drafts · memory · official CB calendars", "#1F3A5F", "#162B47", "#E7B98F", "#3B2A20"],
