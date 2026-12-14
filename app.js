@@ -5,7 +5,7 @@
 // Self-update (user, 14 Dec 2026): iPhone home-screen apps keep an old index.html. On start and whenever the app
 // comes back to the foreground, compare APP_V with version.json (never cached); if a newer version is published,
 // reload once from a fresh URL. Bump APP_V, version.json and the ?v= in index.html together on every app change.
-const APP_V = "20261214c";
+const APP_V = "20261214d";
 async function checkVersion() {
   try {
     const r = await fetch(`version.json?ts=${Date.now()}`, {cache: "no-store"});
@@ -252,7 +252,7 @@ function ruleBox(t) {
   if (w.rho == null) return "";
   const n = (v, d = 2) => v == null ? "–" : Number(v).toFixed(d);
   const sg = v => v == null ? "+ –" : (v < 0 ? "− " : "+ ") + Math.abs(v).toFixed(2);
-  return fold("How the backward raw path is built (Taylor rule v3)", `<div class="rulebox">
+  return fold("How the backward rule is built (Taylor rule v3)", `<div class="rulebox">
     <div class="eq">i<sup>*</sup> = r<sup>*</sup> + Now + ${n(w.k_now)}·(Now − 2) ${sg(w.k_cpi)}·(CPI<sub>1y</sub> − 2) ${sg(w.k_sahm)}·Sahm</div>
     <div class="eq">i<sub>k</sub> = ${n(w.rho)}·i<sub>k−1</sub> + ${n(1 - w.rho)}·i<sup>*</sup> <span class="muted">· meeting 1 = futures</span></div>
     <div class="eq today">Today: r<sup>*</sup> ${n(x.rstar_pct)} · Now ${n(x.now_pct)} · CPI<sub>1y</sub> ${n(x.cpi1y_pct)} · Sahm ${n(x.sahm_pp)} → i<sup>*</sup> <b>${n(t.macro_rate_pct)}%</b>, next step ${t.signal_bp == null ? "–" : (t.signal_bp > 0 ? "+" : "") + t.signal_bp.toFixed(1) + " bp"}</div>
@@ -263,35 +263,36 @@ function ruleBox(t) {
       <dt>Sahm</dt><dd>rise of 3-month average unemployment above its 12-month low; 0 if not rising</dd>
     </dl>
     <p class="foot-note muted"><b>How the weights are estimated:</b> on every date since 2016 the rule draws a 12-month midpoint path from the data known that day (first meeting from the futures, inputs held fixed); the weights minimise the errors of those paths at 3, 6 and 12 months against the midpoint the Fed actually set, with a small pull toward textbook values. Re-estimated after each FOMC (data through ${esc(w.data_through || "–")}). Error at 12 months, 2018-26: ${n(acc.rule_12m_bp, 0)} bp.</p>
-    <p class="foot-note muted"><b>Backward</b> = futures × ${n(fw["3m"])} / ${n(fw["6m"])} / ${n(fw["12m"])} at 3 / 6 / 12 months + backward raw × the rest (weights optimal since May 2023).</p>
+    <p class="foot-note muted"><b>Backward</b> = futures × ${n(fw["3m"])} / ${n(fw["6m"])} / ${n(fw["12m"])} at 3 / 6 / 12 months + rule v3 × the rest (weights optimal since May 2023).</p>
   </div>`);
 }
 
 // Backward / forward curves (user, 14 Dec 2026): deltas from the futures per meeting + accuracy table (status/policy.json -> curves)
 function curvesBox(c) {
-  const ms = c.meetings || [], d = v => v == null ? "–" : `${v > 0 ? "+" : ""}${v.toFixed(1)}`;
+  const hz = c.horizons || {}, d = v => v == null ? "–" : `${v > 0 ? "+" : ""}${v.toFixed(1)}`;
   const cl = v => v == null ? "" : (v > 0.05 ? "up" : v < -0.05 ? "down" : "");
-  const rows = ms.map(m => `<tr><td>${esc(shortDay(m.meeting))}</td><td>${m.futures_pct.toFixed(2)}</td>
+  const rows = ["3m", "6m", "12m"].filter(h => hz[h]).map(h => { const m = hz[h];
+    return `<tr><td>${h.replace("m", " m")} <small>${esc(shortDay(m.date))}</small></td><td>${m.futures_pct.toFixed(2)}</td>
     <td>${m.backward_pct.toFixed(2)}</td><td class="${cl(m.delta_backward_bp)}">${d(m.delta_backward_bp)}</td>
-    <td>${m.forward_pct.toFixed(2)}</td><td class="${cl(m.delta_forward_bp)}">${d(m.delta_forward_bp)}</td></tr>`).join("");
-  const a = c.accuracy || {}, ar = a.rows || [];
+    <td>${m.forward_pct.toFixed(2)}</td><td class="${cl(m.delta_forward_bp)}">${d(m.delta_forward_bp)}</td></tr>`; }).join("");
+  const a = c.accuracy || {}, ar = (a.rows || []).filter(r => !/raw/i.test(r.name));
   const pc = v => v == null ? "–" : `${v > 0 ? "+" : ""}${v}%`;
   const acc = ar.map(r => `<tr><td>${esc(r.name)}</td>${["3m", "6m", "12m"].map(h => `<td>${(r.rmse_bp || {})[h] != null ? r.rmse_bp[h].toFixed(1) : "–"}<small>${r.name.startsWith("Fed funds") ? "" : " " + pc((r.futures_error_removed_pct || {})[h])}</small></td>`).join("")}</tr>`).join("");
   const w = c.futures_weights || {}, wb = w.backward || {}, wf = w.forward || {};
-  return `<h3 class="sub-h">Deltas from the futures (bp)</h3>
-    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Meeting</th><th>Futures %</th><th>Backward %</th><th>Δ bp</th><th>Forward %</th><th>Δ bp</th></tr></thead><tbody>${rows}</tbody></table></div>
+  return `<h3 class="sub-h">Deltas from the futures at 3, 6 and 12 months (bp)</h3>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Horizon</th><th>Futures %</th><th>Backward %</th><th>Δ bp</th><th>Forward %</th><th>Δ bp</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${fold("How precise are the curves", `<div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>3 m</th><th>6 m</th><th>12 m</th></tr></thead><tbody>${acc}</tbody></table></div>
-      <p class="foot-note muted">RMSE in bp of the midpoint path against the midpoint the Fed then set; small figure = share of the futures' error removed. ${esc(a.period || "")}. Futures weight: backward ${wb["3m"]} / ${wb["6m"]} / ${wb["12m"]}, forward ${wf["3m"]} / ${wf["6m"]} / ${wf["12m"]} at 3 / 6 / 12 months, estimated on the same period (slightly favourable to both).</p>`)}`;
+      <p class="foot-note muted">RMSE in bp of the midpoint path against the midpoint the Fed then set; small figure = share of the futures' error removed. The deltas above use the same horizons (rate after the last meeting before the date). ${esc(a.period || "")}. Futures weight: backward ${wb["3m"]} / ${wb["6m"]} / ${wb["12m"]}, forward ${wf["3m"]} / ${wf["6m"]} / ${wf["12m"]} at 3 / 6 / 12 months, estimated on the same period (slightly favourable to both).</p>`)}`;
 }
 
-// How the forward raw path is built (Chronos forecasts), with today's weights and Chronos inputs
+// How the forward rule is built (Chronos forecasts), with today's weights and Chronos inputs
 function fwdBox(c) {
   const r = c.forward_rule || {}, x = c.inputs || {}, ms = c.meetings || [];
   if (r.rho == null) return "";
   const n = (v, d = 2) => v == null ? "–" : Number(v).toFixed(d);
   const sg = v => v == null ? "+ –" : (v < 0 ? "− " : "+ ") + Math.abs(v).toFixed(2);
   const path = ms.slice(1).map(m => `${esc(shortMon(m.meeting))} ${n(m.pce_path_pct)} / ${n(m.sahm_path_pp)}`).join(" · ");
-  return fold("How the forward raw path is built (Chronos forecasts)", `<div class="rulebox">
+  return fold("How the forward rule is built (Chronos forecasts)", `<div class="rulebox">
     <div class="eq">i<sup>*</sup><sub>k</sub> = r<sup>*</sup> + π̂<sub>k</sub> + ${n(r.k_now)}·(π̂<sub>k</sub> − 2) ${sg(r.k_cpi)}·(CPI<sub>1y</sub> − 2) ${sg(r.k_sahm)}·Sahm<sub>k</sub></div>
     <div class="eq">i<sub>k</sub> = ${n(r.rho)}·i<sub>k−1</sub> + ${n(1 - r.rho)}·i<sup>*</sup><sub>k</sub>, never below 0.125% <span class="muted">· meeting 1 = futures</span></div>
     <dl class="legend-dl">
@@ -326,9 +327,7 @@ function renderPolicy(meta) {
     labels: ["Now", ...cm.map(m => shortMon(m.meeting))],
     series: [{name: "Futures", cls: "fut", pts: [mid0, ...cm.map(m => m.futures_pct)]},
              {name: "Backward", cls: "tay", pts: [mid0, ...cm.map(m => m.backward_pct)]},
-             {name: "Forward", cls: "fwd", pts: [mid0, ...cm.map(m => m.forward_pct)]},
-             {name: "Backward raw", cls: "tay", dash: true, pts: [mid0, ...cm.map(m => m.backward_raw_pct)]},
-             {name: "Forward raw", cls: "fwd", dash: true, pts: [mid0, ...cm.map(m => m.forward_raw_pct)]}]}) : ms.length ? svgChart({
+             {name: "Forward", cls: "fwd", pts: [mid0, ...cm.map(m => m.forward_pct)]}]}) : ms.length ? svgChart({
     labels: ["Now", ...ms.map(m => shortMon(m.meeting))],
     series: [{name: "Fed funds futures", cls: "fut", pts: [mid0, ...ms.map(m => m.midpoint_after_pct)]},
              {name: "Taylor rule v3 (anchored)", cls: "tay", dash: true, pts: [mid0, ...ms.map(m => m.rule_anchored_pct)]},
@@ -343,7 +342,7 @@ function renderPolicy(meta) {
     <div class="rates">
       <div class="rate">${spark(hs.midpoint, "13 months")}<span class="l">Policy rate (midpoint)</span><b>${mid0 != null ? mid0.toFixed(3) + "%" : "–"}</b>
         <span class="s">range ${r.lower != null ? r.lower.toFixed(2) : "–"}–${r.upper != null ? r.upper.toFixed(2) : "–"}%${r.as_of ? " · " + esc(r.as_of) : ""}</span></div>
-      <div class="rate">${spark(hs.rule_istar, "i* per FOMC")}<span class="l">Backward raw — rule v3 (next meeting)</span><b>${t.rate_pct != null ? t.rate_pct.toFixed(2) + "%" : "–"}</b>
+      <div class="rate">${spark(hs.rule_istar, "i* per FOMC")}<span class="l">Backward rule v3 (next meeting)</span><b>${t.rate_pct != null ? t.rate_pct.toFixed(2) + "%" : "–"}</b>
         <span class="s">step ${sgn(t.signal_bp)} · rate the rule aims at ${t.macro_rate_pct != null ? t.macro_rate_pct.toFixed(2) + "%" : "–"}</span></div>
       <div class="rate">${spark(hs.now, "12 months", {nowcastLast: true})}<span class="l">Core PCE y/y, ${x.now_month ? esc(x.now_month.replace(" (nowcast)", "")) : "–"} — nowcast</span><b>${x.now_pct != null ? x.now_pct.toFixed(2) + "%" : "–"}</b>
         <span class="s">Cleveland Fed nowcast (Now)</span></div>
@@ -356,9 +355,7 @@ function renderPolicy(meta) {
       <div class="legend"><span class="lg"><i class="cut"></i>Cut</span><span class="lg"><i class="hold"></i>Hold</span><span class="lg"><i class="hike"></i>Hike</span></div>` : ""}
     ${path ? `<h3 class="sub-h">Midpoint path — futures, backward, forward</h3>${path}
       ${cm.length ? curvesBox(cvs) : ""}
-      ${fold("About the path", `<p class="foot-note muted">Midpoint after each FOMC meeting over the next 12 months. <b>Futures</b>: CME FedWatch chain. <b>Backward raw</b>: Taylor rule v3 (today's inflation, expectations and Sahm held fixed). <b>Forward raw</b>: the same kind of rule fed with Chronos forecasts of core PCE and unemployment. <b>Backward</b> and <b>forward</b>: each raw rule combined with the futures, futures weight by horizon. Both raw rules start from the futures at the first meeting.</p>`)}${ruleBox(t)}${cm.length ? fwdBox(cvs) : ""}` : ""}
-    ${curve ? `<h3 class="sub-h">Treasury curve vs expected fed funds</h3>${curve}
-      ${fold("About the curve", `<p class="foot-note muted">Shaded = premium (Treasury yield minus the futures-implied average fed funds rate to the same maturity): ${prem}.</p>`)}` : ""}
+      ${fold("About the path", `<p class="foot-note muted">Midpoint after each FOMC meeting over the next 12 months. <b>Futures</b>: CME FedWatch chain. <b>Backward</b> = futures combined with Taylor rule v3 (today's inflation, expectations and Sahm held fixed); <b>forward</b> = futures combined with the same kind of rule fed with Chronos forecasts of core PCE and unemployment. Futures weight by horizon; both rules start from the futures at the first meeting.</p>`)}${ruleBox(t)}${cm.length ? fwdBox(cvs) : ""}` : ""}
     ${fold("Sources", `<p class="foot-note muted">Probabilities only from 30-day fed funds futures (CME FedWatch method)${f.as_of ? `, closes of ${esc(f.as_of)}` : ""}; Treasury yields FRED; inflation nowcast and expectations Cleveland Fed. Updated with your workbook${p.updated ? " · " + esc(p.updated.slice(0, 10)) : ""}.</p>`)}`;
 }
 

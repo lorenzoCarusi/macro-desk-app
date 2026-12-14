@@ -472,18 +472,18 @@
   },
   "forward_rule": {
    "a": [
-    0.1152,
-    0.0493,
-    0.007,
-    -0.1875
+    0.115196,
+    0.049248,
+    0.006988,
+    -0.187462
    ],
-   "rho": 0.885,
-   "k_now": 0.428,
-   "k_cpi": 0.061,
-   "k_sahm": -1.628,
+   "rho": 0.8848,
+   "k_now": 0.4275,
+   "k_cpi": 0.0607,
+   "k_sahm": -1.6273,
    "data_through": "2026-12-14",
-   "estimated_utc": "2026-12-14T20:40:00+00:00",
-   "sample": "research run 9m (last real-time estimate)"
+   "estimated_utc": "2026-12-14T20:21:53+00:00",
+   "sample": "1461 observations 1988-2026 (zero-bound censored, COVID excluded)"
   },
   "inputs": {
    "rstar_pct": 1.4,
@@ -511,7 +511,7 @@
     "meeting": "2027-03-17",
     "futures_pct": 4.4911,
     "backward_raw_pct": 4.4664,
-    "forward_raw_pct": 4.4084,
+    "forward_raw_pct": 4.4083,
     "backward_pct": 4.4884,
     "forward_pct": 4.4833,
     "w_futures_backward": 0.893,
@@ -525,7 +525,7 @@
     "meeting": "2027-04-28",
     "futures_pct": 4.57,
     "backward_raw_pct": 4.5909,
-    "forward_raw_pct": 4.4729,
+    "forward_raw_pct": 4.4728,
     "backward_pct": 4.5746,
     "forward_pct": 4.5541,
     "w_futures_backward": 0.778,
@@ -539,9 +539,9 @@
     "meeting": "2027-06-09",
     "futures_pct": 4.6557,
     "backward_raw_pct": 4.7004,
-    "forward_raw_pct": 4.5522,
+    "forward_raw_pct": 4.552,
     "backward_pct": 4.6708,
-    "forward_pct": 4.6317,
+    "forward_pct": 4.6316,
     "w_futures_backward": 0.663,
     "w_futures_forward": 0.768,
     "delta_backward_bp": 1.5,
@@ -553,7 +553,7 @@
     "meeting": "2027-07-28",
     "futures_pct": 4.67,
     "backward_raw_pct": 4.7968,
-    "forward_raw_pct": 4.6283,
+    "forward_raw_pct": 4.6281,
     "backward_pct": 4.7215,
     "forward_pct": 4.6553,
     "w_futures_backward": 0.594,
@@ -567,13 +567,13 @@
     "meeting": "2027-09-15",
     "futures_pct": 4.66,
     "backward_raw_pct": 4.8817,
-    "forward_raw_pct": 4.6803,
+    "forward_raw_pct": 4.68,
     "backward_pct": 4.7637,
-    "forward_pct": 4.6696,
+    "forward_pct": 4.6695,
     "w_futures_backward": 0.532,
     "w_futures_forward": 0.525,
     "delta_backward_bp": 10.4,
-    "delta_forward_bp": 1.0,
+    "delta_forward_bp": 0.9,
     "pce_path_pct": 3.132,
     "sahm_path_pp": 0.0
    },
@@ -581,9 +581,9 @@
     "meeting": "2027-10-27",
     "futures_pct": 4.6644,
     "backward_raw_pct": 4.9564,
-    "forward_raw_pct": 4.7181,
+    "forward_raw_pct": 4.7178,
     "backward_pct": 4.8164,
-    "forward_pct": 4.6956,
+    "forward_pct": 4.6954,
     "w_futures_backward": 0.48,
     "w_futures_forward": 0.419,
     "delta_backward_bp": 15.2,
@@ -595,9 +595,9 @@
     "meeting": "2027-11-17",
     "futures_pct": 4.585,
     "backward_raw_pct": 5.0221,
-    "forward_raw_pct": 4.7472,
+    "forward_raw_pct": 4.7468,
     "backward_pct": 4.8241,
-    "forward_pct": 4.6878,
+    "forward_pct": 4.6876,
     "w_futures_backward": 0.453,
     "w_futures_forward": 0.366,
     "delta_backward_bp": 23.9,
@@ -606,6 +606,35 @@
     "sahm_path_pp": 0.0
    }
   ],
+  "horizons": {
+   "3m": {
+    "date": "2027-03-15",
+    "last_meeting": "2027-01-27",
+    "futures_pct": 4.325,
+    "backward_pct": 4.325,
+    "forward_pct": 4.325,
+    "delta_backward_bp": 0.0,
+    "delta_forward_bp": 0.0
+   },
+   "6m": {
+    "date": "2027-06-14",
+    "last_meeting": "2027-06-09",
+    "futures_pct": 4.6557,
+    "backward_pct": 4.6708,
+    "forward_pct": 4.6316,
+    "delta_backward_bp": 1.5,
+    "delta_forward_bp": -2.4
+   },
+   "12m": {
+    "date": "2027-12-14",
+    "last_meeting": "2027-11-17",
+    "futures_pct": 4.585,
+    "backward_pct": 4.8241,
+    "forward_pct": 4.6876,
+    "delta_backward_bp": 23.9,
+    "delta_forward_bp": 10.3
+   }
+  },
   "accuracy": {
    "period": "forecasts made 2 May 2023 → 8 Sep 2026 (3m, 135), 9 Jun 2026 (6m, 125), 9 Dec 2025 (12m, 106); outcomes to Dec 2026",
    "note": "RMSE of the midpoint path vs the midpoint the Fed set; futures weights estimated in-sample on the same period; % = share of the futures' squared error removed",
@@ -754,5 +783,5 @@
   }
  ],
  "generated_utc": "2026-12-13T09:13:14+00:00",
- "updated": "2026-12-14T20:27:45Z"
+ "updated": "2026-12-14T20:41:11Z"
 }
