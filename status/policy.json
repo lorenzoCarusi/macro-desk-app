@@ -705,57 +705,79 @@
     {
      "month": "2027-01",
      "value": 3.221,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.998,
+     "hi": 3.455
     },
     {
      "month": "2027-02",
      "value": 3.142,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.882,
+     "hi": 3.417
     },
     {
      "month": "2027-03",
      "value": 3.122,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.832,
+     "hi": 3.426
     },
     {
      "month": "2027-04",
      "value": 3.099,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.731,
+     "hi": 3.489
     },
     {
      "month": "2027-05",
      "value": 3.049,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.681,
+     "hi": 3.442
     },
     {
      "month": "2027-06",
      "value": 3.162,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.746,
+     "hi": 3.607
     },
     {
      "month": "2027-07",
      "value": 3.262,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.819,
+     "hi": 3.738
     },
     {
      "month": "2027-08",
      "value": 3.22,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.68,
+     "hi": 3.801
     },
     {
      "month": "2027-09",
      "value": 3.151,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.586,
+     "hi": 3.761
     },
     {
      "month": "2027-10",
      "value": 3.109,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.513,
+     "hi": 3.757
     },
     {
      "month": "2027-11",
      "value": 3.077,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 2.494,
+     "hi": 3.712
     }
    ],
    "unemployment": [
@@ -822,64 +844,89 @@
     {
      "month": "2026-12",
      "value": 4.036,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.893,
+     "hi": 4.19
     },
     {
      "month": "2027-01",
      "value": 3.996,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.845,
+     "hi": 4.147
     },
     {
      "month": "2027-02",
      "value": 3.975,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.82,
+     "hi": 4.14
     },
     {
      "month": "2027-03",
      "value": 3.967,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.8,
+     "hi": 4.141
     },
     {
      "month": "2027-04",
      "value": 3.954,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.752,
+     "hi": 4.146
     },
     {
      "month": "2027-05",
      "value": 3.933,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.73,
+     "hi": 4.13
     },
     {
      "month": "2027-06",
      "value": 3.918,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.689,
+     "hi": 4.137
     },
     {
      "month": "2027-07",
      "value": 3.886,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.66,
+     "hi": 4.126
     },
     {
      "month": "2027-08",
      "value": 3.872,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.618,
+     "hi": 4.125
     },
     {
      "month": "2027-09",
      "value": 3.847,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.577,
+     "hi": 4.13
     },
     {
      "month": "2027-10",
      "value": 3.832,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.556,
+     "hi": 4.119
     },
     {
      "month": "2027-11",
      "value": 3.836,
-     "kind": "forecast"
+     "kind": "forecast",
+     "lo": 3.541,
+     "hi": 4.166
     }
    ],
+   "bands": "10-90 %: core PCE = Chronos quantiles chained month by month and recalibrated by horizon on past errors since 2016 (coverage close to 80 % at 3-9 months); unemployment = Chronos quantiles, not recalibrated",
    "model": "Chronos-2-synth (zero-shot), median; core PCE anchored on the Cleveland Fed nowcast; unemployment with jobless claims, payrolls, 10y-3m Treasury spread, Baa-10y spread"
   },
   "accuracy": {
@@ -1030,5 +1077,5 @@
   }
  ],
  "generated_utc": "2026-12-13T09:13:14+00:00",
- "updated": "2026-12-14T21:31:38Z"
+ "updated": "2026-12-14T21:36:46Z"
 }

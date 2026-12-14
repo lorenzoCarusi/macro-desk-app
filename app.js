@@ -5,7 +5,7 @@
 // Self-update (user, 14 Dec 2026): iPhone home-screen apps keep an old index.html. On start and whenever the app
 // comes back to the foreground, compare APP_V with version.json (never cached); if a newer version is published,
 // reload once from a fresh URL. Bump APP_V, version.json and the ?v= in index.html together on every app change.
-const APP_V = "20261214e";
+const APP_V = "20261214f";
 async function checkVersion() {
   try {
     const r = await fetch(`version.json?ts=${Date.now()}`, {cache: "no-store"});
@@ -319,15 +319,16 @@ function chronosCharts(c) {
     const series = [{name: "Released", cls: "ust", pts: split("released")}];
     if (rows.some(r => r.kind === "nowcast")) series.push({name: "Cleveland Fed nowcast", cls: "desk", pts: split("nowcast")});
     series.push({name: "Chronos forecast", cls: "fwd", dash: true, pts: split("forecast")});
-    return `<h3 class="sub-h">${title}</h3>${svgChart({labels: rows.map(r => lab(r.month)), series, unit})}<p class="foot-note muted">${note}</p>`;
+    const band = rows.some(r => r.lo != null) ? [rows.map(r => r.hi != null ? r.hi : r.value), rows.map(r => r.lo != null ? r.lo : r.value), "10–90% band"] : null;
+    return `<h3 class="sub-h">${title}</h3>${svgChart({labels: rows.map(r => lab(r.month)), series, unit, band})}<p class="foot-note muted">${note}</p>`;
   };
   const p = ch.pce || [], u = ch.unemployment || [];
   const pl = p.filter(r => r.kind === "forecast").pop(), ul = u.filter(r => r.kind === "forecast").pop();
   return one(p, "Core PCE inflation forecast used by the forward rule (12 months, %)", "%",
-      `Chronos median${pl ? `, ${pl.value.toFixed(2)}% in ${lab(pl.month)}` : ""}; the rule reads the value for each meeting's month.`) +
+      `Chronos median${pl ? `, ${pl.value.toFixed(2)}% in ${lab(pl.month)} (10–90%: ${pl.lo != null ? pl.lo.toFixed(2) : "–"}–${pl.hi != null ? pl.hi.toFixed(2) : "–"}%)` : ""}; the rule reads the value for each meeting's month. Bumps in the 12-month path come mostly from base effects (last year's unusually high or low months dropping out); the monthly forecast itself is much smoother.`) +
     one(u, "Unemployment rate forecast used by the forward rule (%)", "%",
-      `Chronos median${ul ? `, ${ul.value.toFixed(2)}% in ${lab(ul.month)}` : ""}; the Sahm term is computed on this path.`) +
-    (ch.model ? fold("About these forecasts", `<p class="foot-note muted">${esc(ch.model)}. Data as known on ${esc(c.as_of || "–")}; refreshed with the Fed tab.</p>`) : "");
+      `Chronos median${ul ? `, ${ul.value.toFixed(2)}% in ${lab(ul.month)} (10–90%: ${ul.lo != null ? ul.lo.toFixed(2) : "–"}–${ul.hi != null ? ul.hi.toFixed(2) : "–"}%)` : ""}; the Sahm term is computed on this path (the rule uses the median).`) +
+    (ch.model ? fold("About these forecasts", `<p class="foot-note muted">${esc(ch.model)}. Bands ${esc(ch.bands || "")}. Data as known on ${esc(c.as_of || "–")}; refreshed with the Fed tab.</p>`) : "");
 }
 
 function renderPolicy(meta) {
