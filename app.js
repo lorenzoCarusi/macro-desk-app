@@ -5,7 +5,7 @@
 // Self-update (user, 14 Dec 2026): iPhone home-screen apps keep an old index.html. On start and whenever the app
 // comes back to the foreground, compare APP_V with version.json (never cached); if a newer version is published,
 // reload once from a fresh URL. Bump APP_V, version.json and the ?v= in index.html together on every app change.
-const APP_V = "20261214d";
+const APP_V = "20261214e";
 async function checkVersion() {
   try {
     const r = await fetch(`version.json?ts=${Date.now()}`, {cache: "no-store"});
@@ -305,6 +305,31 @@ function fwdBox(c) {
   </div>`);
 }
 
+// Chronos inputs of the forward rule (user, 14 Dec 2026): core PCE 12-month and unemployment, released → forecast
+function chronosCharts(c) {
+  const ch = c.chronos || {};
+  const lab = m => { const [y, mo] = m.split("-"); return new Date(Date.UTC(+y, +mo - 1, 15)).toLocaleDateString("en-GB", {month: "short", year: "2-digit"}); };
+  const one = (rows, title, unit, note) => {
+    if (!rows || rows.length < 2) return "";
+    const split = k => rows.map((r, i) => {
+      if (r.kind === k) return r.value;
+      const nx = rows[i + 1];                     // join each segment to the next one
+      return nx && nx.kind === k && r.kind !== k ? r.value : null;
+    });
+    const series = [{name: "Released", cls: "ust", pts: split("released")}];
+    if (rows.some(r => r.kind === "nowcast")) series.push({name: "Cleveland Fed nowcast", cls: "desk", pts: split("nowcast")});
+    series.push({name: "Chronos forecast", cls: "fwd", dash: true, pts: split("forecast")});
+    return `<h3 class="sub-h">${title}</h3>${svgChart({labels: rows.map(r => lab(r.month)), series, unit})}<p class="foot-note muted">${note}</p>`;
+  };
+  const p = ch.pce || [], u = ch.unemployment || [];
+  const pl = p.filter(r => r.kind === "forecast").pop(), ul = u.filter(r => r.kind === "forecast").pop();
+  return one(p, "Core PCE inflation forecast used by the forward rule (12 months, %)", "%",
+      `Chronos median${pl ? `, ${pl.value.toFixed(2)}% in ${lab(pl.month)}` : ""}; the rule reads the value for each meeting's month.`) +
+    one(u, "Unemployment rate forecast used by the forward rule (%)", "%",
+      `Chronos median${ul ? `, ${ul.value.toFixed(2)}% in ${lab(ul.month)}` : ""}; the Sahm term is computed on this path.`) +
+    (ch.model ? fold("About these forecasts", `<p class="foot-note muted">${esc(ch.model)}. Data as known on ${esc(c.as_of || "–")}; refreshed with the Fed tab.</p>`) : "");
+}
+
 function renderPolicy(meta) {
   const el = $("#policy");
   const p = (POLICY && POLICY.futures) ? POLICY : meta;
@@ -356,6 +381,7 @@ function renderPolicy(meta) {
     ${path ? `<h3 class="sub-h">Midpoint path — futures, backward, forward</h3>${path}
       ${cm.length ? curvesBox(cvs) : ""}
       ${fold("About the path", `<p class="foot-note muted">Midpoint after each FOMC meeting over the next 12 months. <b>Futures</b>: CME FedWatch chain. <b>Backward</b> = futures combined with Taylor rule v3 (today's inflation, expectations and Sahm held fixed); <b>forward</b> = futures combined with the same kind of rule fed with Chronos forecasts of core PCE and unemployment. Futures weight by horizon; both rules start from the futures at the first meeting.</p>`)}${ruleBox(t)}${cm.length ? fwdBox(cvs) : ""}` : ""}
+    ${cm.length ? chronosCharts(cvs) : ""}
     ${fold("Sources", `<p class="foot-note muted">Probabilities only from 30-day fed funds futures (CME FedWatch method)${f.as_of ? `, closes of ${esc(f.as_of)}` : ""}; Treasury yields FRED; inflation nowcast and expectations Cleveland Fed. Updated with your workbook${p.updated ? " · " + esc(p.updated.slice(0, 10)) : ""}.</p>`)}`;
 }
 

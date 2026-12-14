@@ -635,6 +635,253 @@
     "delta_forward_bp": 10.3
    }
   },
+  "chronos": {
+   "pce": [
+    {
+     "month": "2025-12",
+     "value": 2.872,
+     "kind": "released"
+    },
+    {
+     "month": "2026-01",
+     "value": 2.938,
+     "kind": "released"
+    },
+    {
+     "month": "2026-02",
+     "value": 2.959,
+     "kind": "released"
+    },
+    {
+     "month": "2026-03",
+     "value": 3.105,
+     "kind": "released"
+    },
+    {
+     "month": "2026-04",
+     "value": 3.084,
+     "kind": "released"
+    },
+    {
+     "month": "2026-05",
+     "value": 3.162,
+     "kind": "released"
+    },
+    {
+     "month": "2026-06",
+     "value": 3.041,
+     "kind": "released"
+    },
+    {
+     "month": "2026-07",
+     "value": 2.995,
+     "kind": "released"
+    },
+    {
+     "month": "2026-08",
+     "value": 3.047,
+     "kind": "released"
+    },
+    {
+     "month": "2026-09",
+     "value": 3.142,
+     "kind": "released"
+    },
+    {
+     "month": "2026-10",
+     "value": 3.261,
+     "kind": "released"
+    },
+    {
+     "month": "2026-11",
+     "value": 3.359,
+     "kind": "nowcast"
+    },
+    {
+     "month": "2026-12",
+     "value": 3.319,
+     "kind": "nowcast"
+    },
+    {
+     "month": "2027-01",
+     "value": 3.221,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-02",
+     "value": 3.142,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-03",
+     "value": 3.122,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-04",
+     "value": 3.099,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-05",
+     "value": 3.049,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-06",
+     "value": 3.162,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-07",
+     "value": 3.262,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-08",
+     "value": 3.22,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-09",
+     "value": 3.151,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-10",
+     "value": 3.109,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-11",
+     "value": 3.077,
+     "kind": "forecast"
+    }
+   ],
+   "unemployment": [
+    {
+     "month": "2025-12",
+     "value": 4.4,
+     "kind": "released"
+    },
+    {
+     "month": "2026-01",
+     "value": 4.3,
+     "kind": "released"
+    },
+    {
+     "month": "2026-02",
+     "value": 4.4,
+     "kind": "released"
+    },
+    {
+     "month": "2026-03",
+     "value": 4.3,
+     "kind": "released"
+    },
+    {
+     "month": "2026-04",
+     "value": 4.3,
+     "kind": "released"
+    },
+    {
+     "month": "2026-05",
+     "value": 4.3,
+     "kind": "released"
+    },
+    {
+     "month": "2026-06",
+     "value": 4.2,
+     "kind": "released"
+    },
+    {
+     "month": "2026-07",
+     "value": 4.1,
+     "kind": "released"
+    },
+    {
+     "month": "2026-08",
+     "value": 4.1,
+     "kind": "released"
+    },
+    {
+     "month": "2026-09",
+     "value": 4.2,
+     "kind": "released"
+    },
+    {
+     "month": "2026-10",
+     "value": 4.1,
+     "kind": "released"
+    },
+    {
+     "month": "2026-11",
+     "value": 4.0,
+     "kind": "released"
+    },
+    {
+     "month": "2026-12",
+     "value": 4.036,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-01",
+     "value": 3.996,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-02",
+     "value": 3.975,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-03",
+     "value": 3.967,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-04",
+     "value": 3.954,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-05",
+     "value": 3.933,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-06",
+     "value": 3.918,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-07",
+     "value": 3.886,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-08",
+     "value": 3.872,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-09",
+     "value": 3.847,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-10",
+     "value": 3.832,
+     "kind": "forecast"
+    },
+    {
+     "month": "2027-11",
+     "value": 3.836,
+     "kind": "forecast"
+    }
+   ],
+   "model": "Chronos-2-synth (zero-shot), median; core PCE anchored on the Cleveland Fed nowcast; unemployment with jobless claims, payrolls, 10y-3m Treasury spread, Baa-10y spread"
+  },
   "accuracy": {
    "period": "forecasts made 2 May 2023 → 8 Sep 2026 (3m, 135), 9 Jun 2026 (6m, 125), 9 Dec 2025 (12m, 106); outcomes to Dec 2026",
    "note": "RMSE of the midpoint path vs the midpoint the Fed set; futures weights estimated in-sample on the same period; % = share of the futures' squared error removed",
@@ -783,5 +1030,5 @@
   }
  ],
  "generated_utc": "2026-12-13T09:13:14+00:00",
- "updated": "2026-12-14T20:49:41Z"
+ "updated": "2026-12-14T21:31:18Z"
 }
