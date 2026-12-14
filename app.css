@@ -299,3 +299,5 @@ table.tbl td.up{color:var(--up)}table.tbl td.down{color:var(--down)}
 table.tbl td:first-child{white-space:nowrap}
 svg.chart .band2{fill:#2F855A;fill-opacity:.38;stroke:none}
 .legend i.bandkey2{height:10px;width:14px;background:#2F855A;opacity:.6}
+table.tbl tr.grp td{font:600 10.5px Inter,sans-serif;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;padding-top:8px}
+table.tbl.rev td{white-space:nowrap}

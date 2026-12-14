@@ -1048,6 +1048,196 @@
    "source": "models/taylor/research/RESULTS_v9A.md (amendments 9j-9m), results_v9m.json"
   }
  },
+ "reverse": {
+  "generated_utc": "2026-12-14T21:49:24+00:00",
+  "as_of": "2026-12-14",
+  "futures_as_of": "2026-12-13",
+  "blocks": [
+   "6m",
+   "12m"
+  ],
+  "inputs": {
+   "rstar_pct": 1.4,
+   "cpi1y_pct": 3.0441,
+   "now_pct": 3.3179,
+   "sahm_today_pp": 0.0
+  },
+  "term_premium_irp10_pp": 0.0211,
+  "rules": {
+   "backward": {
+    "futures": {
+     "pce": {
+      "6m": {
+       "value": 3.216,
+       "ours": 3.318,
+       "last_meeting": "2027-06-09"
+      },
+      "12m": {
+       "value": 2.574,
+       "ours": 3.318,
+       "last_meeting": "2027-11-17"
+      }
+     },
+     "sahm": {
+      "6m": {
+       "value": 0.108,
+       "ours": 0.0,
+       "last_meeting": "2027-06-09",
+       "implied_unemployment_3m_avg": 4.21,
+       "chronos_unemployment": 3.918
+      },
+      "12m": {
+       "value": 0.789,
+       "ours": 0.0,
+       "last_meeting": "2027-11-17",
+       "implied_unemployment_3m_avg": 4.89,
+       "chronos_unemployment": 3.836
+      }
+     },
+     "rstar": {
+      "6m": {
+       "value": 1.259,
+       "ours": 1.4,
+       "last_meeting": "2027-06-09"
+      },
+      "12m": {
+       "value": 0.375,
+       "ours": 1.4,
+       "last_meeting": "2027-11-17"
+      }
+     }
+    },
+    "futures_ex_premium": {
+     "pce": {
+      "6m": {
+       "value": 3.249,
+       "ours": 3.318,
+       "last_meeting": "2027-06-09"
+      },
+      "12m": {
+       "value": 1.94,
+       "ours": 3.318,
+       "last_meeting": "2027-11-17"
+      }
+     },
+     "sahm": {
+      "6m": {
+       "value": 0.073,
+       "ours": 0.0,
+       "last_meeting": "2027-06-09",
+       "implied_unemployment_3m_avg": 4.17,
+       "chronos_unemployment": 3.918
+      },
+      "12m": {
+       "value": 1.462,
+       "ours": 0.0,
+       "last_meeting": "2027-11-17",
+       "implied_unemployment_3m_avg": 5.56,
+       "chronos_unemployment": 3.836
+      }
+     },
+     "rstar": {
+      "6m": {
+       "value": 1.305,
+       "ours": 1.4,
+       "last_meeting": "2027-06-09"
+      },
+      "12m": {
+       "value": -0.5,
+       "ours": 1.4,
+       "last_meeting": "2027-11-17"
+      }
+     }
+    }
+   },
+   "forward": {
+    "futures": {
+     "pce": {
+      "6m": {
+       "value": 3.357,
+       "ours": 3.118,
+       "last_meeting": "2027-06-09"
+      },
+      "12m": {
+       "value": 2.707,
+       "ours": 3.124,
+       "last_meeting": "2027-11-17"
+      }
+     },
+     "sahm": {
+      "6m": {
+       "value": -0.207,
+       "ours": 0.0,
+       "last_meeting": "2027-06-09",
+       "implied_unemployment_3m_avg": null,
+       "chronos_unemployment": 3.918
+      },
+      "12m": {
+       "value": 0.358,
+       "ours": 0.0,
+       "last_meeting": "2027-11-17",
+       "implied_unemployment_3m_avg": 4.46,
+       "chronos_unemployment": 3.836
+      }
+     },
+     "rstar": {
+      "6m": {
+       "value": 1.737,
+       "ours": 1.4,
+       "last_meeting": "2027-06-09"
+      },
+      "12m": {
+       "value": 0.817,
+       "ours": 1.4,
+       "last_meeting": "2027-11-17"
+      }
+     }
+    },
+    "futures_ex_premium": {
+     "pce": {
+      "6m": {
+       "value": 3.391,
+       "ours": 3.118,
+       "last_meeting": "2027-06-09"
+      },
+      "12m": {
+       "value": 2.074,
+       "ours": 3.124,
+       "last_meeting": "2027-11-17"
+      }
+     },
+     "sahm": {
+      "6m": {
+       "value": -0.237,
+       "ours": 0.0,
+       "last_meeting": "2027-06-09",
+       "implied_unemployment_3m_avg": null,
+       "chronos_unemployment": 3.918
+      },
+      "12m": {
+       "value": 0.914,
+       "ours": 0.0,
+       "last_meeting": "2027-11-17",
+       "implied_unemployment_3m_avg": 5.01,
+       "chronos_unemployment": 3.836
+      }
+     },
+     "rstar": {
+      "6m": {
+       "value": 1.785,
+       "ours": 1.4,
+       "last_meeting": "2027-06-09"
+      },
+      "12m": {
+       "value": -0.087,
+       "ours": 1.4,
+       "last_meeting": "2027-11-17"
+      }
+     }
+    }
+   }
+  }
+ },
  "curve": [
   {
    "months": 1,
@@ -1123,5 +1313,5 @@
   }
  ],
  "generated_utc": "2026-12-13T09:13:14+00:00",
- "updated": "2026-12-14T21:42:03Z"
+ "updated": "2026-12-14T21:49:45Z"
 }
