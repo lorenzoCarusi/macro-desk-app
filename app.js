@@ -201,7 +201,7 @@ const shortMon = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {mo
 // small responsive SVG line chart: series [{name, cls, dash, pts:[y...]}], x labels, optional band [upper, lower]
 function svgChart({labels, series, band, unit = "%", h = 190}) {
   const W = 340, H = h, L = 38, R = 16, T = 10, B = 26;
-  const ys = series.flatMap(s => s.pts).filter(v => v != null);
+  const ys = series.flatMap(s => s.pts).concat(band ? band[0].concat(band[1]) : []).filter(v => v != null);
   let lo = Math.min(...ys), hi = Math.max(...ys);
   const pad = Math.max(0.05, (hi - lo) * 0.12); lo -= pad; hi += pad;
   const n = labels.length, x = i => L + (n === 1 ? 0 : i * (W - L - R) / (n - 1)), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
