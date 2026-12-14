@@ -267,3 +267,21 @@ svg.chart .band{fill:#2F7D55;fill-opacity:.22;stroke:none}
 .rate b{grid-column:1;grid-row:2}
 .rate .sp{grid-column:2;grid-row:2;text-align:right;color:var(--ink);line-height:1}
 .rate .sp small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+
+/* DKW tab (14 Dec 2026): component cards with 1D/1W/1M/1Y changes */
+.dk-src{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0 10px}
+.dk-src .pill{font-size:10px;padding:3px 8px}
+.dk-win{font-size:12px;margin:6px 0 0}
+.rate.dk .chg{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;font-variant-numeric:tabular-nums}
+.rate.dk .chg span{font-size:13.5px;font-weight:600;text-align:center;border-top:1px solid var(--line);padding-top:4px}
+.rate.dk .chg i{display:block;font:500 10px Inter,sans-serif;font-style:normal;color:var(--muted);letter-spacing:.04em}
+.rate.dk .chg .up{color:var(--up)}.rate.dk .chg .down{color:var(--down)}
+.rate.dk.sum{border-color:color-mix(in srgb,var(--navy) 45%,var(--line));background:color-mix(in srgb,var(--navy) 6%,var(--bg))}
+.rate.dk.sum .l{font-weight:600;color:var(--ink)}
+/* six tabs on phones: compact buttons, horizontal scroll as a fallback */
+@media (max-width:560px){
+  .top-right{width:100%}
+  .tabs{flex:1;min-width:0;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;padding:6px 6px;font-size:12.5px}
+}

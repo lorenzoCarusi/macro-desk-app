@@ -20,7 +20,7 @@ if(p!=="light"&&p!=="dark")p="auto";var r=document.documentElement;r.dataset.the
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=20261213d">
+<link rel="stylesheet" href="app.css?v=20261214a">
 </head>
 <body>
 <header class="top">
@@ -31,6 +31,7 @@ if(p!=="light"&&p!=="dark")p="auto";var r=document.documentElement;r.dataset.the
   <nav class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-view="today">Today</button>
     <button role="tab" aria-selected="false" data-view="fed">Fed</button>
+    <button role="tab" aria-selected="false" data-view="dkw">DKW</button>
     <button role="tab" aria-selected="false" data-view="notes">Notes</button>
     <button role="tab" aria-selected="false" data-view="office">Desk</button>
     <button role="tab" aria-selected="false" data-view="archive">Archive</button>
@@ -57,6 +58,10 @@ if(p!=="light"&&p!=="dark")p="auto";var r=document.documentElement;r.dataset.the
 
   <section id="fed" class="view" hidden>
     <div class="card" id="policy" hidden><p class="muted">Loading Fed policy…</p></div>
+  </section>
+
+  <section id="dkw" class="view" hidden>
+    <div class="card" id="dkwbox" hidden><p class="muted">Loading the DKW decomposition…</p></div>
   </section>
 
   <section id="notes" class="view" hidden>
@@ -100,7 +105,7 @@ if(p!=="light"&&p!=="dark")p="auto";var r=document.documentElement;r.dataset.the
 </main>
 
 <footer class="foot">Personal briefing. Figures carry their source and date inside each report; nothing here is investment advice.</footer>
-<script src="office.js?v=20261213d"></script>
-<script src="app.js?v=20261213d"></script>
+<script src="office.js?v=20261214a"></script>
+<script src="app.js?v=20261214a"></script>
 </body>
 </html>

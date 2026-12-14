@@ -30,6 +30,7 @@ const ORDER = ["collect", "plan", "specialists", "review", "narrative", "factche
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 let POLICY = null;
+let DKW = null, DKW_H = "10y";
 const get = p => fetch(`${p}?v=${Date.now()}`, {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
 const fmtDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", year: "numeric"});
 const cet = iso => new Date(iso).toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome"});
@@ -37,7 +38,7 @@ const cet = iso => new Date(iso).toLocaleTimeString("en-GB", {hour: "2-digit", m
 // ---------------------------------------------------------------- routing
 // #            today          #office   the desk          #archive   archive
 // #read/<date> the report inside the app (iframe), with Back, PDF and open-in-window
-const TABS = ["today", "fed", "notes", "office", "archive"];
+const TABS = ["today", "fed", "dkw", "notes", "office", "archive"];
 let lastTab = "today";
 
 function show(view) {
@@ -111,6 +112,8 @@ async function loadReports() {
   renderNotes(meta, r.date);
   POLICY = await get("status/policy.json");
   renderPolicy(meta.policy);
+  DKW = await get("status/dkw.json");
+  renderDkw();
   $("#reports").innerHTML = list.map(x => `<li><span class="d">${esc(fmtDate(x.date))}</span>
     <span class="h">${esc(x.headline || "")}</span>
     <span class="links"><a href="#read/${x.date}">Read</a>${x.pdf ? `<a href="reports/${x.date}/macro-summary.pdf" target="_blank" rel="noopener">PDF</a>` : ""}</span></li>`).join("");
@@ -295,6 +298,54 @@ function renderPolicy(meta) {
     ${curve ? `<h3 class="sub-h">Treasury curve vs expected fed funds</h3>${curve}
       ${fold("About the curve", `<p class="foot-note muted">Shaded = premium (Treasury yield minus the futures-implied average fed funds rate to the same maturity): ${prem}.</p>`)}` : ""}
     ${fold("Sources", `<p class="foot-note muted">Probabilities only from 30-day fed funds futures (CME FedWatch method)${f.as_of ? `, closes of ${esc(f.as_of)}` : ""}; Treasury yields FRED; inflation nowcast and expectations Cleveland Fed. Updated with your workbook${p.updated ? " · " + esc(p.updated.slice(0, 10)) : ""}.</p>`)}`;
+}
+
+// ---------------------------------------------------------------- DKW tab (status/dkw.json, models/dkw)
+// Decomposition of nominal yields and breakevens (Fed DKW model; replica after the last official date):
+// nominal = expected real rate + expected inflation + inflation risk premium + real term premium;
+// breakeven = expected inflation + inflation risk premium − TIPS liquidity premium. Changes in bp.
+const DK_WIN = [["1d", "1D"], ["1w", "1W"], ["1m", "1M"], ["1y", "1Y"]];
+const dkDay = d => d ? new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short"}) : "–";
+const shortDayY = d => d ? new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) : "–";
+
+function dkCard(c, sum) {
+  const ch = DK_WIN.map(([k, lab]) => {
+    const v = (c.chg_bp || {})[k];
+    const cls = v == null || Math.abs(v) < 0.05 ? "" : (v > 0 ? "up" : "down");
+    return `<span class="${cls}"><i>${lab}</i>${v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1)}</span>`;
+  }).join("");
+  const sign = c.key === "dkw_lp" && !sum ? "− " : "";
+  return `<div class="rate dk${sum ? " sum" : ""}">${spark((c.trend || []).map(v => ({value: v})), "12 months")}
+    <span class="l">${sign}${esc(c.name)}</span><b>${c.level_pct == null ? "–" : c.level_pct.toFixed(2) + "%"}</b>
+    <div class="chg">${ch}</div></div>`;
+}
+
+function renderDkw() {
+  const el = $("#dkwbox"), d = DKW;
+  if (!d || !d.horizons) { el.hidden = true; return; }
+  el.hidden = false;
+  const h = d.horizons[DKW_H] || d.horizons["10y"], w = d.windows_from || {};
+  const nom = h.nominal || [], be = h.breakeven || [];
+  const official = /official/.test(d.source || "");
+  const pk = {"5y": "5", "10y": "10", "5y5y": "5f5"}[DKW_H];
+  const pr = (d.precision_bp || {}).test_chain_linked_mae || {};
+  const n1 = v => v == null ? "–" : Number(v).toFixed(1);
+  const live = (d.precision_bp || {}).live_replica_mae;
+  el.innerHTML = `<div class="cal-head"><h2>Yield decomposition (DKW)</h2>
+      <span class="muted">as of ${esc(shortDayY(d.as_of))}</span></div>
+    <p class="dk-src"><span class="pill ${official ? "ok" : ""}">${official ? "Fed official" : "Replica"}</span>
+      Fed official to ${esc(dkDay(d.last_official))}${official ? "" : ` · desk replica after it, typical error ~1 bp`}</p>
+    <div class="zones" role="tablist" aria-label="Maturity">${["5y", "10y", "5y5y"].map(k =>
+      `<button role="tab" aria-selected="${k === DKW_H}" data-h="${k}">${k === "5y5y" ? "5y5y fwd" : k.toUpperCase()}</button>`).join("")}</div>
+    <p class="dk-win muted">Changes in bp · 1D since ${esc(dkDay(w["1d"]))} · 1W since ${esc(dkDay(w["1w"]))} · 1M since ${esc(dkDay(w["1m"]))} · 1Y since ${esc(shortDayY(w["1y"]))}</p>
+    <h3 class="sub-h">Nominal yield = expected real rate + expected inflation + IRP + real term premium</h3>
+    <div class="rates">${nom.map((c, i) => dkCard(c, i === 0)).join("")}</div>
+    <h3 class="sub-h">Breakeven = expected inflation + IRP − liquidity premium</h3>
+    <div class="rates">${be.map((c, i) => dkCard(c, i === 0)).join("")}</div>
+    ${fold("How to read it", `<p class="foot-note muted">The nominal Treasury yield is split into what investors expect (the average real short rate and inflation over the horizon) and what they are paid for risk (the inflation risk premium and the real term premium); the four add up to the yield. The breakeven (nominal minus TIPS) equals expected inflation plus the inflation risk premium minus the TIPS liquidity premium, so a fall in the breakeven can come from lower inflation expectations or from a higher liquidity premium on TIPS. 5y5y = the 5-year rate starting in 5 years.</p>`)}
+    ${fold("Method and precision", `<p class="foot-note muted">D'Amico–Kim–Wei affine term-structure model (Federal Reserve Board). Up to the last official date the values are the Fed's own published series; after it the desk replica, estimated to reproduce the Fed series and chain-linked to the last official value, fills the days until the Fed's next monthly file. Replica error 1–5 weeks after an official date (test on 23 cut-offs, Dec 2024 – Oct 2026), ${esc(DKW_H)}: expected real rate ${n1(pr["dkw_er" + pk])} bp, expected inflation ${n1(pr["dkw_ei" + pk])} bp, IRP ${n1(pr["dkw_irp" + pk])} bp, liquidity premium ${n1(pr["dkw_lp" + pk])} bp.${live ? " Live errors are logged each time the Fed publishes." : ""} The nominal yield shown is the model's fitted yield; the latest day reflects the Fed curve data, published with about a week's delay.</p>`)}
+    ${fold("Sources", `<p class="foot-note muted">Federal Reserve Board, DKW updates (FEDS Notes "Tips from TIPS: Update and Discussions"), file ${esc(d.official_file || "–")}; Fed Gürkaynak–Sack–Wright nominal and TIPS curves; Philadelphia Fed SPF; CPI (BLS via FRED). Updated ${esc((d.updated || "").slice(0, 10))}.</p>`)}`;
+  el.querySelectorAll(".zones button").forEach(b => b.onclick = () => { DKW_H = b.dataset.h; renderDkw(); });
 }
 
 // ---------------------------------------------------------------- calendar (Today)
