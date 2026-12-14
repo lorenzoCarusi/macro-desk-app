@@ -295,3 +295,5 @@ table.tbl td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line
 table.tbl td small{color:var(--muted);font-size:10.5px}
 table.tbl td.up{color:var(--up)}table.tbl td.down{color:var(--down)}
 .legend i.fwd.dash{background:repeating-linear-gradient(90deg,#2F855A 0 5px,transparent 5px 8px)}
+@media (max-width:560px){table.tbl{font-size:11.5px}table.tbl th,table.tbl td{padding:4px 3px}table.tbl th{font-size:9.5px}}
+table.tbl td:first-child{white-space:nowrap}
