@@ -5,7 +5,7 @@
 // Self-update (user, 14 Dec 2026): iPhone home-screen apps keep an old index.html. On start and whenever the app
 // comes back to the foreground, compare APP_V with version.json (never cached); if a newer version is published,
 // reload once from a fresh URL. Bump APP_V, version.json and the ?v= in index.html together on every app change.
-const APP_V = "20261214h";
+const APP_V = "20261214i";
 async function checkVersion() {
   try {
     const r = await fetch(`version.json?ts=${Date.now()}`, {cache: "no-store"});
@@ -334,29 +334,44 @@ function chronosCharts(c) {
     (ch.model ? fold("About these forecasts", `<p class="foot-note muted">${esc(ch.model)}. Bands ${esc(ch.bands || "")}. Data as known on ${esc(c.as_of || "–")}; refreshed with the Fed tab.</p>`) : "");
 }
 
-// Reverse-implied rule (user, 14 Dec 2026): the inflation / unemployment / r* that make each rule reproduce the futures
-function reverseBox(rv) {
+// Reverse-implied rule (user, 14 Dec 2026): the inflation / unemployment / r* that make each rule reproduce the
+// futures — cards styled like the Fed and DKW cards (big = 12 months under the backward rule; cells = 6/12 m, both rules)
+function reverseBox(rv, c) {
   const bl = rv.blocks || [], R = rv.rules || {};
   if (!bl.length) return "";
+  const last = bl[bl.length - 1];
   const n = (v, d = 2) => v == null ? "–" : Number(v).toFixed(d);
-  const cell = (d, f) => d ? f(d) : `<td class="muted">–</td>`;
-  const rows = (name) => {
-    const r = (R[name] || {}).futures || {};
-    const pce = bl.map(h => cell((r.pce || {})[h], d => `<td>${n(d.value)}<small> vs ${n(d.ours)}</small></td>`)).join("");
-    const un = bl.map(h => cell((r.sahm || {})[h], d => d.implied_unemployment_3m_avg == null
-      ? `<td class="muted">no rise<small> (Sahm ${n(d.value)})</small></td>`
-      : `<td>${n(d.implied_unemployment_3m_avg, 1)}<small> vs ${n(d.chronos_unemployment, 1)}</small></td>`)).join("");
-    const rs = bl.map(h => cell((r.rstar || {})[h], d => `<td>${n(d.value)}<small> vs ${n(d.ours)}</small></td>`)).join("");
-    return `<tr class="grp"><td colspan="${bl.length + 1}">${name === "backward" ? "Backward rule (v3)" : "Forward rule (Chronos)"}</td></tr>
-      <tr><td>Core PCE %</td>${pce}</tr><tr><td>Unemployment %</td>${un}</tr><tr><td>r<sup>*</sup> %</td>${rs}</tr>`;
+  const get = (rule, v, h) => ((((R[rule] || {}).futures || {})[v]) || {})[h];
+  const cls = (x, ours) => x == null || ours == null || Math.abs(x - ours) < 0.05 ? "" : (x > ours ? "up" : "down");
+  const cells = (v, val, ours, d = 2) => [["backward", "v3"], ["forward", "fwd"]].flatMap(([rule, tag]) => bl.map(h => {
+    const x = get(rule, v, h);
+    const y = x ? val(x) : null;
+    return `<span class="${cls(y, x ? ours(x) : null)}"><i>${h.replace("m", " m")} · ${tag}</i>${y == null ? (x && v === "sahm" ? "no rise" : "–") : n(y, d)}</span>`;
+  })).join("");
+  const card = (label, v, val, ours, oursLab, d = 2) => {
+    const x = get("backward", v, last), y = x ? val(x) : null, o = x ? ours(x) : null;
+    const gap = y != null && o != null ? y - o : null;
+    return `<div class="rate dk rev">
+      <span class="l">${label}</span><b>${y == null ? (x && v === "sahm" ? "no rise" : "–") : n(y, d) + "%"}</b>
+      <span class="s">${oursLab} ${n(o, d)}%${gap == null ? "" : ` · gap <em class="${cls(y, o)}">${gap > 0 ? "+" : "−"}${Math.abs(gap).toFixed(2)} pp</em>`}</span>
+      <div class="chg">${cells(v, val, ours, d)}</div></div>`;
   };
-  const head = bl.map(h => `<th>to ${h.replace("m", " m")}</th>`).join("");
-  const ex = name => { const r = ((R[name] || {}).futures_ex_premium || {}).pce || {}; const last = bl[bl.length - 1];
-    return r[last] ? n(r[last].value) : "–"; };
+  const hz = (c && c.horizons) || {}, h12 = hz[last] || {};
+  const db = h12.delta_backward_bp, df = h12.delta_forward_bp;
+  const fut = `<div class="rate dk rev sum">
+      <span class="l">Futures vs our curves, ${last.replace("m", " months")}</span><b>${db == null ? "–" : (db > 0 ? "−" : "+") + Math.abs(db).toFixed(0) + " bp"}</b>
+      <span class="s">futures ${n(h12.futures_pct)}% vs backward ${n(h12.backward_pct)}%</span>
+      <div class="chg"><span><i>futures</i>${n(h12.futures_pct)}</span><span><i>backward</i>${n(h12.backward_pct)}</span>
+        <span><i>forward</i>${n(h12.forward_pct)}</span><span class="${df == null ? "" : (df > 0 ? "down" : "up")}"><i>fut − fwd</i>${df == null ? "–" : (df > 0 ? "−" : "+") + Math.abs(df).toFixed(0)}</span></div></div>`;
+  const ex = rule => { const r = (((R[rule] || {}).futures_ex_premium || {}).pce || {})[last]; return r ? n(r.value) : "–"; };
   return `<h3 class="sub-h">What the futures imply</h3>
-    <div class="tbl-wrap"><table class="tbl rev"><thead><tr><th>Implied by the futures</th>${head}</tr></thead><tbody>${rows("backward")}${rows("forward")}</tbody></table></div>
-    <p class="foot-note muted">Each line changes one input only (the others at our values) until the rule matches the futures at the end of the period; small figure = our value (core PCE: nowcast for v3, Chronos for the forward rule; unemployment: Chronos; r*: Fed dots).</p>
-    ${fold("How the reverse-implied rule works", `<p class="foot-note muted">The rules are run backwards: given the futures path, which constant core PCE inflation, which rise in unemployment (Sahm term, shown as the 3-month average unemployment it implies) or which neutral rate r<sup>*</sup> over each period would make the rule land exactly on the futures? Periods: meetings up to 3, 6 and 12 months; a period with no meeting after the first one (anchored on the futures) is skipped. Solving by period, not meeting by meeting, avoids blowing up the futures' noise (each meeting moves the rule only about 12% of the way). The futures also contain a risk premium: correcting them for the term premium (fragile, research 9i), the implied core PCE at ${esc(bl[bl.length - 1])} would be ${ex("backward")}% (v3) and ${ex("forward")}% (forward rule).</p>`)}`;
+    <p class="rev-lead">For the futures path to be right, our rules need <b>one</b> of these to happen by ${last.replace("m", " months")} — big figure: backward rule (v3); cells: both rules at 6 and 12 months.</p>
+    <div class="rates">${fut}
+      ${card("Core PCE inflation the futures imply", "pce", x => x.value, x => x.ours, "ours")}
+      ${card("Unemployment the futures imply (3-month avg)", "sahm", x => x.implied_unemployment_3m_avg, x => x.chronos_unemployment, "Chronos", 1)}
+      ${card("Neutral rate r* the futures imply", "rstar", x => x.value, x => x.ours, "Fed dots")}
+    </div>
+    ${fold("How the reverse-implied rule works", `<p class="foot-note muted">The rules are run backwards: given the futures path, which constant core PCE inflation, which rise in unemployment (Sahm term, shown as the 3-month average unemployment it implies) or which neutral rate r<sup>*</sup> would make the rule land exactly on the futures? One input at a time, the others at our values (core PCE: nowcast for v3, Chronos for the forward rule; unemployment: Chronos; r<sup>*</sup>: Fed dots). Periods: meetings up to 3, 6 and 12 months; a period with no meeting after the first one (anchored on the futures) is skipped. Solving by period avoids blowing up the futures' noise (each meeting moves the rule only about 12% of the way). The futures also contain a risk premium: correcting them for the term premium (fragile, research 9i), the implied core PCE at ${esc(last)} would be ${ex("backward")}% (v3) and ${ex("forward")}% (forward rule).</p>`)}`;
 }
 
 function renderPolicy(meta) {
@@ -410,7 +425,7 @@ function renderPolicy(meta) {
     ${path ? `<h3 class="sub-h">Midpoint path — futures, backward, forward</h3>${path}
       ${cm.length ? curvesBox(cvs) : ""}
       ${fold("About the path", `<p class="foot-note muted">Midpoint after each FOMC meeting over the next 12 months. <b>Futures</b>: CME FedWatch chain. <b>Backward</b> = futures combined with Taylor rule v3 (today's inflation, expectations and Sahm held fixed); <b>forward</b> = futures combined with the same kind of rule fed with Chronos forecasts of core PCE and unemployment. Futures weight by horizon; both rules start from the futures at the first meeting.</p>`)}${ruleBox(t)}${cm.length ? fwdBox(cvs) : ""}` : ""}
-    ${p.reverse ? reverseBox(p.reverse) : ""}
+    ${p.reverse ? reverseBox(p.reverse, cvs) : ""}
     ${cm.length ? chronosCharts(cvs) : ""}
     ${fold("Sources", `<p class="foot-note muted">Probabilities only from 30-day fed funds futures (CME FedWatch method)${f.as_of ? `, closes of ${esc(f.as_of)}` : ""}; Treasury yields FRED; inflation nowcast and expectations Cleveland Fed. Updated with your workbook${p.updated ? " · " + esc(p.updated.slice(0, 10)) : ""}.</p>`)}`;
 }
