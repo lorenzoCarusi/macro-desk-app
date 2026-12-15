@@ -5,7 +5,7 @@
 // Self-update (user, 14 Dec 2026): iPhone home-screen apps keep an old index.html. On start and whenever the app
 // comes back to the foreground, compare APP_V with version.json (never cached); if a newer version is published,
 // reload once from a fresh URL. Bump APP_V, version.json and the ?v= in index.html together on every app change.
-const APP_V = "20261214i";
+const APP_V = "20261215a";
 async function checkVersion() {
   try {
     const r = await fetch(`version.json?ts=${Date.now()}`, {cache: "no-store"});
@@ -450,6 +450,59 @@ function dkCard(c, sum) {
     <div class="chg">${ch}</div></div>`;
 }
 
+// Front end 1–2y (models/dkw/SPEC.md A6, status/dkw.json -> front_end): market path to 24 months,
+// market and model term premia, policy-rate averages of futures and our rules, 2y expected inflation
+function frontBox(f) {
+  if (!f || !f.market) return "";
+  const m = f.market, d = f.dkw_r || {}, ru = f.rules_12m_avg_pct || {}, rt = f.rule_tp_1y_bp || {}, tr = f.trend || {};
+  const n = (v, k = 2) => v == null ? "–" : Number(v).toFixed(k);
+  const bp = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(0);
+  const pc = v => v == null ? "–" : (v * 100 > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(0);
+  // monthly grid 0..24 months
+  const P = f.path || [], t0 = P.length ? new Date(P[0].date + "T12:00:00Z") : null;
+  const at = (rows, dstr, key) => { let v = null; for (const r of rows) { if (r.date <= dstr) v = r[key]; else break; } return v; };
+  const months = [...Array(25).keys()];
+  const ds = months.map(k => { const x = new Date(t0); x.setUTCMonth(x.getUTCMonth() + k); return x.toISOString().slice(0, 10); });
+  const rm = f.rule_meetings || {}, lastM = k => (rm[k] || []).length ? rm[k][rm[k].length - 1].meeting : "";
+  const step = k => ds.map(x => x > lastM(k) && x > ds[12] ? null : (at((rm[k] || []).map(r => ({date: r.meeting, pct: r.pct})), x, "pct") ?? f.midpoint_pct));
+  const chart = t0 ? svgChart({
+    labels: ds.map((x, i) => i === 0 ? "Now" : (i % 6 === 0 ? i + "m" : "")),
+    series: [{name: "Market (futures → SOFR futures)", cls: "fut", pts: ds.map(x => at(P, x, "market_pct"))},
+             {name: "Backward", cls: "tay", pts: step("backward")},
+             {name: "Forward", cls: "fwd", pts: step("forward")}]}) : "";
+  const c2 = d["2"] || {}, c1 = d["1"] || {}, c11 = d["1f1"] || {}, c21 = d["2f1"] || {};
+  const acm = f.acm || {}, cl = f.cleveland_2y || {};
+  const sd = c2.term_prem_sd_state;
+  const sp = (rows, cap) => spark((rows || []).map(v => ({value: v})), cap);
+  const cls = v => v == null || Math.abs(v) < 0.5 ? "" : (v > 0 ? "up" : "down");
+  const cards = `
+    <div class="rate dk sum"><span class="l">2y term premium — market</span><b>${bp(m.tp_2y_bp)} bp</b>
+      <span class="s">2y yield ${n(m.gsw_2y_pct)}% − expected policy rate ${n(m.avg_2y_pct)}%</span>
+      <div class="chg"><span class="${cls(m.tp_1y_bp)}"><i>1y</i>${bp(m.tp_1y_bp)}</span><span class="${cls(m.tp_2y_bp)}"><i>2y</i>${bp(m.tp_2y_bp)}</span>
+        <span class="${cls(m.tp_1y1y_bp)}"><i>1y1y</i>${bp(m.tp_1y1y_bp)}</span></div></div>
+    <div class="rate dk">${sp(tr.fe_ntp2, "12 months")}<span class="l">2y term premium — DKW model</span><b>${n(c2.term_prem)}%</b>
+      <span class="s">${sd != null ? `state band ±${(1.645 * sd * 100).toFixed(0)} bp · ` : ""}ACM (NY Fed) ${n(acm.tp_2y)}%</span>
+      <div class="chg"><span><i>1y</i>${pc(c1.term_prem)}</span><span><i>2y</i>${pc(c2.term_prem)}</span><span><i>1y1y</i>${pc(c11.term_prem)}</span><span><i>2y1y</i>${pc(c21.term_prem)}</span></div></div>
+    <div class="rate dk"><span class="l">Average policy rate, next 12 months</span><b>${n(m.avg_1y_pct)}%</b>
+      <span class="s">market · 1y yield ${n(m.gsw_1y_pct)}%</span>
+      <div class="chg"><span><i>futures</i>${n(ru.futures)}</span><span><i>backward</i>${n(ru.backward)}</span><span><i>forward</i>${n(ru.forward)}</span>
+        <span class="${cls(rt.backward)}"><i>1y TP·bwd</i>${bp(rt.backward)}</span></div></div>
+    <div class="rate dk">${sp(tr.fe_ei2, "12 months")}<span class="l">2y expected inflation — DKW model</span><b>${n(c2.exp_inflation)}%</b>
+      <span class="s">Cleveland Fed 2y ${n(cl.pct)}%${cl.month ? " · " + esc(monLabel(cl.month)) : ""}</span>
+      <div class="chg"><span><i>1y</i>${n(c1.exp_inflation)}</span><span><i>2y</i>${n(c2.exp_inflation)}</span><span><i>1y1y</i>${n(c11.exp_inflation)}</span><span><i>2y1y</i>${n(c21.exp_inflation)}</span></div></div>`;
+  const v = f.validation || {}, tp = v.term_prem_vs_acm || {}, ei = v.exp_inflation_vs_cleveland || {};
+  const row = (lab, o) => o ? `<tr><td>${lab}</td><td>${n(o.corr_level)}</td><td>${n(o.corr_3m_change)}</td><td>${o.mae_bp ?? "–"}</td></tr>` : "";
+  const valid = `<table class="tbl"><thead><tr><th></th><th>corr level</th><th>corr 3m chg</th><th>gap bp</th></tr></thead><tbody>
+      ${row("TP 2y vs ACM", tp["2y 2016-"])}${row("TP 10y vs ACM", tp["10y 2016-"])}${row("Exp. infl. 2y vs Cleveland", ei["2y"])}${row("Exp. infl. 10y vs Cleveland", ei["10y"])}</tbody></table>`;
+  const bt = f.bridge_test, br = bt && bt.results ? Object.entries(bt.results).map(([k, r]) => `${esc(k.replace("tp_", "").replace("_", " "))}: OOS R² ${n(r.oos_r2)} (p ${n(r.p_value, 2)})`).join(" · ") : "";
+  return `<h3 class="sub-h">Front end — expected policy path and 1–2y term premium</h3>
+    ${chart}
+    <div class="rates">${cards}</div>
+    ${fold("How to read the front end", `<p class="foot-note muted"><b>Market path</b>: the fed funds futures meeting path used in the Fed tab up to ${esc(dkDay(f.splice_date))}, then the change in SOFR futures (Atlanta Fed Market Probability Tracker${f.mpt_obs ? ", " + esc(dkDay(f.mpt_obs)) : ""}), out to 24 months. <b>Market term premium</b> = Treasury zero-coupon yield (Fed GSW curve, ${esc(dkDay(f.yields_as_of))}) minus the average of that path: what the 1–2y note pays above the expected policy rate (it also contains convexity and the Treasury–OIS spread). <b>Backward / forward</b>: our two Taylor curves to 12 months; "1y TP·bwd" = the 1y yield minus the backward rule's average. <b>DKW model</b>: the same model as the 5y/10y decomposition, evaluated at 1–2y.</p>`)}
+    ${fold("Precision at 1–2y", `<p class="foot-note muted">At 5y and 10y the replica is checked against the Fed's official DKW series (error ~1 bp). The Fed publishes no 1–2y DKW, so the short end cannot be checked that way: it reproduces the 1y / 2y yields within ~5 bp, its 2y expected inflation tracks the Cleveland Fed's about as well as at 10y, but its 2y term premium differs from the NY Fed ACM model by tens of bp — as large as the premium itself. Treat the model's 1–2y term premium as indicative; the market term premium is the anchor. The band shown is state uncertainty only.</p>${valid}<p class="foot-note muted">2005–/2016– weekly; ACM monthly.</p>`)}
+    ${br ? fold("Does the 1–2y term premium predict bond returns? (research)", `<p class="foot-note muted">1-year excess return of a 2-year Treasury, out of sample ${esc(bt.sample || "")}: ${br}. A predictor counts only with R² > 0 and p ≤ 0.05; overlapping annual returns give little power.</p>`) : ""}`;
+}
+
 function renderDkw() {
   const el = $("#dkwbox"), d = DKW;
   if (!d || !d.horizons) { el.hidden = true; return; }
@@ -472,6 +525,7 @@ function renderDkw() {
     <div class="rates">${nom.map((c, i) => dkCard(c, i === 0)).join("")}</div>
     <h3 class="sub-h">Breakeven = expected inflation + IRP − liquidity premium</h3>
     <div class="rates">${be.map((c, i) => dkCard(c, i === 0)).join("")}</div>
+    ${frontBox(d.front_end)}
     ${fold("How to read it", `<p class="foot-note muted">The nominal Treasury yield is split into what investors expect (the average real short rate and inflation over the horizon) and what they are paid for risk (the inflation risk premium and the real term premium); the four add up to the yield. The breakeven (nominal minus TIPS) equals expected inflation plus the inflation risk premium minus the TIPS liquidity premium, so a fall in the breakeven can come from lower inflation expectations or from a higher liquidity premium on TIPS. 5y5y = the 5-year rate starting in 5 years.</p>`)}
     ${fold("Method and precision", `<p class="foot-note muted">D'Amico–Kim–Wei affine term-structure model (Federal Reserve Board). Up to the last official date the values are the Fed's own published series; after it the desk replica, estimated to reproduce the Fed series and chain-linked to the last official value, fills the days until the Fed's next monthly file. Replica error 1–5 weeks after an official date (test on 23 cut-offs, Dec 2024 – Oct 2026), ${esc(DKW_H)}: expected real rate ${n1(pr["dkw_er" + pk])} bp, expected inflation ${n1(pr["dkw_ei" + pk])} bp, IRP ${n1(pr["dkw_irp" + pk])} bp, liquidity premium ${n1(pr["dkw_lp" + pk])} bp.${live ? " Live errors are logged each time the Fed publishes." : ""} The nominal yield shown is the model's fitted yield; the latest day reflects the Fed curve data, published with about a week's delay.</p>`)}
     ${fold("Sources", `<p class="foot-note muted">Federal Reserve Board, DKW updates (FEDS Notes "Tips from TIPS: Update and Discussions"), file ${esc(d.official_file || "–")}; Fed Gürkaynak–Sack–Wright nominal and TIPS curves; Philadelphia Fed SPF; CPI (BLS via FRED). Updated ${esc((d.updated || "").slice(0, 10))}.</p>`)}`;
