@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21T18:43:14Z",
+ "updated": "2026-12-21T18:43:19Z",
  "lines": [
   {
    "t": "2026-12-21T18:08:40Z",
@@ -79,6 +79,12 @@
    "phase": "layout",
    "agent": "layout",
    "msg": "Report rendered: 17 A4 sheets, all checks passed"
+  },
+  {
+   "t": "2026-12-21T18:43:18Z",
+   "phase": "publish",
+   "agent": "capo",
+   "msg": "Publishing the edition to the app"
   }
  ]
 }
