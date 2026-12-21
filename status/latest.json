@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21T18:15:34Z",
+ "updated": "2026-12-21T18:15:39Z",
  "lines": [
   {
    "t": "2026-12-21T18:08:40Z",
@@ -19,6 +19,12 @@
    "phase": "plan",
    "agent": "capo",
    "msg": "Brief written: story of the day = Fed still priced to hike in January"
+  },
+  {
+   "t": "2026-12-21T18:15:38Z",
+   "phase": "specialists",
+   "agent": "capo",
+   "msg": "8 specialist desks launched in parallel"
   }
  ]
 }
