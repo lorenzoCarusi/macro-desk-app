@@ -1,72 +1,12 @@
 {
- "date": "2026-12-05",
- "updated": "2026-12-06T10:02:27Z",
+ "date": "2026-12-21",
+ "updated": "2026-12-21T18:08:40Z",
  "lines": [
   {
-   "t": "2026-12-05T10:41:39Z",
+   "t": "2026-12-21T18:08:40Z",
    "phase": "collect",
    "agent": "capo",
-   "msg": "Rehearsal 5: data restored from Friday 4 Dec snapshot (no collector run)"
-  },
-  {
-   "t": "2026-12-05T10:43:03Z",
-   "phase": "plan",
-   "agent": "capo",
-   "msg": "Writing the brief: story owner, angles, opinion quotas"
-  },
-  {
-   "t": "2026-12-05T10:43:29Z",
-   "phase": "specialists",
-   "agent": "capo",
-   "msg": "8 desks launched in parallel"
-  },
-  {
-   "t": "2026-12-05T10:51:46Z",
-   "phase": "review",
-   "agent": "capo",
-   "msg": "All 8 desks approved after 1 round of edits (4 sent back)"
-  },
-  {
-   "t": "2026-12-05T10:51:48Z",
-   "phase": "narrative",
-   "agent": "narrative",
-   "msg": "Narrative writing page 2 view and page 1 draft"
-  },
-  {
-   "t": "2026-12-05T11:11:05Z",
-   "phase": "factcheck",
-   "agent": "fact-checker",
-   "msg": "Fact-check of all drafts and page-1 article started"
-  },
-  {
-   "t": "2026-12-05T23:09:21Z",
-   "phase": "factcheck",
-   "agent": "fact-checker",
-   "msg": "Fact-check resumed after usage limit (session 2): all drafts, page-1 article, desk views"
-  },
-  {
-   "t": "2026-12-05T23:20:24Z",
-   "phase": "fixes",
-   "agent": "capo",
-   "msg": "Fact-check done: 436 figures, 26 views verified, 22 items rejected; 7 desks fixing (one round)"
-  },
-  {
-   "t": "2026-12-05T23:25:37Z",
-   "phase": "layout",
-   "agent": "capo",
-   "msg": "Fixes in, checks 0 errors; editor pass done; PDF rendered (16 sheets). Publishing."
-  },
-  {
-   "t": "2026-12-05T23:32:40Z",
-   "phase": "publish",
-   "agent": "capo",
-   "msg": "Rehearsal-5 edition pushed to the app (replaces rehearsal-4 of 5 Dec); Pages deploy re-triggered after a transient failu"
-  },
-  {
-   "t": "2026-12-05T23:34:18Z",
-   "phase": "done",
-   "agent": "capo",
-   "msg": "Rehearsal 5 complete: live in the app; run report written"
+   "msg": "Collector running: markets, macro releases, central banks"
   }
  ]
 }
