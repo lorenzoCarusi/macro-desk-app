@@ -1,43 +1,13 @@
 {
- "date": "2026-12-06",
- "label": "Research session 4: rate path + final workbook",
+ "date": "2026-12-21",
+ "label": "Daily run 21 Dec",
  "lines": [
   {
-   "t": "2026-12-06T14:14:09Z",
+   "t": "2026-12-21T18:04:09Z",
    "phase": "start",
    "agent": "research",
-   "msg": "Session 4 started: reading Amendment 5, building rate-path code"
-  },
-  {
-   "t": "2026-12-06T14:20:52Z",
-   "phase": "data",
-   "agent": "research",
-   "msg": "Code + Amendment 5a committed (a229417); building rate-path panel 2016-2026"
-  },
-  {
-   "t": "2026-12-06T14:24:12Z",
-   "phase": "candidates",
-   "agent": "research",
-   "msg": "Panel: 178 obs 2016-2026, 0 missing cells. Running R0, RM, RMPT, RSEP, RT, RC, RC2"
-  },
-  {
-   "t": "2026-12-06T14:26:07Z",
-   "phase": "results",
-   "agent": "research",
-   "msg": "Path: RC/RC2 fail acceptance (no horizon p<0.10); displayed path = market RM, Taylor rule shown alongside. RESULTS_v5.md"
-  },
-  {
-   "t": "2026-12-06T14:36:34Z",
-   "phase": "workbook",
-   "agent": "research",
-   "msg": "Workbook: 5 new sheets first (H7 next meeting, rate path, role of Taylor rule); LibreOffice check 610 cells OK"
-  },
-  {
-   "t": "2026-12-06T14:36:52Z",
-   "phase": "done",
-   "agent": "research",
-   "msg": "Done: path = market (rule adds no significant info); H7 9 Dec hike 98%; workbook with 5 new sheets. See RESULTS_v5.md"
+   "msg": "Daily run started"
   }
  ],
- "updated": "2026-12-06T14:36:52Z"
+ "updated": "2026-12-21T18:04:09Z"
 }
