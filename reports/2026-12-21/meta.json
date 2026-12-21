@@ -1,0 +1,2907 @@
+{
+ "date": "2026-12-21",
+ "edition": "daily",
+ "headline": "The Fed is priced to hike into a slowdown; Wednesday's core PCE is the test",
+ "key_numbers": [
+  {
+   "label": "US 2Y",
+   "value": "4.81%",
+   "change": "+7 bp 1W",
+   "read": "Pinned by hike pricing",
+   "as_of": "18 Dec",
+   "key": "us_2y_fmp"
+  },
+  {
+   "label": "US 10Y",
+   "value": "4.98%",
+   "change": "+10 bp 1W",
+   "read": "Term premium trade",
+   "as_of": "18 Dec",
+   "key": "us_10y_fmp"
+  },
+  {
+   "label": "Bund 10Y",
+   "value": "3.28%",
+   "change": "+10 bp 1W",
+   "read": "ECB hike digested",
+   "as_of": "21 Dec",
+   "key": "de_10y"
+  },
+  {
+   "label": "BTP-Bund 10Y",
+   "value": "73 bp",
+   "change": "n/a (new series)",
+   "read": "History too short",
+   "as_of": "21 Dec",
+   "key": "it_10y - de_10y"
+  },
+  {
+   "label": "EUR/USD",
+   "value": "1.0699",
+   "change": "-0.4% 1W",
+   "read": "Near 52W low",
+   "as_of": "21 Dec",
+   "key": "eurusd"
+  },
+  {
+   "label": "USD/JPY",
+   "value": "161.64",
+   "change": "-0.1% 1W",
+   "read": "MOF warnings live",
+   "as_of": "21 Dec",
+   "key": "usdjpy"
+  },
+  {
+   "label": "Brent",
+   "value": "$88.11",
+   "change": "+3.9% 1W",
+   "read": "Below 50-day average",
+   "as_of": "21 Dec",
+   "key": "brent_yf"
+  },
+  {
+   "label": "Gold",
+   "value": "$3,618",
+   "change": "-1.3% 1W",
+   "read": "Trades real yields",
+   "as_of": "21 Dec",
+   "key": "gold_td"
+  }
+ ],
+ "what_changed": [
+  {
+   "tag": "DATA",
+   "text": "ECB hiked 25 bp to a 2.75% deposit rate (17 Dec) and the BoJ raised to 1.5% (18 Dec); the BoE held at 4% on a 5-4 vote with four for a hike (17 Dec).",
+   "date": "17-18 Dec"
+  },
+  {
+   "tag": "DATA",
+   "text": "Fed funds futures (21 Dec close) price a 27 Jan FOMC hike at 84%, hold 16%, cut 0%; March adds a further 80% (desk model, FedWatch method).",
+   "date": "21 Dec"
+  },
+  {
+   "tag": "DATA",
+   "text": "Treasuries gave back the post-FOMC rally: 2Y +7 bp to 4.81%, 10Y +10 bp to 4.98% (11-18 Dec, FMP); Bund 10Y 3.28% (+10 bp 1W, 21 Dec).",
+   "date": "18-21 Dec"
+  }
+ ],
+ "sheets": 17,
+ "status": "done",
+ "status_note": null,
+ "calendar": {
+  "rows": [
+   {
+    "date": "2026-12-22",
+    "time_cet": null,
+    "zone": "UK",
+    "release": "GDP quarterly national accounts, Q3 (ONS, 08:00 CET)",
+    "cb": "BoE",
+    "prev": "n/a",
+    "cons": "n/a",
+    "upside": "Revision up: eases growth worry, gilts lower",
+    "downside": "Revision down: stagnation case, BoE easing bets",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-22",
+    "time_cet": null,
+    "zone": "UK",
+    "release": "Public sector finances, Nov (ONS, 08:00 CET)",
+    "cb": "BoE",
+    "prev": "n/a",
+    "cons": "n/a",
+    "upside": "Larger borrowing: more gilt supply, higher yields",
+    "downside": "Smaller borrowing: supply relief, lower gilt yields",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-22",
+    "time_cet": null,
+    "zone": "US",
+    "release": "CB Consumer Confidence, Dec (16:00 CET)",
+    "cb": "Fed",
+    "prev": "103.3",
+    "cons": "101.6",
+    "upside": "Above 101.6: labour strength, supports hike risk",
+    "downside": "Below 101.6: softer demand, modest relief at front end",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-23",
+    "time_cet": null,
+    "zone": "US",
+    "release": "Core PCE price index m/m, Nov (14:30 CET)",
+    "cb": "Fed",
+    "prev": "0.3",
+    "cons": "0.2",
+    "upside": "0.3%+: confirms priced hike, limited extra move",
+    "downside": "0.1%: hike risk repriced out, 2Y rallies sharply",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-23",
+    "time_cet": null,
+    "zone": "US",
+    "release": "GDP final q/q, Q3 (14:30 CET)",
+    "cb": "Fed",
+    "prev": "4.3",
+    "cons": "4.3",
+    "upside": "Upward revision: strong growth backs tightening",
+    "downside": "Downward revision: dents overheating story, small effect",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-23",
+    "time_cet": null,
+    "zone": "US",
+    "release": "GDP price index final q/q, Q3 (14:30 CET)",
+    "cb": "Fed",
+    "prev": "1.9",
+    "cons": "1.9",
+    "upside": "Higher: inflation read-across, firmer hike case",
+    "downside": "Lower: eases core PCE concern slightly",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-24",
+    "time_cet": null,
+    "zone": "JP",
+    "release": "BoJ Governor Ueda speaks (02:05 CET)",
+    "cb": "BoJ",
+    "prev": "n/a",
+    "cons": "n/a",
+    "upside": "Hawkish tone: JPY firmer, JGB yields up",
+    "downside": "Cautious tone: JPY weaker, intervention risk rises",
+    "cb_decision": true
+   },
+   {
+    "date": "2026-12-25",
+    "time_cet": null,
+    "zone": "JP",
+    "release": "Tokyo core CPI y/y, Dec (00:30 CET)",
+    "cb": "BoJ",
+    "prev": "2.9",
+    "cons": "3.2",
+    "upside": "Above 3.2%: January BoJ hike odds rise",
+    "downside": "Below 3.2%: BoJ patience, yen pressure persists",
+    "cb_decision": false
+   },
+   {
+    "date": "2026-12-30",
+    "time_cet": null,
+    "zone": "US",
+    "release": "FOMC minutes, 8-9 Dec meeting (date from 3-week rule)",
+    "cb": "Fed",
+    "prev": "n/a",
+    "cons": "n/a",
+    "upside": "Broad hike support: reinforces hawkish front end",
+    "downside": "Divided committee: dovish tilt, limited under thin liquidity",
+    "cb_decision": true
+   }
+  ],
+  "next_meetings": {
+   "fed": {
+    "dates": [
+     "2027-01-27",
+     "2027-03-17"
+    ],
+    "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+   },
+   "ecb": {
+    "dates": [
+     "2027-02-04",
+     "2027-03-18"
+    ],
+    "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+   },
+   "boe": {
+    "dates": [
+     "2027-02-04",
+     "2027-03-18"
+    ],
+    "source": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+   },
+   "boj": {
+    "dates": [
+     "2027-01-22",
+     "2027-03-18"
+    ],
+    "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+   }
+  }
+ },
+ "notes": [
+  {
+   "agent": "capo",
+   "section": 1,
+   "kind": "article",
+   "kicker": "Central banks · US inflation",
+   "title": "The Fed is priced to hike into a slowdown; Wednesday's core PCE is the test",
+   "standfirst": "After the ECB and BoJ hiked and the BoE held by a single vote, futures price a January Fed hike at 84% and most of another in March. Growth is fading while inflation is not, so Wednesday's core PCE decides whether 3.3% is the peak or a plateau.",
+   "paragraphs": [
+    "December's central-bank cluster left the tightening cycle intact. The Fed raised to 4.00-4.25% on 9 Dec [c4], the ECB lifted its deposit rate 25 bp to 2.75% on 17 Dec [c5], the BoJ moved to 1.5% on 18 Dec [c8], and the BoE held at 4% only by 5-4, with four votes for a hike [c6]. Treasuries gave back their post-FOMC rally: the 2Y rose 7 bp to 4.81% and the 10Y 10 bp to 4.98% between 11 and 18 Dec [c22][c23], a move carried by real yields, with 10Y TIPS at 2.86% [c24].",
+    {
+     "h": "Tightening on persistence, not acceleration"
+    },
+    "The hikes are landing on a slowing economy. GDPNow tracks Q4 at 1.5% after 4.3% in Q3 [c16][c17], November payrolls fell 6k [c19] and the US flash composite PMI slid to 51.3 [c18]. Inflation has not followed: core PCE ran 3.26% in October [c13] and the Cleveland Fed nowcast of 0.28% m/m for December [c15] still annualises above 3% [c55]. Loose financial conditions, with NFCI at -0.43 [c48] and the S&P 500 up 3.3% on the week [c35], give central banks room to keep going.",
+    {
+     "h": "What is priced"
+    },
+    "Fed funds futures price a January hike at 84% with no cut [c1]; Kalshi, a tier-C signal, agrees at 83% [c2], and March adds a further 80% [c3]. The desk Taylor v3 rule, at 5.58% [c10], backs the direction. Beyond March the market is more cautious than the rule: 12-month futures at 4.68% sit 21 bp below the desk path [c11] and are consistent with core PCE falling to 2.64% [c12]. With only 16% hold left for January [c1], a soft print has more to reprice than a hot one.",
+    {
+     "h": "The real debate: peak or plateau"
+    },
+    "Wells Fargo expects November core PCE near 3.3% and calls it the top, easing to about 3.0% by spring [c36]; consensus is 0.2% m/m against 0.3%, from a single calendar [c14]. Yardeni sees tightening 'not in unison' and short-lived if oil keeps falling [c38]; Brent futures at 88.11 sit below their 50-day average [c32][c37]. BlackRock expects persistent inflation to keep banks cautious as growth diverges [c40]. Apollo warns of a repeat of the ECB's 2011 error [c41]: hikes in April and July that year were reversed in November [c42][c44].",
+    {
+     "h": "Elsewhere"
+    },
+    "The dollar is doing the work abroad. EUR/USD at 1.0699 tracks a 184 bp US-German 2Y spread [c27][c30]; USD/JPY at 161.64 [c28] has risen despite the BoJ, and ING sees a push to 164/165 as possible, one that could prompt renewed joint intervention [c29]. The BoE is the next likeliest mover, with OIS implying 59-65% for February [c7], while the BoJ strip prices no January move [c9]. Gold near 3,620 [c31] trades the rate channel; equity volatility, at a VIX of 17.4 [c33], prices none of this."
+   ],
+   "watch": [
+    {
+     "when": "Core PCE · Wed 23 Dec, 14:30 CET.",
+     "what": "Consensus 0.2% m/m vs 0.3% [c14]: a soft print reprices January more than a hot one."
+    },
+    {
+     "when": "Ueda · Thu 24 Dec, 02:05 CET; Tokyo core CPI · Fri 25 Dec.",
+     "what": "3.2% expected vs 2.9% [c50][c51]: the BoJ follow-up and whether USD/JPY tests 164/165 [c29]."
+    },
+    {
+     "when": "FOMC minutes · about 30 Dec.",
+     "what": "How wide the hiking debate is before 27 Jan; March is the second leg [c49][c3]."
+    }
+   ],
+   "refs": {
+    "c4": {
+     "tag": "DATA",
+     "who": "Federal Reserve, FOMC statement",
+     "date": "2026-12-09"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "ECB press release, Monetary policy decisions",
+     "date": "2026-12-17"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "Bank of Japan, Change in the Guideline for Money Market Operations",
+     "date": "2026-12-18"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "Bank of England, Monetary Policy Summary and Minutes Dec 2026",
+     "date": "2026-12-17"
+    },
+    "c22": {
+     "tag": "DATA",
+     "who": "FMP treasury-rates (tier B), matches FRED DGS on 17 Dec; weekly change computed from data/",
+     "date": "2026-12-18"
+    },
+    "c23": {
+     "tag": "DATA",
+     "who": "FMP treasury-rates (tier B), matches FRED DGS on 17 Dec; weekly change computed from data/",
+     "date": "2026-12-18"
+    },
+    "c24": {
+     "tag": "DATA",
+     "who": "FRED DFII10",
+     "date": "2026-12-17"
+    },
+    "c16": {
+     "tag": "DATA",
+     "who": "Atlanta Fed GDPNow page (atlantafed.org/cqer/research/gdpnow), opened 21 Dec; FRED GDPNOW ",
+     "date": "2026-12-17"
+    },
+    "c17": {
+     "tag": "DATA",
+     "who": "BEA T10101 via snapshot; reference quarter Q3 2026",
+     "date": "2026-09-30"
+    },
+    "c19": {
+     "tag": "DATA",
+     "who": "BLS Employment Situation, rel. 4 Dec 08:30 ET",
+     "date": "2026-12-04"
+    },
+    "c18": {
+     "tag": "DATA",
+     "who": "Trading Economics (tier B, single source; S&P Global release page not reachable)",
+     "date": "2026-12-16"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "BEA, computed in snapshot; reference month Oct 2026",
+     "date": "2026-10-01"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Cleveland Fed Inflation Nowcasting, snapshot 21 Dec",
+     "date": "2026-12-21"
+    },
+    "c55": {
+     "tag": "SYNTH",
+     "who": "Macro Desk",
+     "date": ""
+    },
+    "c48": {
+     "tag": "DATA",
+     "who": "FRED NFCI",
+     "date": "2026-12-11"
+    },
+    "c35": {
+     "tag": "DATA",
+     "who": "FRED SP500",
+     "date": "2026-12-18"
+    },
+    "c1": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi (CME FedWatch method on ZQ futures)",
+     "date": "2026-12-21"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "Kalshi public API (tier C, labelled signal)",
+     "date": "2026-12-21"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, latest.json futures.meetings",
+     "date": "2026-12-21"
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, models/taylor/latest.json",
+     "date": "2026-12-21"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, latest.json futures.meetings and forward_latest.json horizons; 12-m",
+     "date": "2026-12-21"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, reverse_latest.json (backward, futures)",
+     "date": "2026-12-21"
+    },
+    "c36": {
+     "tag": "VIEW",
+     "who": "Wells Fargo Economics (Economics Week Ahead)",
+     "date": "2026-12-18"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar (tier B)",
+     "date": "2026-12-23"
+    },
+    "c38": {
+     "tag": "VIEW",
+     "who": "Ed Yardeni, Yardeni Research, QuickTakes 'Global Markets Call: Central Banks Split'",
+     "date": "2026-12-20"
+    },
+    "c32": {
+     "tag": "DATA",
+     "who": "Yahoo Finance BZ=F; FMP BZUSD",
+     "date": "2026-12-21"
+    },
+    "c37": {
+     "tag": "DATA",
+     "who": "Yahoo Finance BZ=F, collector MAs",
+     "date": "2026-12-21"
+    },
+    "c40": {
+     "tag": "VIEW",
+     "who": "BlackRock Investment Institute (Jean Boivin, Wei Li et al.), Weekly market commentary 'The",
+     "date": "2026-12-14"
+    },
+    "c41": {
+     "tag": "VIEW",
+     "who": "Apollo Academy (Torsten Slok), Viewpoint 2027 macro outlook",
+     "date": "2026-12-16"
+    },
+    "c42": {
+     "tag": "DATA",
+     "who": "ECB press release, Monetary policy decisions, 7 Apr 2011",
+     "date": "2011-04-07"
+    },
+    "c44": {
+     "tag": "DATA",
+     "who": "ECB press release, Monetary policy decisions, 3 Nov 2011",
+     "date": "2011-11-03"
+    },
+    "c27": {
+     "tag": "DATA",
+     "who": "Twelve Data (FMP EURUSD 1.0697 cross-check; Fed H.10 1.0790 as of 11 Dec; ECB reference ra",
+     "date": "2026-12-21"
+    },
+    "c30": {
+     "tag": "DATA",
+     "who": "FRED DGS2 less Bundesbank 2Y; US leg as of 17 Dec, last common date",
+     "date": "2026-12-17"
+    },
+    "c28": {
+     "tag": "DATA",
+     "who": "Twelve Data (FMP USDJPY 161.652 cross-check)",
+     "date": "2026-12-21"
+    },
+    "c29": {
+     "tag": "VIEW",
+     "who": "ING THINK (Chris Turner, Frantisek Taborsky, Francesco Pesole), FX Daily",
+     "date": "2026-12-18"
+    },
+    "c7": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on c9",
+     "date": "2026-12-21"
+    },
+    "c9": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on c11",
+     "date": "2026-12-21"
+    },
+    "c31": {
+     "tag": "DATA",
+     "who": "Twelve Data XAU/USD; FMP; Yahoo",
+     "date": "2026-12-21"
+    },
+    "c33": {
+     "tag": "DATA",
+     "who": "Cboe",
+     "date": "2026-12-18"
+    },
+    "c50": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar (tier B)",
+     "date": "2026-12-25"
+    },
+    "c51": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar (tier B)",
+     "date": "2026-12-24"
+    },
+    "c49": {
+     "tag": "DATA",
+     "who": "federalreserve.gov/monetarypolicy/fomccalendars.htm (desk calculation)",
+     "date": "2026-12-21"
+    }
+   }
+  },
+  {
+   "agent": "narrative",
+   "section": 2,
+   "kind": "desk_view",
+   "kicker": "The picture · cycle and narrative · 21 Dec",
+   "title": "Tightening into a slowdown, with loose financial conditions as the cushion",
+   "paragraphs": [
+    "Policy and the cycle now point in opposite directions. US output momentum is fading: GDPNow tracks Q4 at 1.5% [c16] after 4.3% in Q3 [c17], November payrolls fell 6k [c19] and the flash composite PMI dropped to 51.3 [c18]. The euro area is cooling too, composite 51.3 [c21], with headline HICP down to 3.7% [c20]. Yet three G4 banks tightened in December and the fourth held 5-4 (decisions p.3, pricing p.4).",
+    {
+     "h": "Why they tighten anyway"
+    },
+    "The justification is persistence, not acceleration. The ECB calls the energy shock more persistent [c47]; US core PCE ran 3.26% in October [c13], and the Cleveland nowcast of 0.28% m/m for December [c15] annualises to 3.36% [c55], so the run-rate is not falling. On those inputs the desk Taylor v3 rule sits at 5.58% [c10], well above policy. The cost is moving to the long end: the 10Y rose 10 bp on the week to 4.98% [c23], with TIPS at 2.86% [c24].",
+    {
+     "h": "What cushions it"
+    },
+    "Financial conditions explain why a slowdown has not become a sell-off: NFCI at -0.43 [c48], the S&P 500 up 3.3% on the week [c35] and VIX at 17.4 [c33]. That cushion cuts both ways. It lets central banks keep hiking without an accident, but it also means the first growth miss lands on positioning built for 'higher for longer' rather than on a market already hedged."
+   ],
+   "hot": [
+    "Core PCE, Wed 23 Dec: 0.2% m/m consensus against 0.3% [c14]; a 0.3% would test the 3.3% peak call [c36]",
+    "Desk model: 12M futures at 4.68% are consistent with core PCE at 2.64%, against 3.32% now [c11][c12]",
+    "Cheap convexity into thin liquidity: VIX 17.4 and VVIX at the 10th percentile of its range [c33][c45]"
+   ],
+   "refs": {
+    "c16": {
+     "tag": "DATA",
+     "who": "Atlanta Fed GDPNow page (atlantafed.org/cqer/research/gdpnow), opened 21 Dec; FRED GDPNOW ",
+     "date": "2026-12-17"
+    },
+    "c17": {
+     "tag": "DATA",
+     "who": "BEA T10101 via snapshot; reference quarter Q3 2026",
+     "date": "2026-09-30"
+    },
+    "c19": {
+     "tag": "DATA",
+     "who": "BLS Employment Situation, rel. 4 Dec 08:30 ET",
+     "date": "2026-12-04"
+    },
+    "c18": {
+     "tag": "DATA",
+     "who": "Trading Economics (tier B, single source; S&P Global release page not reachable)",
+     "date": "2026-12-16"
+    },
+    "c21": {
+     "tag": "DATA",
+     "who": "Trading Economics (tier B, single source; S&P Global release page not reachable)",
+     "date": "2026-12-16"
+    },
+    "c20": {
+     "tag": "DATA",
+     "who": "Eurostat flash/final euro indicator, rel. 17 Dec",
+     "date": "2026-12-17"
+    },
+    "c47": {
+     "tag": "DATA",
+     "who": "ECB press release, Monetary policy decisions",
+     "date": "2026-12-17"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "BEA, computed in snapshot; reference month Oct 2026",
+     "date": "2026-10-01"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Cleveland Fed Inflation Nowcasting, snapshot 21 Dec",
+     "date": "2026-12-21"
+    },
+    "c55": {
+     "tag": "SYNTH",
+     "who": "Macro Desk",
+     "date": ""
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, models/taylor/latest.json",
+     "date": "2026-12-21"
+    },
+    "c23": {
+     "tag": "DATA",
+     "who": "FMP treasury-rates (tier B), matches FRED DGS on 17 Dec; weekly change computed from data/",
+     "date": "2026-12-18"
+    },
+    "c24": {
+     "tag": "DATA",
+     "who": "FRED DFII10",
+     "date": "2026-12-17"
+    },
+    "c48": {
+     "tag": "DATA",
+     "who": "FRED NFCI",
+     "date": "2026-12-11"
+    },
+    "c35": {
+     "tag": "DATA",
+     "who": "FRED SP500",
+     "date": "2026-12-18"
+    },
+    "c33": {
+     "tag": "DATA",
+     "who": "Cboe",
+     "date": "2026-12-18"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar (tier B)",
+     "date": "2026-12-23"
+    },
+    "c36": {
+     "tag": "VIEW",
+     "who": "Wells Fargo Economics (Economics Week Ahead)",
+     "date": "2026-12-18"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, latest.json futures.meetings and forward_latest.json horizons; 12-m",
+     "date": "2026-12-21"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, reverse_latest.json (backward, futures)",
+     "date": "2026-12-21"
+    },
+    "c45": {
+     "tag": "DATA",
+     "who": "Cboe",
+     "date": "2026-12-18"
+    }
+   }
+  },
+  {
+   "agent": "macro-news",
+   "section": 3,
+   "kind": "desk_view",
+   "kicker": "Macro and news · week to 21 Dec",
+   "title": "Central banks tighten on energy persistence, not on re-accelerating inflation prints",
+   "paragraphs": [
+    "Three of the four G4 central banks tightened inside nine days: the Fed on 9 Dec [c9], the ECB on 17 Dec to a 2.75% deposit rate [c1], and the BoJ on 18 Dec to 1.5% [c6]. The BoE held at 4%, but only 5-4, with four members voting to hike [c4]. The common driver is the energy shock, which the ECB now calls more persistent and which lifted its staff inflation projection to 3.1% for 2026 and 2027 [c2][c3].",
+    "The decisions rest on persistence, not on a re-acceleration in the prints. Euro-area HICP slowed to 3.7% and the core to 2.4% [c12], and UK CPI was flat at 3.6% [c14]. The ECB hiked into falling realised inflation but withheld forward guidance [c3]; the 2027 wage tracker at 2.7% [c13] is the variable that will decide whether it goes again. The BoE is the sharpest case: its projected CPI peak fell to about 4% from 5%, yet it says a February increase is possible [c5], and Mann wanted 50 bp [c11].",
+    "In Japan the guidance stays one-way [c8] while two dissenters asked for a pause to gauge the lagged effect of past hikes [c7]; the Tankan large-manufacturer DI at 27 [c15] gives the majority its cover. In the US, Bowman calls inflation more persistent than she expected [c10]."
+   ],
+   "hot": [
+    "Core PCE on Wed 23 Dec, 14:30 CET: consensus 0.2% m/m against 0.3% previous [c20]; final Q3 GDP is expected unrevised at 4.3% [c21].",
+    "Ueda speaks Thu 24 Dec at 02:05 CET [c23] and Tokyo core CPI follows Fri 25 Dec at 00:30 CET, 3.2% expected against 2.9% [c22]: the first read on a second BoJ hike.",
+    "BoE and ECB meet again on 4 Feb, the BoJ on 22 Jan and the FOMC on 27 Jan [c25]: the BoE February signal is the live one."
+   ],
+   "refs": {
+    "c9": {
+     "tag": "DATA",
+     "who": "Federal Reserve, FOMC statement",
+     "date": "2026-12-09"
+    },
+    "c1": {
+     "tag": "DATA",
+     "who": "ECB press release, Monetary policy decisions",
+     "date": "2026-12-17"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "Bank of Japan, Change in the Guideline for Money Market Operations",
+     "date": "2026-12-18"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "Bank of England, Monetary Policy Summary and Minutes Dec 2026",
+     "date": "2026-12-17"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "ECB press release, Monetary policy decisions",
+     "date": "2026-12-17"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "ECB press release, Monetary policy decisions",
+     "date": "2026-12-17"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "Eurostat flash/final euro indicator, rel. 17 Dec",
+     "date": "2026-12-17"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "ONS Consumer price inflation, rel. 16 Dec",
+     "date": "2026-12-16"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "ECB press release, rel. 18 Dec 10:00 CET",
+     "date": "2026-12-18"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "Bank of England, Monetary Policy Summary and Minutes Dec 2026",
+     "date": "2026-12-17"
+    },
+    "c11": {
+     "tag": "VIEW",
+     "who": "Catherine L. Mann, Bank of England MPC",
+     "date": "2026-12-18"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "Bank of Japan, MPM statement and attachment",
+     "date": "2026-12-18"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "Bank of Japan, Change in the Guideline for Money Market Operations (note on voting)",
+     "date": "2026-12-18"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Bank of Japan Tankan Summary, rel. 14 Dec",
+     "date": "2026-12-14"
+    },
+    "c10": {
+     "tag": "VIEW",
+     "who": "Michelle Bowman, Federal Reserve Board",
+     "date": "2026-12-16"
+    },
+    "c20": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar (tier B)",
+     "date": "2026-12-23"
+    },
+    "c21": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar (tier B)",
+     "date": "2026-12-23"
+    },
+    "c23": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar (tier B)",
+     "date": "2026-12-24"
+    },
+    "c22": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar (tier B)",
+     "date": "2026-12-25"
+    },
+    "c25": {
+     "tag": "DATA",
+     "who": "Official CB calendars (Fed, ECB, BoE, BoJ)",
+     "date": "2026-12-21"
+    }
+   }
+  },
+  {
+   "agent": "central-banks",
+   "section": 4,
+   "kind": "desk_view",
+   "kicker": "Central banks · Fed week to 23 Dec core PCE",
+   "title": "Fed's January hike is 84% priced; BoE and BoJ price theirs next",
+   "paragraphs": [
+    "The Fed's next move is priced as a hike with 84% probability and none for a cut on the fed funds futures chain [c1], and Kalshi, a tier-C signal, shows 83% [c7]. The driver is inflation: a core PCE nowcast near 3.3% feeds a Taylor v3 target of 5.58% against a 4.125% midpoint, a 17 bp step [c2], and Bowman calls inflation 'more persistent than I expected' [c17]. The Fed is not the only bank still moving, however. The BoE held 5-4 with four votes for a hike [c15] and OIS implies a 59-65% chance of a February hike [c9][c10]; the ECB hiked on 17 Dec [c13]; the BoJ raised to 1.5% [c11]. What sets the Fed apart is that it has the closest next move and a second leg: March adds a further 80% [c25].",
+    {
+     "h": "Where pricing is least complete"
+    },
+    "ECB: no tier-A or tier-B pricing is available today, and the ECB itself is meeting-by-meeting and not pre-committing [c13]; a tier-C Polymarket signal leans to hold in February and splits on March [c14]. BoJ: the strip prices no January move but +18 bp over the March-June window [c12]. Fed at 12 months: futures at 4.68% sit 21 bp below the desk forecast (4.89%) and 39 bp below the rule-anchored path (5.07%) [c3], and the futures need core PCE at 2.64% for the rule to agree [c4]. With only 16% hold left for January [c1], a soft core PCE has more room to reprice than a hot one, which would land on March."
+   ],
+   "hot": [
+    "Wed 23 Dec, 14:30 CET: core PCE m/m, consensus 0.2% vs 0.3% prior (single calendar); Atlanta Taylor utility refreshes the same day [c22][c23]",
+    "Ueda speaks 24 Dec 02:05 CET and Tokyo core CPI follows on 25 Dec, before the 22 Jan BoJ meeting [c22][c12]",
+    "Bowman will weigh the December jobs and inflation reports before 27 Jan; the BoE calls a February hike possible [c17][c15]"
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi (CME FedWatch method on ZQ futures)",
+     "date": "2026-12-21"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "Kalshi public API (tier C, labelled signal)",
+     "date": "2026-12-21"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, models/taylor/latest.json",
+     "date": "2026-12-21"
+    },
+    "c17": {
+     "tag": "VIEW",
+     "who": "Michelle Bowman (Fed)",
+     "date": "2026-12-16"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Bank of England Monetary Policy Summary and Minutes, Dec 2026",
+     "date": "2026-12-17"
+    },
+    "c9": {
+     "tag": "DATA",
+     "who": "Bank of England OIS curve (Bloomberg-based, BoE calculations)",
+     "date": "2026-12-17"
+    },
+    "c10": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on c9",
+     "date": "2026-12-21"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "ECB press release (monetary policy decisions); cb_meetings",
+     "date": "2026-12-17"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "Bank of Japan statement 18 Dec; JPX 3M TONA futures settle 21 Dec",
+     "date": "2026-12-21"
+    },
+    "c25": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, latest.json futures.meetings",
+     "date": "2026-12-21"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "Polymarket gamma API (tier C, labelled signal)",
+     "date": "2026-12-21"
+    },
+    "c12": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on c11",
+     "date": "2026-12-21"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, latest.json futures.meetings and forward_latest.json horizons; 12-m",
+     "date": "2026-12-21"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi, reverse_latest.json (backward, futures)",
+     "date": "2026-12-21"
+    },
+    "c22": {
+     "tag": "DATA",
+     "who": "ForexFactory feed (single source)",
+     "date": "2026-12-21"
+    },
+    "c23": {
+     "tag": "DATA",
+     "who": "Atlanta Fed Taylor Rule Utility (taylor-rule-data.xlsx)",
+     "date": "2026-12-10"
+    }
+   }
+  },
+  {
+   "agent": "calendar",
+   "section": 5,
+   "kind": "desk_view",
+   "kicker": "Calendar · 21 Dec to 4 Jan",
+   "title": "Core PCE is the only print that can move January FOMC pricing",
+   "paragraphs": [
+    "Holiday liquidity makes two weeks of data count double, and only one release can move the January FOMC path: Wednesday's November core PCE. Consensus is 0.2% m/m against 0.3% prior [c1], after 3.26% y/y last time [c6]. With core CPI at 2.9% y/y [c11] and unemployment at 4.0% [c12], the bar for a downside surprise is high, so the reaction is asymmetric: an in-line or firmer print confirms what is priced and moves little, while a 0.1% m/m would force the front end to take out hike risk in thin year-end trading.",
+    "Final Q3 GDP is the weaker lever. Consensus equals the prior 4.3% [c2], matching the last official estimate [c10], so only a revision of several tenths carries information; the price index (1.9%) [c13] matters mainly for the PCE read-across.",
+    {
+     "h": "Japan, UK and the minutes"
+    },
+    "Tokyo core CPI is expected at 3.2% against 2.9% [c4], above national all-items inflation of 2.57% [c7]. A print at or above consensus, a few days after the BoJ meeting and with Ueda speaking on 24 Dec [c14], would feed the case for the 22 Jan decision [c14]. UK Q3 GDP on 22 Dec [c5] follows flat monthly output in October [c8]: a downward revision would soften the gilt reaction to the BoE hold. The FOMC minutes of the 9 Dec meeting, due about 30 Dec [c9], are dated but show how wide the hiking debate is. No decision falls inside the window; the next are listed below [c14]."
+   ],
+   "hot": [
+    "Core PCE, Wed 23 Dec 14:30 CET: consensus 0.2% m/m vs 0.3% prior [c1]; downside surprise carries the larger repricing.",
+    "Tokyo core CPI, Fri 25 Dec: 3.2% expected vs 2.9% [c4]; BoJ January hike case runs through it.",
+    "Only one calendar source is available: consensus is unconfirmed [c1]."
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar (tier B, single consensus source)",
+     "date": "2026-12-23"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "BEA via snapshot",
+     "date": "2026-10-01"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "BLS",
+     "date": "2026-11-01"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "BLS",
+     "date": "2026-11-01"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar",
+     "date": "2026-12-23"
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "BEA T10101",
+     "date": "2026-07-01"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar",
+     "date": "2026-12-23"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "ForexFactory calendar",
+     "date": "2026-12-25"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "e-Stat",
+     "date": "2026-11-01"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "Official CB calendars via snapshot cb_meetings; FF for Ueda",
+     "date": "2026-12-21"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "ONS release calendar",
+     "date": "2026-12-22"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "ONS",
+     "date": "2026-10-01"
+    },
+    "c9": {
+     "tag": "DATA",
+     "who": "federalreserve.gov/monetarypolicy/fomccalendars.htm (desk calculation)",
+     "date": "2026-12-21"
+    }
+   }
+  },
+  {
+   "agent": "growth-cycle",
+   "section": 2,
+   "kind": "desk_view",
+   "kicker": "Cycle and inflation | week to 21 Dec",
+   "title": "US slowdown with sticky inflation, not overheating: growth is the swing variable",
+   "paragraphs": [
+    "Demand momentum in the US is fading faster than inflation. GDPNow tracks Q4 at 1.5% [c1] after 4.3% in Q3 [c2], November payrolls fell 6k [c3] and the flash composite PMI slid to 51.3, the slowest since March [c13]. Core PCE meanwhile ran 3.26% y/y in October [c5] and core CPI rose to 2.9% [c6]. That is a slowdown with sticky prices [c31], not the overheating the nominal prints suggest.",
+    "The unemployment rate fell to 4.0% [c4], but with payrolls flat this reads as weak labour supply rather than excess demand. The desk Chronos path has core PCE at 3.36% in November and 3.32% in December, easing to 3.15% by late 2027 [c11], with unemployment near 4.0% [c12]. Wells Fargo calls the 3.3-3.4% print the peak [c27]; Cleveland still has December core PCE at 0.28% m/m [c7], so the run-rate is not yet falling.",
+    {
+     "h": "Other zones"
+    },
+    "The slowdown is broader. Euro-area composite PMI fell to 51.3 [c14] while core HICP eased to 2.4% [c18]; Amundi calls the ECB's 25 bp hike to 2.75% dovish, with activity expanding at a cooling pace [c29]. The UK is close to stagnation: composite PMI 50.5 [c15], October GDP flat [c21], core CPI stuck at 2.8% [c19]. Japan is the outlier, with composite PMI at 53.0 [c16] and CPI up to 2.57% [c20].",
+    "Wednesday is the test: a 0.2% core PCE (consensus [c25]) keeps the peak thesis; 0.3% revives re-acceleration [c33]. Apollo's Slok says rates may stay higher for longer, but maybe not higher from here [c28]."
+   ],
+   "hot": [
+    "GDPNow 1.5% for Q4 against 4.3% in Q3: next update 23 Dec after the GDP final [c1]",
+    "Core PCE sits on a 0.2/0.3% knife edge on 23 Dec: consensus 0.2% [c25]",
+    "Flash PMIs fell in US, euro area and UK in December while Japan rose [c13][c14][c15][c16]"
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "Atlanta Fed GDPNow page (atlantafed.org/cqer/research/gdpnow), opened 21 Dec; FRED GDPNOW ",
+     "date": "2026-12-17"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "BEA T10101 via snapshot; reference quarter Q3 2026",
+     "date": "2026-09-30"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "BLS, computed in snapshot; reference month Nov 2026",
+     "date": "2026-11-01"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "Trading Economics (tier B, single source; S&P Global release page not reachable)",
+     "date": "2026-12-16"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "BEA, computed in snapshot; reference month Oct 2026",
+     "date": "2026-10-01"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "BLS, computed in snapshot",
+     "date": "2026-11-01"
+    },
+    "c31": {
+     "tag": "SYNTH",
+     "who": "Macro Desk",
+     "date": ""
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "BLS LNS14000000",
+     "date": "2026-11-01"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi (models/taylor/forward_latest.json, Chronos)",
+     "date": "2026-12-21"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "Desk model, L. Carusi (models/taylor/forward_latest.json, Chronos)",
+     "date": "2026-12-21"
+    },
+    "c27": {
+     "tag": "VIEW",
+     "who": "Wells Fargo Economics (Economics Week Ahead)",
+     "date": "2026-12-18"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "Cleveland Fed Inflation Nowcasting, snapshot 21 Dec",
+     "date": "2026-12-21"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "Trading Economics (tier B, single source; S&P Global release page not reachable)",
+     "date": "2026-12-16"
+    },
+    "c18": {
+     "tag": "DATA",
+     "who": "Eurostat prc_hicp_minr",
+     "date": "2026-11-01"
+    },
+    "c29": {
+     "tag": "VIEW",
+     "who": "Amundi Investment Institute, Monica Defend (Weekly Market Directions)",
+     "date": "2026-12-21"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Trading Economics (tier B, single source; S&P Global release page not reachable)",
+     "date": "2026-12-16"
+    },
+    "c21": {
+     "tag": "DATA",
+     "who": "ONS, computed in snapshot",
+     "date": "2026-10-01"
+    },
+    "c19": {
+     "tag": "DATA",
+     "who": "ONS DKO8, D7G7, D7NN",
+     "date": "2026-11-01"
+    },
+    "c16": {
+     "tag": "DATA",
+     "who": "Trading Economics (tier B, single source; S&P Global release page not reachable)",
+     "date": "2026-12-16"
+    },
+    "c20": {
+     "tag": "DATA",
+     "who": "e-Stat, computed in snapshot",
+     "date": "2026-11-01"
+    },
+    "c25": {
+     "tag": "DATA",
+     "who": "ForexFactory (tier B, single calendar; second calendar down)",
+     "date": "2026-12-23"
+    },
+    "c33": {
+     "tag": "SYNTH",
+     "who": "Macro Desk",
+     "date": ""
+    },
+    "c28": {
+     "tag": "VIEW",
+     "who": "Apollo Global Management, T. Slok (Viewpoint 2027, The Allocation)",
+     "date": "2026-12-16"
+    }
+   }
+  },
+  {
+   "agent": "bonds",
+   "section": 7,
+   "kind": "desk_view",
+   "kicker": "Rates · week to 18 Dec",
+   "title": "The 2Y is pinned by the hike; the 10Y is a term-premium trade",
+   "paragraphs": [
+    "Treasuries gave back the post-FOMC rally in the second half of the week. Between 11 and 18 Dec the 2Y rose 7 bp to 4.81%, the 10Y 10 bp to 4.98% and the 30Y 11 bp to 5.37% [c1][c2][c3], steepening 2s10s by 3 bp to 17 bp [c4]. It was a real-rate move: 10Y TIPS yields gained 7 bp to 2.86%, against 4 bp for breakevens at 2.13% (to 17 Dec) [c5][c6]. The 10Y added 15 bp in the two sessions of 16-17 Dec [c7].",
+    {
+     "h": "Why the back end did the work"
+    },
+    "DKW locates the difference. At 2Y the front-end market measure (futures vs GSW) is only 11 bp, DKW-R 23 bp [c8][c27]. At 10Y the model puts term premium at 87 bp of a 4.99% fitted yield, and 119 bp at 5y5y [c9][c10]. In the 4-11 Dec rally, 9.1 of the 11.7 bp fall in the 10Y was term premium and 2.6 bp the expected path [c11], so the rebound since is more likely mostly premium rebuilt (SYNTH; the model ends 11 Dec). Kim-Wright at 154 bp [c12] and ACM at 63 bp [c13] bracket the level: the direction is better evidenced than the size.",
+    {
+     "h": "Elsewhere"
+    },
+    "Gilts rallied into the decision (5Y -13 bp, 10-17 Dec) and gave back 6 bp on the 5-4 hold at 4% [c14][c15], leaving Gilt-UST at +1 bp, a 1Y z of -2.6 [c16]. The JGB 10Y gained 15 bp to 2.73% around the BoJ hike [c17], and the Bund 10Y closed at 3.28% on 21 Dec, +3 bp [c18]."
+   ],
+   "hot": [
+    "10Y positioning is lopsided: asset managers net long at a 3Y z of +2.3, leveraged funds net short at -1.7; 30Y longs sit at a 3Y z of -2.7 [c20][c21]",
+    "MOVE at 87 implies 5.5 bp/day against 6.0 realised on the 10Y, a ratio of 0.91: options are cheap cover into thin year-end liquidity [c22]",
+    "UST-Bund 10Y at 178 bp, 1Y z +2.35, is one of the widest dislocations on the board [c19]; supply is not the cause, 10Y and 30Y reopenings drew 2.64 and 2.57 cover [c23], ahead of the $13bn 20Y on 22 Dec [c24]"
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "FMP treasury-rates (tier B), matches FRED DGS on 17 Dec; weekly change computed from data/",
+     "date": "2026-12-18"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "FMP treasury-rates (tier B), matches FRED DGS on 17 Dec; weekly change computed from data/",
+     "date": "2026-12-18"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "FMP treasury-rates (tier B), matches FRED DGS on 17 Dec; weekly change computed from data/",
+     "date": "2026-12-18"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "Desk calc from FMP 2Y and 10Y closes",
+     "date": "2026-12-18"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "FRED DFII10",
+     "date": "2026-12-17"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "FRED T10YIE",
+     "date": "2026-12-17"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "FRED DGS10",
+     "date": "2026-12-17"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "Desk model (front-end, futures vs GSW), L. Carusi; GSW as of 11 Dec, futures as of 21 Dec",
+     "date": "2026-12-11"
+    },
+    "c27": {
+     "tag": "DATA",
+     "who": "Desk model (DKW replica), L. Carusi",
+     "date": "2026-12-11"
+    },
+    "c9": {
+     "tag": "DATA",
+     "who": "Desk model (DKW replica), L. Carusi",
+     "date": "2026-12-11"
+    },
+    "c10": {
+     "tag": "DATA",
+     "who": "Desk model (DKW replica), L. Carusi",
+     "date": "2026-12-11"
+    },
+    "c11": {
+     "tag": "DATA",
+     "who": "Desk model (DKW replica), L. Carusi",
+     "date": "2026-12-11"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "Federal Reserve Board Kim-Wright",
+     "date": "2026-12-11"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "NY Fed ACM",
+     "date": "2026-11-30"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "Bank of England monetary policy summary, https://www.bankofengland.co.uk/monetary-policy-s",
+     "date": "2026-12-17"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Bank of England yield curve database; collector chg_1w",
+     "date": "2026-12-17"
+    },
+    "c16": {
+     "tag": "DATA",
+     "who": "BoE and FRED; collector",
+     "date": "2026-12-17"
+    },
+    "c17": {
+     "tag": "DATA",
+     "who": "MOF Japan; BoJ December MPM release 18 Dec; BoJ statement https://www.boj.or.jp/en/mopo/mp",
+     "date": "2026-12-18"
+    },
+    "c18": {
+     "tag": "DATA",
+     "who": "Bundesbank daily curve",
+     "date": "2026-12-21"
+    },
+    "c20": {
+     "tag": "DATA",
+     "who": "CFTC Traders in Financial Futures (report date 16 Dec)",
+     "date": "2026-12-16"
+    },
+    "c21": {
+     "tag": "DATA",
+     "who": "CFTC Traders in Financial Futures (report date 16 Dec)",
+     "date": "2026-12-16"
+    },
+    "c22": {
+     "tag": "DATA",
+     "who": "Yahoo ^MOVE (tier B, single source); realised vol from FRED DGS10; ratio desk calc",
+     "date": "2026-12-21"
+    },
+    "c19": {
+     "tag": "DATA",
+     "who": "FRED and Bundesbank; collector",
+     "date": "2026-12-17"
+    },
+    "c23": {
+     "tag": "DATA",
+     "who": "US Treasury / TreasuryDirect auction service",
+     "date": "2026-12-10"
+    },
+    "c24": {
+     "tag": "DATA",
+     "who": "US Treasury / TreasuryDirect auction service",
+     "date": "2026-12-22"
+    }
+   }
+  },
+  {
+   "agent": "currencies",
+   "section": 9,
+   "kind": "desk_view",
+   "kicker": "G10 FX · week to 21 Dec",
+   "title": "The euro is a rate-differential trade, the yen is not, and Tokyo knows it",
+   "paragraphs": [
+    "EUR/USD sits at 1.0699, in the bottom 3% of its 52-week range [c1], and the dollar index at 106.2 is at 95% of its annual range [c7]. For the euro this is differential-driven: the US-Germany 2Y spread is 184 bp, a 52-week high and 2.5 sigma above its one-year mean [c3], and a three-month regression on it leaves spot only 0.9 sigma below fair value [c5]. The link is loosening at the margin, though: the DXY correlation with US 2Y changes has weakened to 0.22, within sampling error, and is zero with equities [c16], so this is not a risk-hedge bid.",
+    {
+     "h": "Yen: not the differential"
+    },
+    "USD/JPY at 161.64 [c2] is 1.5 sigma above its own model [c6]. The US-Japan 2Y gap is unchanged on the month [c4] while the pair gained 2% [c2], and the BoJ's hike to 1.50% [c14] bought no lasting relief. With 295 bp of carry the pair is hard to fade, which is why MOF is talking: Mimura called the market reaction excessive and Katayama said Tokyo would not hesitate to act [c9]. ING sees a push to 164/165 early next year as possible, which could prompt renewed joint US-Japan intervention [c10]: 1.5-2.1% away [c13], or 1.2-1.7 monthly sigma on 4.2% realised vol [c15]. Desk read: the first test is the 2026 high of 163.87 [c13].",
+    {
+     "h": "Positioning"
+    },
+    "Leveraged funds are 2.3 sigma short EUR [c8]; MUFG says a year-end unwind of these shorts could help support the euro [c11], while ING caps EUR/USD near 1.08 [c10]."
+   ],
+   "hot": [
+    "Core PCE on 23 Dec decides whether the hawkish-Fed leg of the dollar extends; the street expects 0.2% m/m, a downside miss would hit USD/JPY hardest [c17]",
+    "USD/JPY 163.87 to 165: where intervention risk becomes a price, with Ueda on 24 Dec and Tokyo core CPI on 25 Dec as the yen catalysts [c13][c17]",
+    "EUR short squeeze risk in thin year-end liquidity: positioning z of -2.3 against a rate backdrop that still favours USD [c8][c11]"
+   ],
+   "refs": {
+    "c1": {
+     "tag": "DATA",
+     "who": "Twelve Data (FMP EURUSD 1.0697 cross-check; Fed H.10 1.0790 as of 11 Dec; ECB reference ra",
+     "date": "2026-12-21"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "Computed from Twelve Data FX with ICE weights; Yahoo Finance cross-check (unofficial)",
+     "date": "2026-12-21"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "FRED DGS2 less Bundesbank 2Y; US leg as of 17 Dec, last common date",
+     "date": "2026-12-17"
+    },
+    "c5": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on eurusd, us_2y, de_2y histories",
+     "date": "2026-12-17"
+    },
+    "c16": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on dxy_yf, us_2y, spx_close histories",
+     "date": "2026-12-18"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "Twelve Data (FMP USDJPY 161.652 cross-check)",
+     "date": "2026-12-21"
+    },
+    "c6": {
+     "tag": "SYNTH",
+     "who": "Desk calculation on usdjpy, us_2y, jp_2y histories",
+     "date": "2026-12-17"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "FRED DGS2 less MOF Japan JGB 2Y; US leg as of 17 Dec",
+     "date": "2026-12-17"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "Bank of Japan, Statement on Monetary Policy / guideline change 18 Dec 2026, https://www.bo",
+     "date": "2026-12-18"
+    },
+    "c9": {
+     "tag": "VIEW",
+     "who": "MUFG Research (Lee Hardman), FX Daily Snapshot",
+     "date": "2026-12-14"
+    },
+    "c10": {
+     "tag": "VIEW",
+     "who": "ING THINK (Chris Turner, Frantisek Taborsky, Francesco Pesole), FX Daily",
+     "date": "2026-12-18"
+    },
+    "c13": {
+     "tag": "DATA",
+     "who": "Twelve Data daily history; distances computed by the desk",
+     "date": "2026-07-23"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "Desk calculation on Twelve Data histories",
+     "date": "2026-12-21"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "CFTC Traders in Financial Futures, report date 16 Dec",
+     "date": "2026-12-16"
+    },
+    "c11": {
+     "tag": "VIEW",
+     "who": "MUFG Research (Derek Halpenny, Abdul-Ahad Lockhart), FX Daily Snapshot",
+     "date": "2026-12-21"
+    },
+    "c17": {
+     "tag": "DATA",
+     "who": "ForexFactory (faireconomy feed), tier B, single source; consensus is not a release",
+     "date": "2026-12-21"
+    }
+   }
+  },
+  {
+   "agent": "commodities",
+   "section": 10,
+   "kind": "desk_view",
+   "kicker": "Commodities | week to 21 Dec",
+   "title": "Gold trades the Fed channel, Brent a Gulf supply rebound that breakevens only partly price",
+   "paragraphs": [
+    "Gold slipped 1.3% on the week to 3,618-3,639 across three vendors [c4] while the 10Y real yield rose 6 bp [c5] and the dollar index gained 0.25% to 106.2, near the top of its 52-week range [c7]. The metal sits at 4.6% of its 52-week range, 2.4% above the 20 Nov low, and about 15% under its 200-day average [c6]. That is the real-yield and dollar channel working in the usual direction, not a safe-haven bid.",
+    "The sell-off is not a forced liquidation. Managed-money gold length is 106,910 contracts at a z-score of -0.71 [c8], and ETF holdings fell only 21 t in November [c9]. Amundi reads the correction as driven by short-term macro factors, namely higher Fed rate expectations and a firmer dollar [c10], which matches the tape. Gold is therefore capped by rates, not by a collapse in demand.",
+    {
+     "h": "Oil"
+    },
+    "Brent futures rose 3.9% on the week to 88.11 [c1], while the 5Y breakeven added 4 bp [c3]: the pass-through into inflation compensation is small. Dated Brent fell 17.8% to 83.33 to 15 Dec [c2] and futures remain below their 50-day average of 98.1 [c22]. EIA's STEO sees stocks building as Middle East output recovers, with Brent at US$85/b in 2027 [c19]. Scotiabank flags the Iran front as the upside risk [c11].",
+    "Desk reading: breakevens are not yet a binding constraint for the Fed from oil, but a Gulf flare-up would be the route by which energy re-enters the January debate [c25]."
+   ],
+   "hot": [
+    "Gulf headline risk with OVX still at 37.9 [c17]",
+    "TTF down 21% in a month to 66.4 with EU storage at 55.9% [c18]",
+    "Copper/gold ratio up 6% on the week, copper +4.7% [c20]"
+   ],
+   "refs": {
+    "c4": {
+     "tag": "DATA",
+     "who": "Twelve Data XAU/USD; FMP; Yahoo",
+     "date": "2026-12-21"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "FRED DFII10; derived gold_vs_real_yield_1w",
+     "date": "2026-12-17"
+    },
+    "c7": {
+     "tag": "DATA",
+     "who": "Twelve Data FX, desk calculation",
+     "date": "2026-12-21"
+    },
+    "c6": {
+     "tag": "DATA",
+     "who": "Twelve Data XAU/USD, collector range position, low and MA200",
+     "date": "2026-12-21"
+    },
+    "c8": {
+     "tag": "DATA",
+     "who": "CFTC Disaggregated COT, report date 16 Dec",
+     "date": "2026-12-16"
+    },
+    "c9": {
+     "tag": "DATA",
+     "who": "World Gold Council, Gold ETF Flows November 2026 (rel. 8 Dec), https://www.gold.org/goldhu",
+     "date": "2026-12-08"
+    },
+    "c10": {
+     "tag": "VIEW",
+     "who": "Amundi Investment Institute (Monica Defend, Vincent Mortier), Cross Asset Investment Strat",
+     "date": "2026-12-21"
+    },
+    "c1": {
+     "tag": "DATA",
+     "who": "Yahoo Finance BZ=F; FMP BZUSD",
+     "date": "2026-12-21"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "FRED T5YIE; derived oil_vs_breakeven_1w",
+     "date": "2026-12-18"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "FRED DCOILBRENTEU (EIA)",
+     "date": "2026-12-15"
+    },
+    "c22": {
+     "tag": "DATA",
+     "who": "Yahoo Finance BZ=F, collector MAs",
+     "date": "2026-12-21"
+    },
+    "c19": {
+     "tag": "DATA",
+     "who": "EIA STEO released 8 Dec (forecast completed 3 Dec), https://www.eia.gov/outlooks/steo/",
+     "date": "2026-12-08"
+    },
+    "c11": {
+     "tag": "VIEW",
+     "who": "Scotiabank Economics (Derek Holt)",
+     "date": "2026-12-17"
+    },
+    "c25": {
+     "tag": "SYNTH",
+     "who": "Macro Desk",
+     "date": ""
+    },
+    "c17": {
+     "tag": "DATA",
+     "who": "Cboe",
+     "date": "2026-12-18"
+    },
+    "c18": {
+     "tag": "DATA",
+     "who": "Yahoo Finance TTF=F; GIE AGSI+ (storage as of 18 Dec)",
+     "date": "2026-12-21"
+    },
+    "c20": {
+     "tag": "DATA",
+     "who": "Yahoo Finance HG=F; Twelve Data (ratio, desk calculation)",
+     "date": "2026-12-21"
+    }
+   }
+  },
+  {
+   "agent": "analysts-risks",
+   "section": 6,
+   "kind": "desk_view",
+   "kicker": "Cross-asset and street views - week to 21 Dec",
+   "title": "Duration camps split at 4.99%: UBS says the 10Y has likely peaked, ING says not yet",
+   "paragraphs": [
+    "UBS CIO argues the 10Y has likely peaked and will settle in a 4.5-5% range [c7], and Wells Fargo's call that core PCE tops out at 3.3-3.4% supplies the macro anchor [c8]; ING says it has not, expecting 5-5.25% in Q1 with breakevens near 2.1% offering mainly upside [c6]. Spot at 4.99%, 6 bp higher on the week [c5], sits between the two ranges, so Wednesday's core PCE print decides which camp is early.",
+    {
+     "h": "Equity vol does not price that debate"
+    },
+    "US equity risk was re-bid into the holiday: the S&P 500 gained 3.3% on the week to 18 Dec [c4] and the VIX fell 25% to 17.4 [c1], while HY OAS tightened 15 bp to 3.65% [c14]. That is a growth-and-liquidity rally, not a duration rally, with the 10Y real yield still at 2.86% [c18].",
+    {
+     "h": "What is underpriced"
+    },
+    "Convexity. MOVE at 86.9 sits below its 50-day average of 96.0 [c3] and is 5.0 times the VIX [c19]; VVIX at 87.6 is at the 10th percentile of its 52-week range [c2], while SKEW rose 6.4 points to 147.4 [c3]: tails are bid as headline vol is offered. Apollo's ECB-2011 policy-error analogy [c9] is not in these levels (SYNTH), and thin year-end liquidity would amplify any surprise."
+   ],
+   "hot": [
+    "VIX 17.4 and VVIX 87.6 near 52-week lows while SKEW climbs to 147.4: cheap convexity into Wednesday [c1][c2][c3]",
+    "MOVE 86.9 versus a 50-day average of 96.0: rate-vol cover is cheaper than a month ago [c3]",
+    "Nikkei +4.7% on the week to 61,439 with USD/JPY at 161.65: yen weakness near the 160s keeps intervention risk live (SYNTH) [c12][c15]"
+   ],
+   "refs": {
+    "c7": {
+     "tag": "VIEW",
+     "who": "UBS Chief Investment Office, CIO Daily Update",
+     "date": "2026-12-17"
+    },
+    "c8": {
+     "tag": "VIEW",
+     "who": "Wells Fargo Economics, Economics Week Ahead",
+     "date": "2026-12-18"
+    },
+    "c6": {
+     "tag": "VIEW",
+     "who": "ING THINK (Padhraic Garvey), Rates Spark: Ending on a high",
+     "date": "2026-12-17"
+    },
+    "c5": {
+     "tag": "DATA",
+     "who": "FRED DGS10; FMP 18 Dec 4.98%",
+     "date": "2026-12-17"
+    },
+    "c4": {
+     "tag": "DATA",
+     "who": "FRED SP500",
+     "date": "2026-12-18"
+    },
+    "c1": {
+     "tag": "DATA",
+     "who": "Cboe",
+     "date": "2026-12-18"
+    },
+    "c14": {
+     "tag": "DATA",
+     "who": "FRED ICE BofA",
+     "date": "2026-12-18"
+    },
+    "c18": {
+     "tag": "DATA",
+     "who": "FRED DFII10 / T10YIE (BEI 18 Dec)",
+     "date": "2026-12-17"
+    },
+    "c3": {
+     "tag": "DATA",
+     "who": "Yahoo Finance (MOVE, tier B single source); Cboe (SKEW)",
+     "date": "2026-12-21"
+    },
+    "c19": {
+     "tag": "DATA",
+     "who": "Desk calculation from move and vix",
+     "date": "2026-12-21"
+    },
+    "c2": {
+     "tag": "DATA",
+     "who": "Cboe",
+     "date": "2026-12-18"
+    },
+    "c9": {
+     "tag": "VIEW",
+     "who": "Apollo Academy (Torsten Slok), Viewpoint 2027 macro outlook",
+     "date": "2026-12-16"
+    },
+    "c12": {
+     "tag": "DATA",
+     "who": "FRED NIKKEI225; FMP same level",
+     "date": "2026-12-21"
+    },
+    "c15": {
+     "tag": "DATA",
+     "who": "FMP (Twelve Data per brief 161.6)",
+     "date": "2026-12-21"
+    }
+   }
+  }
+ ],
+ "policy": {
+  "range": {
+   "lower": 4.0,
+   "upper": 4.25,
+   "midpoint": 4.125,
+   "as_of": "2026-12-21",
+   "source": "Federal Reserve (FRED DFEDTARL/DFEDTARU)"
+  },
+  "taylor": {
+   "meeting": "2027-01-27",
+   "rate_pct": 4.2994,
+   "signal_bp": 17.44,
+   "macro_rate_pct": 5.5791,
+   "data_as_of": "2026-12-21",
+   "rule": "Backward raw (Taylor rule v3)",
+   "inputs": {
+    "rstar_pct": 1.4,
+    "now_pct": 3.3179,
+    "now_month": "Dec 2026 (nowcast)",
+    "cpi1y_pct": 3.3146,
+    "cpi1y_month": "Dec 2026",
+    "sahm_pp": 0.0,
+    "unemployment_last_pct": 3.948,
+    "unemployment_month": "2026-12",
+    "unemployment_nowcast": true,
+    "unemployment_last_released": "2026-11"
+   },
+   "weights": {
+    "rho": 0.8801,
+    "k_now": 0.3785,
+    "k_cpi": 0.2756,
+    "k_sahm": -1.2993,
+    "data_through": "2026-12-13"
+   },
+   "accuracy": {
+    "rule_12m_bp": 52.7,
+    "market_12m_bp_2023": 52.8,
+    "desk_12m_bp_2023": 26.7
+   },
+   "futures_weights": {
+    "3m": 0.9,
+    "6m": 0.65,
+    "12m": 0.42
+   },
+   "history": {
+    "midpoint": [
+     {
+      "month": "2025-12",
+      "value": 3.625
+     },
+     {
+      "month": "2026-01",
+      "value": 3.625
+     },
+     {
+      "month": "2026-02",
+      "value": 3.625
+     },
+     {
+      "month": "2026-03",
+      "value": 3.625
+     },
+     {
+      "month": "2026-04",
+      "value": 3.625
+     },
+     {
+      "month": "2026-05",
+      "value": 3.625
+     },
+     {
+      "month": "2026-06",
+      "value": 3.625
+     },
+     {
+      "month": "2026-07",
+      "value": 3.625
+     },
+     {
+      "month": "2026-08",
+      "value": 3.625
+     },
+     {
+      "month": "2026-09",
+      "value": 3.875
+     },
+     {
+      "month": "2026-10",
+      "value": 3.875
+     },
+     {
+      "month": "2026-11",
+      "value": 3.875
+     },
+     {
+      "month": "2026-12",
+      "value": 4.125
+     }
+    ],
+    "rule_istar": [
+     {
+      "date": "2025-01-29",
+      "value": 3.4275
+     },
+     {
+      "date": "2025-03-19",
+      "value": 3.4054
+     },
+     {
+      "date": "2025-05-07",
+      "value": 3.9241
+     },
+     {
+      "date": "2025-06-18",
+      "value": 3.6448
+     },
+     {
+      "date": "2025-07-30",
+      "value": 4.1199
+     },
+     {
+      "date": "2025-09-17",
+      "value": 4.351
+     },
+     {
+      "date": "2025-10-29",
+      "value": 4.0257
+     },
+     {
+      "date": "2025-12-10",
+      "value": 4.0702
+     },
+     {
+      "date": "2026-01-28",
+      "value": 3.7935
+     },
+     {
+      "date": "2026-03-18",
+      "value": 4.1315
+     },
+     {
+      "date": "2026-04-29",
+      "value": 4.921
+     },
+     {
+      "date": "2026-06-17",
+      "value": 5.0622
+     },
+     {
+      "date": "2026-07-29",
+      "value": 5.0854
+     },
+     {
+      "date": "2026-09-16",
+      "value": 5.3325
+     },
+     {
+      "date": "2026-10-28",
+      "value": 4.9947
+     },
+     {
+      "date": "2026-12-21",
+      "value": 5.5791
+     }
+    ],
+    "now": [
+     {
+      "month": "2026-01",
+      "value": 2.9516
+     },
+     {
+      "month": "2026-02",
+      "value": 2.8339
+     },
+     {
+      "month": "2026-03",
+      "value": 3.1043
+     },
+     {
+      "month": "2026-04",
+      "value": 3.3131
+     },
+     {
+      "month": "2026-05",
+      "value": 3.2966
+     },
+     {
+      "month": "2026-06",
+      "value": 3.3335
+     },
+     {
+      "month": "2026-07",
+      "value": 3.2888
+     },
+     {
+      "month": "2026-08",
+      "value": 3.3955
+     },
+     {
+      "month": "2026-09",
+      "value": 3.0523
+     },
+     {
+      "month": "2026-10",
+      "value": 3.2134
+     },
+     {
+      "month": "2026-11",
+      "value": 3.359
+     },
+     {
+      "month": "2026-12",
+      "value": 3.3179
+     }
+    ],
+    "cpi1y": [
+     {
+      "month": "2025-12",
+      "value": 3.1929
+     },
+     {
+      "month": "2026-01",
+      "value": 2.5864
+     },
+     {
+      "month": "2026-02",
+      "value": 2.5857
+     },
+     {
+      "month": "2026-03",
+      "value": 2.2953
+     },
+     {
+      "month": "2026-04",
+      "value": 3.2764
+     },
+     {
+      "month": "2026-05",
+      "value": 3.5353
+     },
+     {
+      "month": "2026-06",
+      "value": 3.0389
+     },
+     {
+      "month": "2026-07",
+      "value": 2.386
+     },
+     {
+      "month": "2026-08",
+      "value": 2.3988
+     },
+     {
+      "month": "2026-09",
+      "value": 2.6599
+     },
+     {
+      "month": "2026-10",
+      "value": 2.9801
+     },
+     {
+      "month": "2026-11",
+      "value": 3.0441
+     },
+     {
+      "month": "2026-12",
+      "value": 3.3146
+     }
+    ],
+    "unemployment": [
+     {
+      "month": "2025-10",
+      "value": 4.45,
+      "nowcast": false
+     },
+     {
+      "month": "2025-11",
+      "value": 4.5,
+      "nowcast": false
+     },
+     {
+      "month": "2025-12",
+      "value": 4.4,
+      "nowcast": false
+     },
+     {
+      "month": "2026-01",
+      "value": 4.3,
+      "nowcast": false
+     },
+     {
+      "month": "2026-02",
+      "value": 4.4,
+      "nowcast": false
+     },
+     {
+      "month": "2026-03",
+      "value": 4.3,
+      "nowcast": false
+     },
+     {
+      "month": "2026-04",
+      "value": 4.3,
+      "nowcast": false
+     },
+     {
+      "month": "2026-05",
+      "value": 4.3,
+      "nowcast": false
+     },
+     {
+      "month": "2026-06",
+      "value": 4.2,
+      "nowcast": false
+     },
+     {
+      "month": "2026-07",
+      "value": 4.1,
+      "nowcast": false
+     },
+     {
+      "month": "2026-08",
+      "value": 4.1,
+      "nowcast": false
+     },
+     {
+      "month": "2026-09",
+      "value": 4.2,
+      "nowcast": false
+     },
+     {
+      "month": "2026-10",
+      "value": 4.1,
+      "nowcast": false
+     },
+     {
+      "month": "2026-11",
+      "value": 4.0,
+      "nowcast": false
+     },
+     {
+      "month": "2026-12",
+      "value": 3.948,
+      "nowcast": true
+     }
+    ]
+   }
+  },
+  "futures": {
+   "as_of": "2026-12-21",
+   "effr": 4.14,
+   "method": "CME FedWatch chain on 30-day fed funds futures (only source of probabilities)",
+   "meetings": [
+    {
+     "meeting": "2027-01-27",
+     "expected_move_bp": 21.0,
+     "midpoint_after_pct": 4.335,
+     "p_cut": 0.0,
+     "p_hold": 0.16,
+     "p_hike": 0.84,
+     "rule_anchored_pct": 4.335,
+     "desk_pct": 4.335,
+     "w_futures": 1.0,
+     "dots_pct": 4.137
+    },
+    {
+     "meeting": "2027-03-17",
+     "expected_move_bp": 19.9,
+     "midpoint_after_pct": 4.5343,
+     "p_cut": 0.0,
+     "p_hold": 0.2028,
+     "p_hike": 0.7972,
+     "rule_anchored_pct": 4.4842,
+     "desk_pct": 4.5296,
+     "w_futures": 0.906,
+     "dots_pct": 4.2041
+    },
+    {
+     "meeting": "2027-04-28",
+     "expected_move_bp": 7.1,
+     "midpoint_after_pct": 4.605,
+     "p_cut": 0.0,
+     "p_hold": 0.7172,
+     "p_hike": 0.2828,
+     "rule_anchored_pct": 4.6154,
+     "desk_pct": 4.6071,
+     "w_futures": 0.8,
+     "dots_pct": 4.2616
+    },
+    {
+     "meeting": "2027-06-09",
+     "expected_move_bp": 10.0,
+     "midpoint_after_pct": 4.705,
+     "p_cut": 0.0,
+     "p_hold": 0.6,
+     "p_hike": 0.4,
+     "rule_anchored_pct": 4.731,
+     "desk_pct": 4.7132,
+     "w_futures": 0.685,
+     "dots_pct": 4.3192
+    },
+    {
+     "meeting": "2027-07-28",
+     "expected_move_bp": 2.5,
+     "midpoint_after_pct": 4.73,
+     "p_cut": 0.0,
+     "p_hold": 0.9,
+     "p_hike": 0.1,
+     "rule_anchored_pct": 4.8327,
+     "desk_pct": 4.7706,
+     "w_futures": 0.604,
+     "dots_pct": 4.3863
+    },
+    {
+     "meeting": "2027-09-15",
+     "expected_move_bp": 1.0,
+     "midpoint_after_pct": 4.74,
+     "p_cut": 0.0,
+     "p_hold": 0.96,
+     "p_hike": 0.04,
+     "rule_anchored_pct": 4.9222,
+     "desk_pct": 4.8233,
+     "w_futures": 0.542,
+     "dots_pct": 4.4534
+    },
+    {
+     "meeting": "2027-10-27",
+     "expected_move_bp": 0.2,
+     "midpoint_after_pct": 4.7418,
+     "p_cut": 0.0,
+     "p_hold": 0.9929,
+     "p_hike": 0.0071,
+     "rule_anchored_pct": 5.0009,
+     "desk_pct": 4.874,
+     "w_futures": 0.49,
+     "dots_pct": 4.511
+    },
+    {
+     "meeting": "2027-11-17",
+     "expected_move_bp": -6.2,
+     "midpoint_after_pct": 4.68,
+     "p_cut": 0.2471,
+     "p_hold": 0.7529,
+     "p_hike": 0.0,
+     "rule_anchored_pct": 5.0702,
+     "desk_pct": 4.8895,
+     "w_futures": 0.463,
+     "dots_pct": 4.5397
+    }
+   ]
+  },
+  "curves": {
+   "as_of": "2026-12-21",
+   "futures_as_of": "2026-12-21",
+   "names": {
+    "backward_raw": "Backward raw (Taylor rule v3)",
+    "forward_raw": "Forward raw (Chronos forecasts)",
+    "backward": "Backward (futures + v3)",
+    "forward": "Forward (futures + Chronos rule)"
+   },
+   "futures_weights": {
+    "backward": {
+     "3m": 0.9,
+     "6m": 0.65,
+     "12m": 0.42
+    },
+    "forward": {
+     "3m": 0.91,
+     "6m": 0.76,
+     "12m": 0.3
+    }
+   },
+   "forward_rule": {
+    "a": [
+     0.115196,
+     0.049248,
+     0.006988,
+     -0.187462
+    ],
+    "rho": 0.8848,
+    "k_now": 0.4275,
+    "k_cpi": 0.0607,
+    "k_sahm": -1.6273,
+    "data_through": "2026-12-14",
+    "estimated_utc": "2026-12-14T20:21:53+00:00",
+    "sample": "1461 observations 1988-2026 (zero-bound censored, COVID excluded)"
+   },
+   "inputs": {
+    "rstar_pct": 1.4,
+    "cpi1y_pct": 3.3146,
+    "now_pct": 3.3179,
+    "sahm_today_pp": 0.0
+   },
+   "meetings": [
+    {
+     "meeting": "2027-01-27",
+     "futures_pct": 4.335,
+     "backward_raw_pct": 4.335,
+     "forward_raw_pct": 4.335,
+     "backward_pct": 4.335,
+     "forward_pct": 4.335,
+     "w_futures_backward": 1.0,
+     "w_futures_forward": 1.0,
+     "delta_backward_bp": 0.0,
+     "delta_forward_bp": 0.0,
+     "pce_path_pct": 3.166,
+     "sahm_path_pp": 0.0,
+     "note": "meeting 1 = futures"
+    },
+    {
+     "meeting": "2027-03-17",
+     "futures_pct": 4.5343,
+     "backward_raw_pct": 4.4842,
+     "forward_raw_pct": 4.4224,
+     "backward_pct": 4.5296,
+     "forward_pct": 4.5248,
+     "w_futures_backward": 0.906,
+     "w_futures_forward": 0.915,
+     "delta_backward_bp": -0.5,
+     "delta_forward_bp": -0.9,
+     "pce_path_pct": 3.131,
+     "sahm_path_pp": 0.0
+    },
+    {
+     "meeting": "2027-04-28",
+     "futures_pct": 4.605,
+     "backward_raw_pct": 4.6154,
+     "forward_raw_pct": 4.4923,
+     "backward_pct": 4.6071,
+     "forward_pct": 4.5881,
+     "w_futures_backward": 0.8,
+     "w_futures_forward": 0.85,
+     "delta_backward_bp": 0.2,
+     "delta_forward_bp": -1.7,
+     "pce_path_pct": 3.085,
+     "sahm_path_pp": 0.0
+    },
+    {
+     "meeting": "2027-06-09",
+     "futures_pct": 4.705,
+     "backward_raw_pct": 4.731,
+     "forward_raw_pct": 4.5776,
+     "backward_pct": 4.7132,
+     "forward_pct": 4.6771,
+     "w_futures_backward": 0.685,
+     "w_futures_forward": 0.781,
+     "delta_backward_bp": 0.8,
+     "delta_forward_bp": -2.8,
+     "pce_path_pct": 3.228,
+     "sahm_path_pp": 0.0
+    },
+    {
+     "meeting": "2027-07-28",
+     "futures_pct": 4.73,
+     "backward_raw_pct": 4.8327,
+     "forward_raw_pct": 4.6609,
+     "backward_pct": 4.7706,
+     "forward_pct": 4.7071,
+     "w_futures_backward": 0.604,
+     "w_futures_forward": 0.668,
+     "delta_backward_bp": 4.1,
+     "delta_forward_bp": -2.3,
+     "pce_path_pct": 3.275,
+     "sahm_path_pp": 0.0
+    },
+    {
+     "meeting": "2027-09-15",
+     "futures_pct": 4.74,
+     "backward_raw_pct": 4.9222,
+     "forward_raw_pct": 4.7209,
+     "backward_pct": 4.8234,
+     "forward_pct": 4.7313,
+     "w_futures_backward": 0.542,
+     "w_futures_forward": 0.545,
+     "delta_backward_bp": 8.3,
+     "delta_forward_bp": -0.9,
+     "pce_path_pct": 3.192,
+     "sahm_path_pp": 0.0
+    },
+    {
+     "meeting": "2027-10-27",
+     "futures_pct": 4.7418,
+     "backward_raw_pct": 5.0009,
+     "forward_raw_pct": 4.7669,
+     "backward_pct": 4.874,
+     "forward_pct": 4.7559,
+     "w_futures_backward": 0.49,
+     "w_futures_forward": 0.439,
+     "delta_backward_bp": 13.2,
+     "delta_forward_bp": 1.4,
+     "pce_path_pct": 3.15,
+     "sahm_path_pp": 0.0
+    },
+    {
+     "meeting": "2027-11-17",
+     "futures_pct": 4.68,
+     "backward_raw_pct": 5.0702,
+     "forward_raw_pct": 4.804,
+     "backward_pct": 4.8895,
+     "forward_pct": 4.7561,
+     "w_futures_backward": 0.463,
+     "w_futures_forward": 0.386,
+     "delta_backward_bp": 20.9,
+     "delta_forward_bp": 7.6,
+     "pce_path_pct": 3.127,
+     "sahm_path_pp": 0.0
+    }
+   ],
+   "horizons": {
+    "3m": {
+     "date": "2027-03-22",
+     "last_meeting": "2027-03-17",
+     "futures_pct": 4.5343,
+     "backward_pct": 4.5296,
+     "forward_pct": 4.5248,
+     "delta_backward_bp": -0.5,
+     "delta_forward_bp": -0.9
+    },
+    "6m": {
+     "date": "2027-06-21",
+     "last_meeting": "2027-06-09",
+     "futures_pct": 4.705,
+     "backward_pct": 4.7132,
+     "forward_pct": 4.6771,
+     "delta_backward_bp": 0.8,
+     "delta_forward_bp": -2.8
+    },
+    "12m": {
+     "date": "2027-12-21",
+     "last_meeting": "2027-11-17",
+     "futures_pct": 4.68,
+     "backward_pct": 4.8895,
+     "forward_pct": 4.7561,
+     "delta_backward_bp": 20.9,
+     "delta_forward_bp": 7.6
+    }
+   },
+   "chronos": {
+    "pce": [
+     {
+      "month": "2025-12",
+      "value": 2.872,
+      "kind": "released"
+     },
+     {
+      "month": "2026-01",
+      "value": 2.938,
+      "kind": "released"
+     },
+     {
+      "month": "2026-02",
+      "value": 2.959,
+      "kind": "released"
+     },
+     {
+      "month": "2026-03",
+      "value": 3.105,
+      "kind": "released"
+     },
+     {
+      "month": "2026-04",
+      "value": 3.084,
+      "kind": "released"
+     },
+     {
+      "month": "2026-05",
+      "value": 3.162,
+      "kind": "released"
+     },
+     {
+      "month": "2026-06",
+      "value": 3.041,
+      "kind": "released"
+     },
+     {
+      "month": "2026-07",
+      "value": 2.995,
+      "kind": "released"
+     },
+     {
+      "month": "2026-08",
+      "value": 3.047,
+      "kind": "released"
+     },
+     {
+      "month": "2026-09",
+      "value": 3.142,
+      "kind": "released"
+     },
+     {
+      "month": "2026-10",
+      "value": 3.261,
+      "kind": "released"
+     },
+     {
+      "month": "2026-11",
+      "value": 3.359,
+      "kind": "nowcast"
+     },
+     {
+      "month": "2026-12",
+      "value": 3.319,
+      "kind": "nowcast"
+     },
+     {
+      "month": "2027-01",
+      "value": 3.228,
+      "kind": "forecast",
+      "lo": 3.009,
+      "lo50": 3.122,
+      "hi50": 3.342,
+      "hi": 3.459
+     },
+     {
+      "month": "2027-02",
+      "value": 3.154,
+      "kind": "forecast",
+      "lo": 2.897,
+      "lo50": 3.027,
+      "hi50": 3.291,
+      "hi": 3.425
+     },
+     {
+      "month": "2027-03",
+      "value": 3.138,
+      "kind": "forecast",
+      "lo": 2.852,
+      "lo50": 2.996,
+      "hi50": 3.292,
+      "hi": 3.44
+     },
+     {
+      "month": "2027-04",
+      "value": 3.124,
+      "kind": "forecast",
+      "lo": 2.758,
+      "lo50": 2.942,
+      "hi50": 3.321,
+      "hi": 3.51
+     },
+     {
+      "month": "2027-05",
+      "value": 3.081,
+      "kind": "forecast",
+      "lo": 2.715,
+      "lo50": 2.898,
+      "hi50": 3.28,
+      "hi": 3.471
+     },
+     {
+      "month": "2027-06",
+      "value": 3.199,
+      "kind": "forecast",
+      "lo": 2.785,
+      "lo50": 2.992,
+      "hi50": 3.425,
+      "hi": 3.642
+     },
+     {
+      "month": "2027-07",
+      "value": 3.307,
+      "kind": "forecast",
+      "lo": 2.864,
+      "lo50": 3.084,
+      "hi50": 3.549,
+      "hi": 3.78
+     },
+     {
+      "month": "2027-08",
+      "value": 3.271,
+      "kind": "forecast",
+      "lo": 2.732,
+      "lo50": 2.998,
+      "hi50": 3.567,
+      "hi": 3.849
+     },
+     {
+      "month": "2027-09",
+      "value": 3.21,
+      "kind": "forecast",
+      "lo": 2.645,
+      "lo50": 2.924,
+      "hi50": 3.521,
+      "hi": 3.817
+     },
+     {
+      "month": "2027-10",
+      "value": 3.173,
+      "kind": "forecast",
+      "lo": 2.575,
+      "lo50": 2.87,
+      "hi50": 3.503,
+      "hi": 3.818
+     },
+     {
+      "month": "2027-11",
+      "value": 3.145,
+      "kind": "forecast",
+      "lo": 2.561,
+      "lo50": 2.849,
+      "hi50": 3.469,
+      "hi": 3.78
+     }
+    ],
+    "unemployment": [
+     {
+      "month": "2025-12",
+      "value": 4.4,
+      "kind": "released"
+     },
+     {
+      "month": "2026-01",
+      "value": 4.3,
+      "kind": "released"
+     },
+     {
+      "month": "2026-02",
+      "value": 4.4,
+      "kind": "released"
+     },
+     {
+      "month": "2026-03",
+      "value": 4.3,
+      "kind": "released"
+     },
+     {
+      "month": "2026-04",
+      "value": 4.3,
+      "kind": "released"
+     },
+     {
+      "month": "2026-05",
+      "value": 4.3,
+      "kind": "released"
+     },
+     {
+      "month": "2026-06",
+      "value": 4.2,
+      "kind": "released"
+     },
+     {
+      "month": "2026-07",
+      "value": 4.1,
+      "kind": "released"
+     },
+     {
+      "month": "2026-08",
+      "value": 4.1,
+      "kind": "released"
+     },
+     {
+      "month": "2026-09",
+      "value": 4.2,
+      "kind": "released"
+     },
+     {
+      "month": "2026-10",
+      "value": 4.1,
+      "kind": "released"
+     },
+     {
+      "month": "2026-11",
+      "value": 4.0,
+      "kind": "released"
+     },
+     {
+      "month": "2026-12",
+      "value": 4.036,
+      "kind": "forecast",
+      "lo": 3.893,
+      "lo50": 3.967,
+      "hi50": 4.107,
+      "hi": 4.19
+     },
+     {
+      "month": "2027-01",
+      "value": 3.996,
+      "kind": "forecast",
+      "lo": 3.845,
+      "lo50": 3.924,
+      "hi50": 4.07,
+      "hi": 4.147
+     },
+     {
+      "month": "2027-02",
+      "value": 3.975,
+      "kind": "forecast",
+      "lo": 3.82,
+      "lo50": 3.904,
+      "hi50": 4.062,
+      "hi": 4.14
+     },
+     {
+      "month": "2027-03",
+      "value": 3.967,
+      "kind": "forecast",
+      "lo": 3.8,
+      "lo50": 3.88,
+      "hi50": 4.053,
+      "hi": 4.141
+     },
+     {
+      "month": "2027-04",
+      "value": 3.954,
+      "kind": "forecast",
+      "lo": 3.752,
+      "lo50": 3.859,
+      "hi50": 4.051,
+      "hi": 4.146
+     },
+     {
+      "month": "2027-05",
+      "value": 3.933,
+      "kind": "forecast",
+      "lo": 3.73,
+      "lo50": 3.828,
+      "hi50": 4.033,
+      "hi": 4.13
+     },
+     {
+      "month": "2027-06",
+      "value": 3.918,
+      "kind": "forecast",
+      "lo": 3.689,
+      "lo50": 3.804,
+      "hi50": 4.028,
+      "hi": 4.137
+     },
+     {
+      "month": "2027-07",
+      "value": 3.886,
+      "kind": "forecast",
+      "lo": 3.66,
+      "lo50": 3.771,
+      "hi50": 4.008,
+      "hi": 4.126
+     },
+     {
+      "month": "2027-08",
+      "value": 3.872,
+      "kind": "forecast",
+      "lo": 3.618,
+      "lo50": 3.743,
+      "hi50": 3.998,
+      "hi": 4.125
+     },
+     {
+      "month": "2027-09",
+      "value": 3.847,
+      "kind": "forecast",
+      "lo": 3.577,
+      "lo50": 3.711,
+      "hi50": 3.99,
+      "hi": 4.13
+     },
+     {
+      "month": "2027-10",
+      "value": 3.832,
+      "kind": "forecast",
+      "lo": 3.556,
+      "lo50": 3.685,
+      "hi50": 3.978,
+      "hi": 4.119
+     },
+     {
+      "month": "2027-11",
+      "value": 3.836,
+      "kind": "forecast",
+      "lo": 3.541,
+      "lo50": 3.684,
+      "hi50": 3.999,
+      "hi": 4.166
+     }
+    ],
+    "bands": "10-90 % (outer) and 25-75 % (inner): core PCE = Chronos quantiles chained month by month and rescaled by horizon with the factor that brings the 10-90 % band to its past coverage since 2016 (about 80 % at 3-9 months; the same factor is applied to the inner band); unemployment = Chronos quantiles, not recalibrated",
+    "model": "Chronos-2-synth (zero-shot), median; core PCE anchored on the Cleveland Fed nowcast; unemployment with jobless claims, payrolls, 10y-3m Treasury spread, Baa-10y spread"
+   },
+   "accuracy": {
+    "period": "forecasts made 2 May 2023 → 8 Sep 2026 (3m, 135), 9 Jun 2026 (6m, 125), 9 Dec 2025 (12m, 106); outcomes to Dec 2026",
+    "note": "RMSE of the midpoint path vs the midpoint the Fed set; futures weights estimated in-sample on the same period; % = share of the futures' squared error removed",
+    "rows": [
+     {
+      "name": "Fed funds futures",
+      "rmse_bp": {
+       "3m": 14.2,
+       "6m": 30.7,
+       "12m": 53.1
+      },
+      "futures_error_removed_pct": {
+       "3m": 0,
+       "6m": 0,
+       "12m": 0
+      }
+     },
+     {
+      "name": "Backward raw (Taylor rule v3)",
+      "rmse_bp": {
+       "3m": 24.2,
+       "6m": 37.0,
+       "12m": 42.8
+      },
+      "futures_error_removed_pct": {
+       "3m": -190,
+       "6m": -45,
+       "12m": 35
+      }
+     },
+     {
+      "name": "Forward raw (Chronos forecasts)",
+      "rmse_bp": {
+       "3m": 24.1,
+       "6m": 39.7,
+       "12m": 37.1
+      },
+      "futures_error_removed_pct": {
+       "3m": -188,
+       "6m": -67,
+       "12m": 51
+      }
+     },
+     {
+      "name": "Backward (futures + v3)",
+      "rmse_bp": {
+       "3m": 14.0,
+       "6m": 27.6,
+       "12m": 26.6
+      },
+      "futures_error_removed_pct": {
+       "3m": 3,
+       "6m": 19,
+       "12m": 75
+      }
+     },
+     {
+      "name": "Forward (futures + Chronos rule)",
+      "rmse_bp": {
+       "3m": 14.1,
+       "6m": 29.6,
+       "12m": 32.2
+      },
+      "futures_error_removed_pct": {
+       "3m": 1,
+       "6m": 7,
+       "12m": 63
+      }
+     }
+    ],
+    "source": "models/taylor/research/RESULTS_v9A.md (amendments 9j-9m), results_v9m.json"
+   }
+  },
+  "reverse": {
+   "generated_utc": "2026-12-21T18:07:50+00:00",
+   "as_of": "2026-12-21",
+   "futures_as_of": "2026-12-21",
+   "blocks": [
+    "3m",
+    "6m",
+    "12m"
+   ],
+   "inputs": {
+    "rstar_pct": 1.4,
+    "cpi1y_pct": 3.3146,
+    "now_pct": 3.3179,
+    "sahm_today_pp": 0.0
+   },
+   "term_premium_irp10_pp": 0.0211,
+   "rules": {
+    "backward": {
+     "futures": {
+      "pce": {
+       "3m": {
+        "value": 3.621,
+        "ours": 3.318,
+        "last_meeting": "2027-03-17"
+       },
+       "6m": {
+        "value": 3.109,
+        "ours": 3.318,
+        "last_meeting": "2027-06-09"
+       },
+       "12m": {
+        "value": 2.639,
+        "ours": 3.318,
+        "last_meeting": "2027-11-17"
+       }
+      },
+      "sahm": {
+       "3m": {
+        "value": -0.321,
+        "ours": 0.0,
+        "last_meeting": "2027-03-17",
+        "implied_unemployment_3m_avg": null,
+        "chronos_unemployment": 3.967
+       },
+       "6m": {
+        "value": 0.221,
+        "ours": 0.0,
+        "last_meeting": "2027-06-09",
+        "implied_unemployment_3m_avg": 4.32,
+        "chronos_unemployment": 3.918
+       },
+       "12m": {
+        "value": 0.721,
+        "ours": 0.0,
+        "last_meeting": "2027-11-17",
+        "implied_unemployment_3m_avg": 4.82,
+        "chronos_unemployment": 3.836
+       }
+      },
+      "rstar": {
+       "3m": {
+        "value": 1.818,
+        "ours": 1.4,
+        "last_meeting": "2027-03-17"
+       },
+       "6m": {
+        "value": 1.112,
+        "ours": 1.4,
+        "last_meeting": "2027-06-09"
+       },
+       "12m": {
+        "value": 0.464,
+        "ours": 1.4,
+        "last_meeting": "2027-11-17"
+       }
+      }
+     },
+     "futures_ex_premium": {
+      "pce": {
+       "3m": {
+        "value": 3.619,
+        "ours": 3.318,
+        "last_meeting": "2027-03-17"
+       },
+       "6m": {
+        "value": 3.153,
+        "ours": 3.318,
+        "last_meeting": "2027-06-09"
+       },
+       "12m": {
+        "value": 2.039,
+        "ours": 3.318,
+        "last_meeting": "2027-11-17"
+       }
+      },
+      "sahm": {
+       "3m": {
+        "value": -0.319,
+        "ours": 0.0,
+        "last_meeting": "2027-03-17",
+        "implied_unemployment_3m_avg": null,
+        "chronos_unemployment": 3.967
+       },
+       "6m": {
+        "value": 0.175,
+        "ours": 0.0,
+        "last_meeting": "2027-06-09",
+        "implied_unemployment_3m_avg": 4.28,
+        "chronos_unemployment": 3.918
+       },
+       "12m": {
+        "value": 1.357,
+        "ours": 0.0,
+        "last_meeting": "2027-11-17",
+        "implied_unemployment_3m_avg": 5.46,
+        "chronos_unemployment": 3.836
+       }
+      },
+      "rstar": {
+       "3m": {
+        "value": 1.815,
+        "ours": 1.4,
+        "last_meeting": "2027-03-17"
+       },
+       "6m": {
+        "value": 1.172,
+        "ours": 1.4,
+        "last_meeting": "2027-06-09"
+       },
+       "12m": {
+        "value": -0.363,
+        "ours": 1.4,
+        "last_meeting": "2027-11-17"
+       }
+      }
+     }
+    },
+    "forward": {
+     "futures": {
+      "pce": {
+       "3m": {
+        "value": 3.811,
+        "ours": 3.131,
+        "last_meeting": "2027-03-17"
+       },
+       "6m": {
+        "value": 3.289,
+        "ours": 3.157,
+        "last_meeting": "2027-06-09"
+       },
+       "12m": {
+        "value": 2.813,
+        "ours": 3.186,
+        "last_meeting": "2027-11-17"
+       }
+      },
+      "sahm": {
+       "3m": {
+        "value": -0.597,
+        "ours": 0.0,
+        "last_meeting": "2027-03-17",
+        "implied_unemployment_3m_avg": null,
+        "chronos_unemployment": 3.967
+       },
+       "6m": {
+        "value": -0.113,
+        "ours": 0.0,
+        "last_meeting": "2027-06-09",
+        "implied_unemployment_3m_avg": null,
+        "chronos_unemployment": 3.918
+       },
+       "12m": {
+        "value": 0.321,
+        "ours": 0.0,
+        "last_meeting": "2027-11-17",
+        "implied_unemployment_3m_avg": 4.42,
+        "chronos_unemployment": 3.836
+       }
+      },
+      "rstar": {
+       "3m": {
+        "value": 2.371,
+        "ours": 1.4,
+        "last_meeting": "2027-03-17"
+       },
+       "6m": {
+        "value": 1.584,
+        "ours": 1.4,
+        "last_meeting": "2027-06-09"
+       },
+       "12m": {
+        "value": 0.878,
+        "ours": 1.4,
+        "last_meeting": "2027-11-17"
+       }
+      }
+     },
+     "futures_ex_premium": {
+      "pce": {
+       "3m": {
+        "value": 3.809,
+        "ours": 3.131,
+        "last_meeting": "2027-03-17"
+       },
+       "6m": {
+        "value": 3.333,
+        "ours": 3.157,
+        "last_meeting": "2027-06-09"
+       },
+       "12m": {
+        "value": 2.214,
+        "ours": 3.186,
+        "last_meeting": "2027-11-17"
+       }
+      },
+      "sahm": {
+       "3m": {
+        "value": -0.595,
+        "ours": 0.0,
+        "last_meeting": "2027-03-17",
+        "implied_unemployment_3m_avg": null,
+        "chronos_unemployment": 3.967
+       },
+       "6m": {
+        "value": -0.151,
+        "ours": 0.0,
+        "last_meeting": "2027-06-09",
+        "implied_unemployment_3m_avg": null,
+        "chronos_unemployment": 3.918
+       },
+       "12m": {
+        "value": 0.846,
+        "ours": 0.0,
+        "last_meeting": "2027-11-17",
+        "implied_unemployment_3m_avg": 4.95,
+        "chronos_unemployment": 3.836
+       }
+      },
+      "rstar": {
+       "3m": {
+        "value": 2.368,
+        "ours": 1.4,
+        "last_meeting": "2027-03-17"
+       },
+       "6m": {
+        "value": 1.646,
+        "ours": 1.4,
+        "last_meeting": "2027-06-09"
+       },
+       "12m": {
+        "value": 0.023,
+        "ours": 1.4,
+        "last_meeting": "2027-11-17"
+       }
+      }
+     }
+    }
+   }
+  },
+  "curve": [
+   {
+    "months": 1,
+    "treasury_pct": 4.31,
+    "expected_avg_ff_be_pct": 4.1975,
+    "premium_bp": 11.25
+   },
+   {
+    "months": 2,
+    "treasury_pct": 4.355,
+    "expected_avg_ff_be_pct": 4.2834,
+    "premium_bp": 7.16
+   },
+   {
+    "months": 3,
+    "treasury_pct": 4.4,
+    "expected_avg_ff_be_pct": 4.3319,
+    "premium_bp": 6.81
+   },
+   {
+    "months": 4,
+    "treasury_pct": 4.4667,
+    "expected_avg_ff_be_pct": 4.4038,
+    "premium_bp": 6.29
+   },
+   {
+    "months": 5,
+    "treasury_pct": 4.5333,
+    "expected_avg_ff_be_pct": 4.4561,
+    "premium_bp": 7.72
+   },
+   {
+    "months": 6,
+    "treasury_pct": 4.6,
+    "expected_avg_ff_be_pct": 4.5017,
+    "premium_bp": 9.83
+   },
+   {
+    "months": 7,
+    "treasury_pct": 4.6217,
+    "expected_avg_ff_be_pct": 4.5418,
+    "premium_bp": 7.98
+   },
+   {
+    "months": 8,
+    "treasury_pct": 4.6433,
+    "expected_avg_ff_be_pct": 4.5754,
+    "premium_bp": 6.79
+   },
+   {
+    "months": 9,
+    "treasury_pct": 4.665,
+    "expected_avg_ff_be_pct": 4.6023,
+    "premium_bp": 6.27
+   },
+   {
+    "months": 10,
+    "treasury_pct": 4.6867,
+    "expected_avg_ff_be_pct": 4.6239,
+    "premium_bp": 6.28
+   },
+   {
+    "months": 11,
+    "treasury_pct": 4.7083,
+    "expected_avg_ff_be_pct": 4.6415,
+    "premium_bp": 6.68
+   },
+   {
+    "months": 12,
+    "treasury_pct": 4.73,
+    "expected_avg_ff_be_pct": 4.6513,
+    "premium_bp": 7.87
+   }
+  ],
+  "generated_utc": "2026-12-21T18:06:20+00:00"
+ },
+ "published_at": "2026-12-21T18:43:21Z"
+}

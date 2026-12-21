@@ -1,6 +1,14 @@
 {
  "reports": [
   {
+   "date": "2026-12-21",
+   "edition": "daily",
+   "headline": "The Fed is priced to hike into a slowdown; Wednesday's core PCE is the test",
+   "sheets": 17,
+   "status": "done",
+   "pdf": true
+  },
+  {
    "date": "2026-12-05",
    "edition": "rehearsal-5",
    "headline": "The Fed hikes through a payroll miss; its 2027 path is now exposed",
