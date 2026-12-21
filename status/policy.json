@@ -3,26 +3,26 @@
   "lower": 4.0,
   "upper": 4.25,
   "midpoint": 4.125,
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-21",
   "source": "Federal Reserve (via the desk model)"
  },
  "taylor": {
   "meeting": "2027-01-27",
-  "rate_pct": 4.2905,
-  "signal_bp": 16.55,
-  "macro_rate_pct": 5.5045,
-  "data_as_of": "2026-12-13",
+  "rate_pct": 4.2994,
+  "signal_bp": 17.44,
+  "macro_rate_pct": 5.5791,
+  "data_as_of": "2026-12-21",
   "rule": "Backward raw (Taylor rule v3)",
   "inputs": {
    "rstar_pct": 1.4,
    "now_pct": 3.3179,
    "now_month": "Dec 2026 (nowcast)",
-   "cpi1y_pct": 3.0441,
-   "cpi1y_month": "Nov 2026",
+   "cpi1y_pct": 3.3146,
+   "cpi1y_month": "Dec 2026",
    "sahm_pp": 0.0,
-   "unemployment_last_pct": 4.0,
-   "unemployment_month": "2026-11",
-   "unemployment_nowcast": false,
+   "unemployment_last_pct": 3.948,
+   "unemployment_month": "2026-12",
+   "unemployment_nowcast": true,
    "unemployment_last_released": "2026-11"
   },
   "weights": {
@@ -159,8 +159,8 @@
      "value": 4.9947
     },
     {
-     "date": "2026-12-13",
-     "value": 5.5045
+     "date": "2026-12-21",
+     "value": 5.5791
     }
    ],
    "now": [
@@ -215,10 +215,6 @@
    ],
    "cpi1y": [
     {
-     "month": "2025-11",
-     "value": 2.7039
-    },
-    {
      "month": "2025-12",
      "value": 3.1929
     },
@@ -265,14 +261,13 @@
     {
      "month": "2026-11",
      "value": 3.0441
+    },
+    {
+     "month": "2026-12",
+     "value": 3.3146
     }
    ],
    "unemployment": [
-    {
-     "month": "2025-09",
-     "value": 4.4,
-     "nowcast": false
-    },
     {
      "month": "2025-10",
      "value": 4.45,
@@ -342,116 +337,121 @@
      "month": "2026-11",
      "value": 4.0,
      "nowcast": false
+    },
+    {
+     "month": "2026-12",
+     "value": 3.948,
+     "nowcast": true
     }
    ]
   }
  },
  "futures": {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-21",
   "effr": 4.14,
   "method": "CME FedWatch chain on 30-day fed funds futures (only source of probabilities)",
   "meetings": [
    {
     "meeting": "2027-01-27",
-    "expected_move_bp": 20.0,
-    "midpoint_after_pct": 4.325,
+    "expected_move_bp": 21.0,
+    "midpoint_after_pct": 4.335,
     "p_cut": 0.0,
-    "p_hold": 0.2,
-    "p_hike": 0.8,
-    "rule_anchored_pct": 4.325,
-    "desk_pct": 4.325,
+    "p_hold": 0.16,
+    "p_hike": 0.84,
+    "rule_anchored_pct": 4.335,
+    "desk_pct": 4.335,
     "w_futures": 1.0,
     "dots_pct": 4.137
    },
    {
     "meeting": "2027-03-17",
-    "expected_move_bp": 16.6,
-    "midpoint_after_pct": 4.4911,
+    "expected_move_bp": 19.9,
+    "midpoint_after_pct": 4.5343,
     "p_cut": 0.0,
-    "p_hold": 0.3357,
-    "p_hike": 0.6643,
-    "rule_anchored_pct": 4.4664,
-    "desk_pct": 4.4884,
-    "w_futures": 0.891,
+    "p_hold": 0.2028,
+    "p_hike": 0.7972,
+    "rule_anchored_pct": 4.4842,
+    "desk_pct": 4.5296,
+    "w_futures": 0.906,
     "dots_pct": 4.2041
    },
    {
     "meeting": "2027-04-28",
-    "expected_move_bp": 7.9,
-    "midpoint_after_pct": 4.57,
+    "expected_move_bp": 7.1,
+    "midpoint_after_pct": 4.605,
     "p_cut": 0.0,
-    "p_hold": 0.6843,
-    "p_hike": 0.3157,
-    "rule_anchored_pct": 4.5909,
-    "desk_pct": 4.5752,
-    "w_futures": 0.753,
+    "p_hold": 0.7172,
+    "p_hike": 0.2828,
+    "rule_anchored_pct": 4.6154,
+    "desk_pct": 4.6071,
+    "w_futures": 0.8,
     "dots_pct": 4.2616
    },
    {
     "meeting": "2027-06-09",
-    "expected_move_bp": 8.6,
-    "midpoint_after_pct": 4.6557,
+    "expected_move_bp": 10.0,
+    "midpoint_after_pct": 4.705,
     "p_cut": 0.0,
-    "p_hold": 0.6572,
-    "p_hike": 0.3428,
-    "rule_anchored_pct": 4.7004,
-    "desk_pct": 4.6729,
-    "w_futures": 0.615,
+    "p_hold": 0.6,
+    "p_hike": 0.4,
+    "rule_anchored_pct": 4.731,
+    "desk_pct": 4.7132,
+    "w_futures": 0.685,
     "dots_pct": 4.3192
    },
    {
     "meeting": "2027-07-28",
-    "expected_move_bp": 1.4,
-    "midpoint_after_pct": 4.67,
+    "expected_move_bp": 2.5,
+    "midpoint_after_pct": 4.73,
     "p_cut": 0.0,
-    "p_hold": 0.9428,
-    "p_hike": 0.0572,
-    "rule_anchored_pct": 4.7968,
-    "desk_pct": 4.7254,
-    "w_futures": 0.564,
+    "p_hold": 0.9,
+    "p_hike": 0.1,
+    "rule_anchored_pct": 4.8327,
+    "desk_pct": 4.7706,
+    "w_futures": 0.604,
     "dots_pct": 4.3863
    },
    {
     "meeting": "2027-09-15",
-    "expected_move_bp": -1.0,
-    "midpoint_after_pct": 4.66,
-    "p_cut": 0.04,
+    "expected_move_bp": 1.0,
+    "midpoint_after_pct": 4.74,
+    "p_cut": 0.0,
     "p_hold": 0.96,
-    "p_hike": 0.0,
-    "rule_anchored_pct": 4.8817,
-    "desk_pct": 4.7657,
-    "w_futures": 0.523,
+    "p_hike": 0.04,
+    "rule_anchored_pct": 4.9222,
+    "desk_pct": 4.8233,
+    "w_futures": 0.542,
     "dots_pct": 4.4534
    },
    {
     "meeting": "2027-10-27",
-    "expected_move_bp": 0.4,
-    "midpoint_after_pct": 4.6644,
+    "expected_move_bp": 0.2,
+    "midpoint_after_pct": 4.7418,
     "p_cut": 0.0,
-    "p_hold": 0.9824,
-    "p_hike": 0.0176,
-    "rule_anchored_pct": 4.9564,
-    "desk_pct": 4.8137,
-    "w_futures": 0.489,
+    "p_hold": 0.9929,
+    "p_hike": 0.0071,
+    "rule_anchored_pct": 5.0009,
+    "desk_pct": 4.874,
+    "w_futures": 0.49,
     "dots_pct": 4.511
    },
    {
     "meeting": "2027-11-17",
-    "expected_move_bp": -7.9,
-    "midpoint_after_pct": 4.585,
-    "p_cut": 0.3176,
-    "p_hold": 0.6824,
+    "expected_move_bp": -6.2,
+    "midpoint_after_pct": 4.68,
+    "p_cut": 0.2471,
+    "p_hold": 0.7529,
     "p_hike": 0.0,
-    "rule_anchored_pct": 5.0221,
-    "desk_pct": 4.816,
-    "w_futures": 0.472,
+    "rule_anchored_pct": 5.0702,
+    "desk_pct": 4.8895,
+    "w_futures": 0.463,
     "dots_pct": 4.5397
    }
   ]
  },
  "curves": {
-  "as_of": "2026-12-14",
-  "futures_as_of": "2026-12-13",
+  "as_of": "2026-12-21",
+  "futures_as_of": "2026-12-21",
   "names": {
    "backward_raw": "Backward raw (Taylor rule v3)",
    "forward_raw": "Forward raw (Chronos forecasts)",
@@ -487,152 +487,152 @@
   },
   "inputs": {
    "rstar_pct": 1.4,
-   "cpi1y_pct": 3.0441,
+   "cpi1y_pct": 3.3146,
    "now_pct": 3.3179,
    "sahm_today_pp": 0.0
   },
   "meetings": [
    {
     "meeting": "2027-01-27",
-    "futures_pct": 4.325,
-    "backward_raw_pct": 4.325,
-    "forward_raw_pct": 4.325,
-    "backward_pct": 4.325,
-    "forward_pct": 4.325,
+    "futures_pct": 4.335,
+    "backward_raw_pct": 4.335,
+    "forward_raw_pct": 4.335,
+    "backward_pct": 4.335,
+    "forward_pct": 4.335,
     "w_futures_backward": 1.0,
     "w_futures_forward": 1.0,
     "delta_backward_bp": 0.0,
     "delta_forward_bp": 0.0,
-    "pce_path_pct": 3.155,
+    "pce_path_pct": 3.166,
     "sahm_path_pp": 0.0,
     "note": "meeting 1 = futures"
    },
    {
     "meeting": "2027-03-17",
-    "futures_pct": 4.4911,
-    "backward_raw_pct": 4.4664,
-    "forward_raw_pct": 4.4083,
-    "backward_pct": 4.4884,
-    "forward_pct": 4.4833,
-    "w_futures_backward": 0.893,
-    "w_futures_forward": 0.906,
-    "delta_backward_bp": -0.3,
-    "delta_forward_bp": -0.8,
-    "pce_path_pct": 3.11,
+    "futures_pct": 4.5343,
+    "backward_raw_pct": 4.4842,
+    "forward_raw_pct": 4.4224,
+    "backward_pct": 4.5296,
+    "forward_pct": 4.5248,
+    "w_futures_backward": 0.906,
+    "w_futures_forward": 0.915,
+    "delta_backward_bp": -0.5,
+    "delta_forward_bp": -0.9,
+    "pce_path_pct": 3.131,
     "sahm_path_pp": 0.0
    },
    {
     "meeting": "2027-04-28",
-    "futures_pct": 4.57,
-    "backward_raw_pct": 4.5909,
-    "forward_raw_pct": 4.4728,
-    "backward_pct": 4.5746,
-    "forward_pct": 4.5541,
-    "w_futures_backward": 0.778,
-    "w_futures_forward": 0.837,
-    "delta_backward_bp": 0.5,
-    "delta_forward_bp": -1.6,
-    "pce_path_pct": 3.054,
+    "futures_pct": 4.605,
+    "backward_raw_pct": 4.6154,
+    "forward_raw_pct": 4.4923,
+    "backward_pct": 4.6071,
+    "forward_pct": 4.5881,
+    "w_futures_backward": 0.8,
+    "w_futures_forward": 0.85,
+    "delta_backward_bp": 0.2,
+    "delta_forward_bp": -1.7,
+    "pce_path_pct": 3.085,
     "sahm_path_pp": 0.0
    },
    {
     "meeting": "2027-06-09",
-    "futures_pct": 4.6557,
-    "backward_raw_pct": 4.7004,
-    "forward_raw_pct": 4.552,
-    "backward_pct": 4.6708,
-    "forward_pct": 4.6316,
-    "w_futures_backward": 0.663,
-    "w_futures_forward": 0.768,
-    "delta_backward_bp": 1.5,
-    "delta_forward_bp": -2.4,
-    "pce_path_pct": 3.189,
+    "futures_pct": 4.705,
+    "backward_raw_pct": 4.731,
+    "forward_raw_pct": 4.5776,
+    "backward_pct": 4.7132,
+    "forward_pct": 4.6771,
+    "w_futures_backward": 0.685,
+    "w_futures_forward": 0.781,
+    "delta_backward_bp": 0.8,
+    "delta_forward_bp": -2.8,
+    "pce_path_pct": 3.228,
     "sahm_path_pp": 0.0
    },
    {
     "meeting": "2027-07-28",
-    "futures_pct": 4.67,
-    "backward_raw_pct": 4.7968,
-    "forward_raw_pct": 4.6281,
-    "backward_pct": 4.7215,
-    "forward_pct": 4.6553,
-    "w_futures_backward": 0.594,
-    "w_futures_forward": 0.648,
-    "delta_backward_bp": 5.1,
-    "delta_forward_bp": -1.5,
-    "pce_path_pct": 3.225,
+    "futures_pct": 4.73,
+    "backward_raw_pct": 4.8327,
+    "forward_raw_pct": 4.6609,
+    "backward_pct": 4.7706,
+    "forward_pct": 4.7071,
+    "w_futures_backward": 0.604,
+    "w_futures_forward": 0.668,
+    "delta_backward_bp": 4.1,
+    "delta_forward_bp": -2.3,
+    "pce_path_pct": 3.275,
     "sahm_path_pp": 0.0
    },
    {
     "meeting": "2027-09-15",
-    "futures_pct": 4.66,
-    "backward_raw_pct": 4.8817,
-    "forward_raw_pct": 4.68,
-    "backward_pct": 4.7637,
-    "forward_pct": 4.6695,
-    "w_futures_backward": 0.532,
-    "w_futures_forward": 0.525,
-    "delta_backward_bp": 10.4,
-    "delta_forward_bp": 0.9,
-    "pce_path_pct": 3.132,
+    "futures_pct": 4.74,
+    "backward_raw_pct": 4.9222,
+    "forward_raw_pct": 4.7209,
+    "backward_pct": 4.8234,
+    "forward_pct": 4.7313,
+    "w_futures_backward": 0.542,
+    "w_futures_forward": 0.545,
+    "delta_backward_bp": 8.3,
+    "delta_forward_bp": -0.9,
+    "pce_path_pct": 3.192,
     "sahm_path_pp": 0.0
    },
    {
     "meeting": "2027-10-27",
-    "futures_pct": 4.6644,
-    "backward_raw_pct": 4.9564,
-    "forward_raw_pct": 4.7178,
-    "backward_pct": 4.8164,
-    "forward_pct": 4.6954,
-    "w_futures_backward": 0.48,
-    "w_futures_forward": 0.419,
-    "delta_backward_bp": 15.2,
-    "delta_forward_bp": 3.1,
-    "pce_path_pct": 3.082,
+    "futures_pct": 4.7418,
+    "backward_raw_pct": 5.0009,
+    "forward_raw_pct": 4.7669,
+    "backward_pct": 4.874,
+    "forward_pct": 4.7559,
+    "w_futures_backward": 0.49,
+    "w_futures_forward": 0.439,
+    "delta_backward_bp": 13.2,
+    "delta_forward_bp": 1.4,
+    "pce_path_pct": 3.15,
     "sahm_path_pp": 0.0
    },
    {
     "meeting": "2027-11-17",
-    "futures_pct": 4.585,
-    "backward_raw_pct": 5.0221,
-    "forward_raw_pct": 4.7468,
-    "backward_pct": 4.8241,
-    "forward_pct": 4.6876,
-    "w_futures_backward": 0.453,
-    "w_futures_forward": 0.366,
-    "delta_backward_bp": 23.9,
-    "delta_forward_bp": 10.3,
-    "pce_path_pct": 3.056,
+    "futures_pct": 4.68,
+    "backward_raw_pct": 5.0702,
+    "forward_raw_pct": 4.804,
+    "backward_pct": 4.8895,
+    "forward_pct": 4.7561,
+    "w_futures_backward": 0.463,
+    "w_futures_forward": 0.386,
+    "delta_backward_bp": 20.9,
+    "delta_forward_bp": 7.6,
+    "pce_path_pct": 3.127,
     "sahm_path_pp": 0.0
    }
   ],
   "horizons": {
    "3m": {
-    "date": "2027-03-15",
-    "last_meeting": "2027-01-27",
-    "futures_pct": 4.325,
-    "backward_pct": 4.325,
-    "forward_pct": 4.325,
-    "delta_backward_bp": 0.0,
-    "delta_forward_bp": 0.0
+    "date": "2027-03-22",
+    "last_meeting": "2027-03-17",
+    "futures_pct": 4.5343,
+    "backward_pct": 4.5296,
+    "forward_pct": 4.5248,
+    "delta_backward_bp": -0.5,
+    "delta_forward_bp": -0.9
    },
    "6m": {
-    "date": "2027-06-14",
+    "date": "2027-06-21",
     "last_meeting": "2027-06-09",
-    "futures_pct": 4.6557,
-    "backward_pct": 4.6708,
-    "forward_pct": 4.6316,
-    "delta_backward_bp": 1.5,
-    "delta_forward_bp": -2.4
+    "futures_pct": 4.705,
+    "backward_pct": 4.7132,
+    "forward_pct": 4.6771,
+    "delta_backward_bp": 0.8,
+    "delta_forward_bp": -2.8
    },
    "12m": {
-    "date": "2027-12-14",
+    "date": "2027-12-21",
     "last_meeting": "2027-11-17",
-    "futures_pct": 4.585,
-    "backward_pct": 4.8241,
-    "forward_pct": 4.6876,
-    "delta_backward_bp": 23.9,
-    "delta_forward_bp": 10.3
+    "futures_pct": 4.68,
+    "backward_pct": 4.8895,
+    "forward_pct": 4.7561,
+    "delta_backward_bp": 20.9,
+    "delta_forward_bp": 7.6
    }
   },
   "chronos": {
@@ -704,102 +704,102 @@
     },
     {
      "month": "2027-01",
-     "value": 3.221,
+     "value": 3.228,
      "kind": "forecast",
-     "lo": 2.998,
-     "lo50": 3.112,
-     "hi50": 3.337,
-     "hi": 3.455
+     "lo": 3.009,
+     "lo50": 3.122,
+     "hi50": 3.342,
+     "hi": 3.459
     },
     {
      "month": "2027-02",
-     "value": 3.142,
+     "value": 3.154,
      "kind": "forecast",
-     "lo": 2.882,
-     "lo50": 3.013,
-     "hi50": 3.281,
-     "hi": 3.417
+     "lo": 2.897,
+     "lo50": 3.027,
+     "hi50": 3.291,
+     "hi": 3.425
     },
     {
      "month": "2027-03",
-     "value": 3.122,
+     "value": 3.138,
      "kind": "forecast",
-     "lo": 2.832,
-     "lo50": 2.977,
-     "hi50": 3.277,
-     "hi": 3.426
+     "lo": 2.852,
+     "lo50": 2.996,
+     "hi50": 3.292,
+     "hi": 3.44
     },
     {
      "month": "2027-04",
-     "value": 3.099,
+     "value": 3.124,
      "kind": "forecast",
-     "lo": 2.731,
-     "lo50": 2.915,
-     "hi50": 3.299,
-     "hi": 3.489
+     "lo": 2.758,
+     "lo50": 2.942,
+     "hi50": 3.321,
+     "hi": 3.51
     },
     {
      "month": "2027-05",
-     "value": 3.049,
+     "value": 3.081,
      "kind": "forecast",
-     "lo": 2.681,
-     "lo50": 2.864,
-     "hi50": 3.25,
-     "hi": 3.442
+     "lo": 2.715,
+     "lo50": 2.898,
+     "hi50": 3.28,
+     "hi": 3.471
     },
     {
      "month": "2027-06",
-     "value": 3.162,
+     "value": 3.199,
      "kind": "forecast",
-     "lo": 2.746,
-     "lo50": 2.952,
-     "hi50": 3.39,
-     "hi": 3.607
+     "lo": 2.785,
+     "lo50": 2.992,
+     "hi50": 3.425,
+     "hi": 3.642
     },
     {
      "month": "2027-07",
-     "value": 3.262,
+     "value": 3.307,
      "kind": "forecast",
-     "lo": 2.819,
-     "lo50": 3.038,
-     "hi50": 3.506,
-     "hi": 3.738
+     "lo": 2.864,
+     "lo50": 3.084,
+     "hi50": 3.549,
+     "hi": 3.78
     },
     {
      "month": "2027-08",
-     "value": 3.22,
+     "value": 3.271,
      "kind": "forecast",
-     "lo": 2.68,
-     "lo50": 2.945,
-     "hi50": 3.518,
-     "hi": 3.801
+     "lo": 2.732,
+     "lo50": 2.998,
+     "hi50": 3.567,
+     "hi": 3.849
     },
     {
      "month": "2027-09",
-     "value": 3.151,
+     "value": 3.21,
      "kind": "forecast",
-     "lo": 2.586,
-     "lo50": 2.864,
-     "hi50": 3.464,
-     "hi": 3.761
+     "lo": 2.645,
+     "lo50": 2.924,
+     "hi50": 3.521,
+     "hi": 3.817
     },
     {
      "month": "2027-10",
-     "value": 3.109,
+     "value": 3.173,
      "kind": "forecast",
-     "lo": 2.513,
-     "lo50": 2.806,
-     "hi50": 3.441,
-     "hi": 3.757
+     "lo": 2.575,
+     "lo50": 2.87,
+     "hi50": 3.503,
+     "hi": 3.818
     },
     {
      "month": "2027-11",
-     "value": 3.077,
+     "value": 3.145,
      "kind": "forecast",
-     "lo": 2.494,
-     "lo50": 2.781,
-     "hi50": 3.402,
-     "hi": 3.712
+     "lo": 2.561,
+     "lo50": 2.849,
+     "hi50": 3.469,
+     "hi": 3.78
     }
    ],
    "unemployment": [
@@ -1049,16 +1049,17 @@
   }
  },
  "reverse": {
-  "generated_utc": "2026-12-14T21:49:24+00:00",
-  "as_of": "2026-12-14",
-  "futures_as_of": "2026-12-13",
+  "generated_utc": "2026-12-21T18:07:50+00:00",
+  "as_of": "2026-12-21",
+  "futures_as_of": "2026-12-21",
   "blocks": [
+   "3m",
    "6m",
    "12m"
   ],
   "inputs": {
    "rstar_pct": 1.4,
-   "cpi1y_pct": 3.0441,
+   "cpi1y_pct": 3.3146,
    "now_pct": 3.3179,
    "sahm_today_pp": 0.0
   },
@@ -1067,41 +1068,58 @@
    "backward": {
     "futures": {
      "pce": {
+      "3m": {
+       "value": 3.621,
+       "ours": 3.318,
+       "last_meeting": "2027-03-17"
+      },
       "6m": {
-       "value": 3.216,
+       "value": 3.109,
        "ours": 3.318,
        "last_meeting": "2027-06-09"
       },
       "12m": {
-       "value": 2.574,
+       "value": 2.639,
        "ours": 3.318,
        "last_meeting": "2027-11-17"
       }
      },
      "sahm": {
+      "3m": {
+       "value": -0.321,
+       "ours": 0.0,
+       "last_meeting": "2027-03-17",
+       "implied_unemployment_3m_avg": null,
+       "chronos_unemployment": 3.967
+      },
       "6m": {
-       "value": 0.108,
+       "value": 0.221,
        "ours": 0.0,
        "last_meeting": "2027-06-09",
-       "implied_unemployment_3m_avg": 4.21,
+       "implied_unemployment_3m_avg": 4.32,
        "chronos_unemployment": 3.918
       },
       "12m": {
-       "value": 0.789,
+       "value": 0.721,
        "ours": 0.0,
        "last_meeting": "2027-11-17",
-       "implied_unemployment_3m_avg": 4.89,
+       "implied_unemployment_3m_avg": 4.82,
        "chronos_unemployment": 3.836
       }
      },
      "rstar": {
+      "3m": {
+       "value": 1.818,
+       "ours": 1.4,
+       "last_meeting": "2027-03-17"
+      },
       "6m": {
-       "value": 1.259,
+       "value": 1.112,
        "ours": 1.4,
        "last_meeting": "2027-06-09"
       },
       "12m": {
-       "value": 0.375,
+       "value": 0.464,
        "ours": 1.4,
        "last_meeting": "2027-11-17"
       }
@@ -1109,41 +1127,58 @@
     },
     "futures_ex_premium": {
      "pce": {
+      "3m": {
+       "value": 3.619,
+       "ours": 3.318,
+       "last_meeting": "2027-03-17"
+      },
       "6m": {
-       "value": 3.249,
+       "value": 3.153,
        "ours": 3.318,
        "last_meeting": "2027-06-09"
       },
       "12m": {
-       "value": 1.94,
+       "value": 2.039,
        "ours": 3.318,
        "last_meeting": "2027-11-17"
       }
      },
      "sahm": {
+      "3m": {
+       "value": -0.319,
+       "ours": 0.0,
+       "last_meeting": "2027-03-17",
+       "implied_unemployment_3m_avg": null,
+       "chronos_unemployment": 3.967
+      },
       "6m": {
-       "value": 0.073,
+       "value": 0.175,
        "ours": 0.0,
        "last_meeting": "2027-06-09",
-       "implied_unemployment_3m_avg": 4.17,
+       "implied_unemployment_3m_avg": 4.28,
        "chronos_unemployment": 3.918
       },
       "12m": {
-       "value": 1.462,
+       "value": 1.357,
        "ours": 0.0,
        "last_meeting": "2027-11-17",
-       "implied_unemployment_3m_avg": 5.56,
+       "implied_unemployment_3m_avg": 5.46,
        "chronos_unemployment": 3.836
       }
      },
      "rstar": {
+      "3m": {
+       "value": 1.815,
+       "ours": 1.4,
+       "last_meeting": "2027-03-17"
+      },
       "6m": {
-       "value": 1.305,
+       "value": 1.172,
        "ours": 1.4,
        "last_meeting": "2027-06-09"
       },
       "12m": {
-       "value": -0.5,
+       "value": -0.363,
        "ours": 1.4,
        "last_meeting": "2027-11-17"
       }
@@ -1153,41 +1188,58 @@
    "forward": {
     "futures": {
      "pce": {
+      "3m": {
+       "value": 3.811,
+       "ours": 3.131,
+       "last_meeting": "2027-03-17"
+      },
       "6m": {
-       "value": 3.357,
-       "ours": 3.118,
+       "value": 3.289,
+       "ours": 3.157,
        "last_meeting": "2027-06-09"
       },
       "12m": {
-       "value": 2.707,
-       "ours": 3.124,
+       "value": 2.813,
+       "ours": 3.186,
        "last_meeting": "2027-11-17"
       }
      },
      "sahm": {
+      "3m": {
+       "value": -0.597,
+       "ours": 0.0,
+       "last_meeting": "2027-03-17",
+       "implied_unemployment_3m_avg": null,
+       "chronos_unemployment": 3.967
+      },
       "6m": {
-       "value": -0.207,
+       "value": -0.113,
        "ours": 0.0,
        "last_meeting": "2027-06-09",
        "implied_unemployment_3m_avg": null,
        "chronos_unemployment": 3.918
       },
       "12m": {
-       "value": 0.358,
+       "value": 0.321,
        "ours": 0.0,
        "last_meeting": "2027-11-17",
-       "implied_unemployment_3m_avg": 4.46,
+       "implied_unemployment_3m_avg": 4.42,
        "chronos_unemployment": 3.836
       }
      },
      "rstar": {
+      "3m": {
+       "value": 2.371,
+       "ours": 1.4,
+       "last_meeting": "2027-03-17"
+      },
       "6m": {
-       "value": 1.737,
+       "value": 1.584,
        "ours": 1.4,
        "last_meeting": "2027-06-09"
       },
       "12m": {
-       "value": 0.817,
+       "value": 0.878,
        "ours": 1.4,
        "last_meeting": "2027-11-17"
       }
@@ -1195,41 +1247,58 @@
     },
     "futures_ex_premium": {
      "pce": {
+      "3m": {
+       "value": 3.809,
+       "ours": 3.131,
+       "last_meeting": "2027-03-17"
+      },
       "6m": {
-       "value": 3.391,
-       "ours": 3.118,
+       "value": 3.333,
+       "ours": 3.157,
        "last_meeting": "2027-06-09"
       },
       "12m": {
-       "value": 2.074,
-       "ours": 3.124,
+       "value": 2.214,
+       "ours": 3.186,
        "last_meeting": "2027-11-17"
       }
      },
      "sahm": {
+      "3m": {
+       "value": -0.595,
+       "ours": 0.0,
+       "last_meeting": "2027-03-17",
+       "implied_unemployment_3m_avg": null,
+       "chronos_unemployment": 3.967
+      },
       "6m": {
-       "value": -0.237,
+       "value": -0.151,
        "ours": 0.0,
        "last_meeting": "2027-06-09",
        "implied_unemployment_3m_avg": null,
        "chronos_unemployment": 3.918
       },
       "12m": {
-       "value": 0.914,
+       "value": 0.846,
        "ours": 0.0,
        "last_meeting": "2027-11-17",
-       "implied_unemployment_3m_avg": 5.01,
+       "implied_unemployment_3m_avg": 4.95,
        "chronos_unemployment": 3.836
       }
      },
      "rstar": {
+      "3m": {
+       "value": 2.368,
+       "ours": 1.4,
+       "last_meeting": "2027-03-17"
+      },
       "6m": {
-       "value": 1.785,
+       "value": 1.646,
        "ours": 1.4,
        "last_meeting": "2027-06-09"
       },
       "12m": {
-       "value": -0.087,
+       "value": 0.023,
        "ours": 1.4,
        "last_meeting": "2027-11-17"
       }
@@ -1241,77 +1310,77 @@
  "curve": [
   {
    "months": 1,
-   "treasury_pct": 4.29,
+   "treasury_pct": 4.31,
    "expected_avg_ff_be_pct": 4.1975,
-   "premium_bp": 9.25
+   "premium_bp": 11.25
   },
   {
    "months": 2,
-   "treasury_pct": 4.325,
-   "expected_avg_ff_be_pct": 4.2531,
-   "premium_bp": 7.19
+   "treasury_pct": 4.355,
+   "expected_avg_ff_be_pct": 4.2834,
+   "premium_bp": 7.16
   },
   {
    "months": 3,
-   "treasury_pct": 4.36,
-   "expected_avg_ff_be_pct": 4.2989,
-   "premium_bp": 6.11
+   "treasury_pct": 4.4,
+   "expected_avg_ff_be_pct": 4.3319,
+   "premium_bp": 6.81
   },
   {
    "months": 4,
-   "treasury_pct": 4.42,
-   "expected_avg_ff_be_pct": 4.3624,
-   "premium_bp": 5.76
+   "treasury_pct": 4.4667,
+   "expected_avg_ff_be_pct": 4.4038,
+   "premium_bp": 6.29
   },
   {
    "months": 5,
-   "treasury_pct": 4.48,
-   "expected_avg_ff_be_pct": 4.4114,
-   "premium_bp": 6.86
+   "treasury_pct": 4.5333,
+   "expected_avg_ff_be_pct": 4.4561,
+   "premium_bp": 7.72
   },
   {
    "months": 6,
-   "treasury_pct": 4.54,
-   "expected_avg_ff_be_pct": 4.4537,
-   "premium_bp": 8.63
+   "treasury_pct": 4.6,
+   "expected_avg_ff_be_pct": 4.5017,
+   "premium_bp": 9.83
   },
   {
    "months": 7,
-   "treasury_pct": 4.5667,
-   "expected_avg_ff_be_pct": 4.4936,
-   "premium_bp": 7.31
+   "treasury_pct": 4.6217,
+   "expected_avg_ff_be_pct": 4.5418,
+   "premium_bp": 7.98
   },
   {
    "months": 8,
-   "treasury_pct": 4.5933,
-   "expected_avg_ff_be_pct": 4.5254,
+   "treasury_pct": 4.6433,
+   "expected_avg_ff_be_pct": 4.5754,
    "premium_bp": 6.79
   },
   {
    "months": 9,
-   "treasury_pct": 4.62,
-   "expected_avg_ff_be_pct": 4.5508,
-   "premium_bp": 6.92
+   "treasury_pct": 4.665,
+   "expected_avg_ff_be_pct": 4.6023,
+   "premium_bp": 6.27
   },
   {
    "months": 10,
-   "treasury_pct": 4.6467,
-   "expected_avg_ff_be_pct": 4.5696,
-   "premium_bp": 7.71
+   "treasury_pct": 4.6867,
+   "expected_avg_ff_be_pct": 4.6239,
+   "premium_bp": 6.28
   },
   {
    "months": 11,
-   "treasury_pct": 4.6733,
-   "expected_avg_ff_be_pct": 4.5855,
-   "premium_bp": 8.78
+   "treasury_pct": 4.7083,
+   "expected_avg_ff_be_pct": 4.6415,
+   "premium_bp": 6.68
   },
   {
    "months": 12,
-   "treasury_pct": 4.7,
-   "expected_avg_ff_be_pct": 4.5929,
-   "premium_bp": 10.71
+   "treasury_pct": 4.73,
+   "expected_avg_ff_be_pct": 4.6513,
+   "premium_bp": 7.87
   }
  ],
- "generated_utc": "2026-12-13T09:13:14+00:00",
- "updated": "2026-12-15T09:37:55Z"
+ "generated_utc": "2026-12-21T18:06:20+00:00",
+ "updated": "2026-12-21T18:08:19Z"
 }
