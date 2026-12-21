@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21T18:15:32Z",
+ "updated": "2026-12-21T18:15:34Z",
  "lines": [
   {
    "t": "2026-12-21T18:08:40Z",
@@ -13,6 +13,12 @@
    "phase": "collect",
    "agent": "capo",
    "msg": "Collector done: 132 series, some sources down (ECB data API, EIA, GDELT)"
+  },
+  {
+   "t": "2026-12-21T18:15:34Z",
+   "phase": "plan",
+   "agent": "capo",
+   "msg": "Brief written: story of the day = Fed still priced to hike in January"
   }
  ]
 }
